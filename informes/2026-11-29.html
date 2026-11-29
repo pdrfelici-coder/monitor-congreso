@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Congreso · 2026-11-29</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e; --muted: #6d6b65;
+  --grid: #e1e0d9; --axis: #c3c2b7; --ring: rgba(11,11,11,.10); --wash: #f0efec;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --deemph: #aeaca4;
+  --link: #1c5cab; --good: #006300; --critical: #d03b3b; --warning-ink: #8a5a00;
+  --sesion-bg: #eef4fc;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --ink: #ffffff; --ink-2: #c3c2b7; --muted: #9a988f;
+    --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,.10); --wash: #262624;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --deemph: #4a4945;
+    --link: #86b6ef; --good: #0ca30c; --critical: #e66767; --warning-ink: #fab219;
+    --sesion-bg: #17263a;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d; --surface: #1a1a19; --ink: #ffffff; --ink-2: #c3c2b7; --muted: #9a988f;
+  --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,.10); --wash: #262624;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --deemph: #4a4945;
+  --link: #86b6ef; --good: #0ca30c; --critical: #e66767; --warning-ink: #fab219;
+  --sesion-bg: #17263a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 24px 16px 48px; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; margin-bottom: 20px; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+h1 { font-size: 26px; margin: 2px 0 0; font-weight: 650; }
+h2 { font-size: 13px; font-weight: 650; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); margin: 32px 0 12px; }
+.meta { color: var(--ink-2); font-size: 13px; }
+.panel { background: var(--surface); border-radius: 12px; box-shadow: 0 0 0 1px var(--ring); }
+
+/* KPIs */
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.kpi { padding: 14px 16px; }
+.kpi .lbl { font-size: 13px; color: var(--ink-2); }
+.kpi .val { font-size: 34px; font-weight: 650; line-height: 1.15; margin-top: 2px; }
+.kpi .sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.kpi .sub.up { color: var(--good); }
+.kpi.alerta .val { color: var(--critical); }
+.icono { display: inline-block; width: 1em; text-align: center; }
+
+/* Tarjetas top */
+.top { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+.card { padding: 14px 16px 12px; display: flex; flex-direction: column; gap: 8px; }
+.card.primero { grid-column: 1 / -1; }
+.card-head { display: flex; align-items: center; gap: 10px; }
+.puesto { width: 26px; height: 26px; border-radius: 50%; background: var(--wash); display: grid; place-items: center;
+  font-weight: 650; font-size: 13px; color: var(--ink-2); flex: none; }
+.cobertura { font-size: 13px; color: var(--ink-2); display: flex; align-items: center; gap: 8px; }
+.cobertura b { font-size: 20px; color: var(--ink); font-weight: 650; }
+.pips { display: inline-flex; gap: 2px; }
+.pips i { width: 8px; height: 8px; border-radius: 2px; background: var(--s1); display: block; }
+.card h3 { margin: 0; font-size: 17px; line-height: 1.3; font-weight: 600; }
+.card.primero h3 { font-size: 21px; }
+.card h3 a { color: var(--ink); }
+.card p.bajada { margin: 0; color: var(--ink-2); font-size: 14px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--wash); color: var(--ink-2);
+  display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.chip.proyecto { box-shadow: inset 0 0 0 1px var(--axis); background: transparent; color: var(--ink); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex: none; display: inline-block; }
+.dot.c1 { background: var(--s1); } .dot.c2 { background: var(--s2); } .dot.c3 { background: var(--s3); }
+.medios { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; margin-top: auto;
+  padding-top: 8px; border-top: 1px solid var(--grid); }
+
+/* Agenda */
+.agenda { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+.dia { padding: 12px 14px; }
+.dia h4 { margin: 0 0 8px; font-size: 14px; font-weight: 650; display: flex; gap: 8px; align-items: center; }
+.hoy-tag { font-size: 11px; font-weight: 650; text-transform: uppercase; letter-spacing: .05em; background: var(--s1); color: #fff;
+  padding: 1px 6px; border-radius: 4px; }
+.ev { display: grid; grid-template-columns: 44px 1fr; gap: 2px 8px; padding: 6px 0; border-top: 1px solid var(--grid); font-size: 13.5px; }
+.ev:first-of-type { border-top: 0; }
+.ev .hora { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.ev .tit { font-weight: 550; display: flex; gap: 6px; align-items: baseline; }
+.ev .tit .dot { transform: translateY(-1px); }
+.ev .det { grid-column: 2; color: var(--ink-2); font-size: 12.5px; }
+.ev.sesion { background: var(--sesion-bg); margin: 0 -8px; padding: 8px; border-radius: 8px; border-top: 0; }
+.ev.sesion .tit { font-weight: 700; }
+.ev.suspendida .tit span.t { text-decoration: line-through; color: var(--muted); }
+.tag { font-size: 11px; font-weight: 650; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2); }
+.tag.warn { color: var(--warning-ink); }
+details summary { cursor: pointer; color: var(--muted); font-size: 12px; list-style: none; }
+details summary::-webkit-details-marker { display: none; }
+details[open] summary { margin-bottom: 2px; }
+.vacio { color: var(--muted); font-size: 13.5px; padding: 12px 14px; }
+
+/* Gráficos */
+.graficos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.graf { padding: 14px 16px 16px; }
+.graf.ancho { grid-column: 1 / -1; }
+.graf h3 { margin: 0; font-size: 15px; font-weight: 600; }
+.graf .nota { font-size: 12.5px; color: var(--muted); margin: 2px 0 12px; }
+.leyenda { display: flex; gap: 14px; font-size: 12.5px; color: var(--ink-2); margin: -4px 0 10px; }
+.leyenda span { display: inline-flex; align-items: center; gap: 6px; }
+.key-bar { width: 14px; height: 8px; border-radius: 2px; background: var(--s1); }
+.key-tick { width: 2px; height: 14px; background: var(--ink); }
+.barras { display: grid; grid-template-columns: minmax(90px, 34%) 1fr; gap: 4px 10px; align-items: center; }
+.barras .lbl { font-size: 13px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.track { position: relative; height: 22px; display: flex; align-items: center; border-left: 1px solid var(--axis); }
+.bar { height: 16px; background: var(--s1); border-radius: 0 4px 4px 0; min-width: 2px; }
+.track .v { font-size: 12.5px; color: var(--ink-2); margin-left: 6px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tick { position: absolute; top: 1px; bottom: 1px; width: 2px; background: var(--ink); border-radius: 1px;
+  box-shadow: 0 0 0 2px var(--surface); }
+.columnas { display: flex; align-items: flex-end; gap: 2px; height: 150px; border-bottom: 1px solid var(--axis); padding: 18px 0 0; }
+.col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; position: relative; }
+.col .c { width: 100%; max-width: 24px; background: var(--deemph); border-radius: 4px 4px 0 0; min-height: 2px; }
+.col.hoy .c { background: var(--s1); }
+.col .cap { font-size: 12.5px; font-weight: 650; margin-bottom: 4px; }
+.col.sin-datos .c { background: transparent; box-shadow: inset 0 0 0 1px var(--grid); height: 100%; border-radius: 4px 4px 0 0; }
+.ejes { display: flex; gap: 2px; margin-top: 6px; }
+.ejes span { flex: 1; text-align: center; font-size: 11.5px; color: var(--muted); }
+.ejes span.hoy { color: var(--ink); font-weight: 650; }
+[data-tip] { cursor: default; }
+#tip { position: fixed; pointer-events: none; z-index: 10; background: var(--ink); color: var(--surface); font-size: 12.5px;
+  padding: 6px 9px; border-radius: 6px; max-width: 320px; opacity: 0; transition: opacity .08s; }
+
+/* Tabla */
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--grid); }
+.filtros select, .filtros input { font: inherit; font-size: 13.5px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--axis);
+  background: var(--surface); color: var(--ink); }
+.filtros input { flex: 1; min-width: 160px; }
+.filtros .cuenta { font-size: 12.5px; color: var(--muted); margin-left: auto; }
+.tabla-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th { text-align: left; font-size: 12px; font-weight: 600; color: var(--muted); padding: 8px 10px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+td { padding: 8px 10px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+td.num { font-variant-numeric: tabular-nums; color: var(--ink-2); white-space: nowrap; }
+td .baj { color: var(--ink-2); font-size: 12.5px; margin-top: 2px; }
+tr.inicio-tema td { border-top: 2px solid var(--axis); }
+td.tema-col { color: var(--ink-2); font-size: 12.5px; min-width: 150px; }
+tr[hidden] { display: none; }
+
+/* X y pie */
+.tuits { padding: 4px 14px; }
+.tuit { padding: 8px 0; border-top: 1px solid var(--grid); font-size: 13.5px; }
+.tuit:first-child { border-top: 0; }
+footer { margin-top: 32px; font-size: 13px; color: var(--ink-2); }
+footer .panel { padding: 12px 14px; }
+footer ul { margin: 6px 0 0; padding-left: 18px; }
+footer li { margin: 2px 0; overflow-wrap: anywhere; }
+.estado-ok { color: var(--good); font-weight: 600; }
+.estado-mal { color: var(--critical); font-weight: 600; }
+
+@media (max-width: 760px) {
+  .kpis { grid-template-columns: 1fr 1fr; }
+  .graficos { grid-template-columns: 1fr; }
+  .top, .agenda { grid-template-columns: 1fr; }
+  h1 { font-size: 22px; }
+  .kpi .val { font-size: 28px; }
+}
+@media print {
+  .filtros, #tip { display: none; }
+  body { background: #fff; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div>
+    <div class="eyebrow">Monitor del Congreso</div>
+    <h1>Domingo 29 de noviembre de 2026</h1>
+  </div>
+  <div class="meta"><a href="archivo.html">Días anteriores</a> · Corrida 13:53 hs · 18/21 fuentes respondieron · <a href="#fuentes">3 caídas</a></div>
+</header>
+
+<section class="kpis" aria-label="Resumen">
+  <div class="panel kpi">
+    <div class="lbl">Notas sobre el Congreso</div>
+    <div class="val">39</div>
+      <div class="sub ">▼ -61% vs. promedio de 7 días (101)</div>
+  </div>
+  <div class="panel kpi"><div class="lbl">Temas</div><div class="val">25</div>
+    <div class="sub">6 cubiertos por 2+ medios</div></div>
+  <div class="panel kpi"><div class="lbl">Medios con cobertura</div><div class="val">13</div>
+    <div class="sub">incluye fuentes oficiales</div></div>
+  <div class="panel kpi alerta"><div class="lbl">Fuentes caídas</div>
+    <div class="val"><span class="icono" aria-hidden="true">!</span>3</div>
+    <div class="sub"><a href="#fuentes">ver cuáles</a></div></div>
+</section>
+
+<h2>Lo más cubierto</h2>
+<section class="top">
+  <article class="panel card primero">
+    <div class="card-head">
+      <span class="puesto">1</span>
+      <span class="cobertura"><b>4</b> medios
+        <span class="pips" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+· 6 notas</span>
+    </div>
+    <h3><a href="https://www.parlamentario.com/2026/11/29/malvinas-oficialistas-y-aliados-reivindicaron-el-fallo-del-tribunal-del-mar-y-reclamaron-aprobar-la-ley-de-defensa-de-la-soberania/" target="_blank" rel="noopener">Malvinas: oficialistas y aliados reivindicaron el fallo del Tribunal del Mar y reclamaron aprobar la Ley de Defensa de la Soberanía</a></h3>
+<p class="bajada">Dirigentes de La Libertad Avanza, el Pro y bloques aliados destacaron que el organismo internacional reconociera la existencia de una disputa de soberanía con el Reino Unido. Además, renovaron la presión para que el Congreso avance con la iniciativa impulsada por el Gobierno. La entrada Malvinas…</p>    <div class="chips">
+      <span class="chip"><span class="dot c1"></span>Diputados</span>
+      <span class="chip">Negociación política</span>
+<span class="chip proyecto">Defensa de la soberanía nacional</span>    </div>
+    <div class="medios">
+<a href="https://www.parlamentario.com/2026/11/29/malvinas-oficialistas-y-aliados-reivindicaron-el-fallo-del-tribunal-del-mar-y-reclamaron-aprobar-la-ley-de-defensa-de-la-soberania/" target="_blank" rel="noopener" title="Malvinas: oficialistas y aliados reivindicaron el fallo del Tribunal del Mar y reclamaron aprobar la Ley de Defensa de la Soberanía">Parlamentario.com ↗</a><a href="https://www.infobae.com/politica/2026/11/29/el-fallo-adverso-en-el-tribunal-del-mar-amenaza-con-agravar-las-peleas-internas-del-gobierno/" target="_blank" rel="noopener" title="El fallo adverso en el Tribunal del Mar amenaza con agravar las peleas internas del Gobierno">Infobae ↗</a><a href="https://www.parlamentario.com/2026/11/28/malvinas-tras-el-fallo-adverso-en-hamburgo-el-gobierno-redobla-la-presion-por-la-ley-de-defensa-de-la-soberania-nacional/" target="_blank" rel="noopener" title="Malvinas: tras el fallo adverso en Hamburgo, el Gobierno redobla la presión por la Ley de Defensa de la Soberanía Nacional">Parlamentario.com ↗</a><a href="https://www.infobae.com/politica/2026/11/28/el-gobierno-anuncio-nuevas-sanciones-contra-accionistas-de-navitas-tras-el-rechazo-del-tribunal-del-mar-por-el-petroleo-de-malvinas/" target="_blank" rel="noopener" title="El Gobierno anunció nuevas sanciones contra accionistas de Navitas tras el rechazo del Tribunal del Mar por el petróleo de Malvinas">Infobae ↗</a><a href="https://www.clarin.com/politica/reves-tribunal-mar-oficialismo-busca-acelerar-aprobacion-ley-malvinas_0_NqhdqLTUsI.html" target="_blank" rel="noopener" title="Tras el revés ante el Tribunal del Mar, el oficialismo busca acelerar la aprobación de la Ley Malvinas">Clarín ↗</a><a href="https://www.perfil.com/politica/malvinas-el-gobierno-acusa-el-impacto-del-tribunal-del-mar-y-busca-rescatar-el-compromiso-britanico-de-no-perforar-hasta-2027-a31i13e3BWbS" target="_blank" rel="noopener" title="Malvinas: el Gobierno acusa el impacto del Tribunal del Mar y busca rescatar el compromiso británico de no perforar hasta 2027">Perfil ↗</a>    </div>
+  </article>
+  <article class="panel card ">
+    <div class="card-head">
+      <span class="puesto">2</span>
+      <span class="cobertura"><b>4</b> medios
+        <span class="pips" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+</span>
+    </div>
+    <h3><a href="https://www.infobae.com/politica/2026/11/29/mayans-cuestiono-a-quirno-tras-el-fallo-del-tribunal-del-mar-no-entiende-nada-de-la-politica-internacional/" target="_blank" rel="noopener">Mayans cuestionó a Quirno tras el fallo del Tribunal del Mar: “No entiende nada de la política internacional”</a></h3>
+<p class="bajada">El senador justicialista responsabilizó al canciller por recurrir a una instancia sin competencia sobre las islas. Cuestionó el rumbo económico del Gobierno, al advertir sobre el endeudamiento, la pérdida de empleos registrados y el deterioro de las jubilaciones</p>    <div class="chips">
+      <span class="chip"><span class="dot c2"></span>Senado</span>
+      <span class="chip">Negociación política</span>
+    </div>
+    <div class="medios">
+<a href="https://www.infobae.com/politica/2026/11/29/mayans-cuestiono-a-quirno-tras-el-fallo-del-tribunal-del-mar-no-entiende-nada-de-la-politica-internacional/" target="_blank" rel="noopener" title="Mayans cuestionó a Quirno tras el fallo del Tribunal del Mar: “No entiende nada de la política internacional”">Infobae ↗</a><a href="https://www.clarin.com/politica/jose-mayans-apunto-quirno-fallo-tribunal-mar-desastre-entiende_0_x0i99Bt73i.html" target="_blank" rel="noopener" title="José Mayans apuntó contra Quirno tras el fallo en contra en el Tribunal del Mar: “Es un desastre, no entiende nada”">Clarín ↗</a><a href="https://www.parlamentario.com/2026/11/28/la-oposicion-salio-al-cruce-de-quirno-tras-el-fallo-sobre-malvinas-y-se-multiplican-los-pedidos-de-renuncia/" target="_blank" rel="noopener" title="La oposición salió al cruce de Quirno tras el fallo sobre Malvinas y se multiplican los pedidos de renuncia">Parlamentario.com ↗</a><a href="https://www.perfil.com/politica/malvinas-el-peronismo-cuestiono-la-estrategia-de-quirno-tras-el-fallo-del-tribunal-del-mar-y-pidio-explicaciones-en-el-congreso-aDd6r8S93XHF" target="_blank" rel="noopener" title="Malvinas: el peronismo cuestionó la estrategia de LLA tras el fallo del Tribunal del Mar y llevarán el tema al Congreso">Perfil ↗</a>    </div>
+  </article>
+  <article class="panel card ">
+    <div class="card-head">
+      <span class="puesto">3</span>
+      <span class="cobertura"><b>3</b> medios
+        <span class="pips" aria-hidden="true"><i></i><i></i><i></i></span>
+</span>
+    </div>
+    <h3><a href="https://www.lanacion.com.ar/politica/tras-el-fallo-adverso-en-el-tribunal-del-mar-el-oficialismo-apura-el-tratamiento-de-la-ley-de-nid28112026/" target="_blank" rel="noopener">Tras el fallo adverso en el Tribunal del Mar, el oficialismo apura el tratamiento de la ley de Malvinas en Diputados</a></h3>
+<p class="bajada">Después del pedido del Presidente, el titular de la Cámara baja, Martín Menem, buscará aprobar el proyecto la semana próxima; el asesor Santiago Caputo afirmó que seguir dilatando el debate “roza la traición a la Patria”</p>    <div class="chips">
+      <span class="chip"><span class="dot c1"></span>Diputados</span>
+      <span class="chip">Negociación política</span>
+    </div>
+    <div class="medios">
+<a href="https://www.lanacion.com.ar/politica/tras-el-fallo-adverso-en-el-tribunal-del-mar-el-oficialismo-apura-el-tratamiento-de-la-ley-de-nid28112026/" target="_blank" rel="noopener" title="Tras el fallo adverso en el Tribunal del Mar, el oficialismo apura el tratamiento de la ley de Malvinas en Diputados">La Nación ↗</a><a href="https://tn.com.ar/politica/2026/11/28/martin-menem-buscara-su-reeleccion-en-diputados-en-medio-de-la-disputa-por-la-tercera-minoria-y-la-crisis-de-la-ucr/" target="_blank" rel="noopener" title="Martín Menem buscará su reelección en Diputados, en medio de la disputa por la tercera minoría y la crisis de la UCR">TN ↗</a><a href="https://www.lapoliticaonline.com/politica/ritondo-le-hace-un-guino-a-santiago-caputo-y-presiona-a-menem-para-que-trate-la-ley-malvinas/" target="_blank" rel="noopener" title="Ritondo le hace un guiño a Santiago Caputo y presiona a Menem para que trate la ley Malvinas">La Política Online ↗</a>    </div>
+  </article>
+  <article class="panel card ">
+    <div class="card-head">
+      <span class="puesto">4</span>
+      <span class="cobertura"><b>2</b> medios
+        <span class="pips" aria-hidden="true"><i></i><i></i></span>
+· 3 notas</span>
+    </div>
+    <h3><a href="https://www.infobae.com/politica/2026/11/29/las-encuestas-que-preocupan-al-gobierno-bullrich-se-consolida-y-villarruel-mejora-su-imagen/" target="_blank" rel="noopener">Las encuestas que preocupan al Gobierno: Bullrich se consolida y Villarruel mejora su imagen</a></h3>
+<p class="bajada">Un relevamiento de opinión pública encendió señales de atención en el oficialismo. La senadora aparece con el mejor diferencial de imagen entre los dirigentes medidos y conserva un potencial de voto del 22,9% si compitiera por fuera de La Libertad Avanza. La vicepresidenta, por su parte…</p>    <div class="chips">
+      <span class="chip"><span class="dot c2"></span>Senado</span>
+      <span class="chip">Negociación política</span>
+    </div>
+    <div class="medios">
+<a href="https://www.infobae.com/politica/2026/11/29/las-encuestas-que-preocupan-al-gobierno-bullrich-se-consolida-y-villarruel-mejora-su-imagen/" target="_blank" rel="noopener" title="Las encuestas que preocupan al Gobierno: Bullrich se consolida y Villarruel mejora su imagen">Infobae ↗</a><a href="https://www.clarin.com/politica/nueva-encuesta-metio-fondo-patricia-bullrich-votos-representa-gobierno-milei_0_wneoSybPD1.html" target="_blank" rel="noopener" title="Una nueva encuesta se metió a fondo con Patricia Bullrich: ¿Cuántos votos tiene? ¿Representa al Gobierno de Milei?">Clarín ↗</a><a href="https://www.infobae.com/politica/2026/11/29/la-libertad-avanza-suma-tension-para-definir-el-candidato-a-gobernador-en-cordoba-el-rol-de-patricia-bullrich/" target="_blank" rel="noopener" title="La Libertad Avanza suma tensión para definir el candidato a gobernador en Córdoba: el rol de Patricia Bullrich">Infobae ↗</a>    </div>
+  </article>
+  <article class="panel card ">
+    <div class="card-head">
+      <span class="puesto">5</span>
+      <span class="cobertura"><b>2</b> medios
+        <span class="pips" aria-hidden="true"><i></i><i></i></span>
+</span>
+    </div>
+    <h3><a href="https://www.perfil.com/politica/presion-de-la-iglesia-lobby-empresarial-y-un-fuerte-golpe-a-la-publicidad-en-los-deportes-lo-que-dejo-la-sancion-de-la-ley-de-ludopatia-aLaTJ7I4UTpw" target="_blank" rel="noopener">Presión de la Iglesia, lobby empresarial y un fuerte golpe a la publicidad en los deportes: lo que dejó la sanción de la ley de ludopatía</a></h3>
+<p class="bajada">Estimaciones privadas ubican la facturación del juego online legal en unos US$1.720 millones este año. El Senado sancionó tras dos años de freno. Los bloqueos y nuevos delitos quedaron en un proyecto oficialista aparte, que irá a Diputados. Leer más</p>    <div class="chips">
+      <span class="chip"><span class="dot c3"></span>Ambas</span>
+      <span class="chip">Sesión</span>
+    </div>
+    <div class="medios">
+<a href="https://www.perfil.com/politica/presion-de-la-iglesia-lobby-empresarial-y-un-fuerte-golpe-a-la-publicidad-en-los-deportes-lo-que-dejo-la-sancion-de-la-ley-de-ludopatia-aLaTJ7I4UTpw" target="_blank" rel="noopener" title="Presión de la Iglesia, lobby empresarial y un fuerte golpe a la publicidad en los deportes: lo que dejó la sanción de la ley de ludopatía">Perfil ↗</a><a href="https://www.clarin.com/videos/senado-aprobo-unanimidad-ley-ludopatia_3_l7bz2rbiY1.html" target="_blank" rel="noopener" title="El Senado aprobó por unanimidad la Ley de Ludopatía">Clarín ↗</a>    </div>
+  </article>
+</section>
+
+<h2>Agenda legislativa</h2>
+<section class="agenda">
+  <div class="panel dia">
+    <h4>Martes 1 de diciembre</h4>
+    <div class="ev comision ">
+      <span class="hora">14:00</span>
+      <span class="tit"><span class="dot c2" title="Senado"></span>
+        <span class="t">Reunión de la Comisión Bicameral de Reforma del Estado y Seguimiento de las Privatizaciones</span>
+</span>
+      <div class="det">
+<details><summary>Senado · Salón Arturo Illia, Palacio Legislativo · ver temario</summary>Temario: Confección de la Resolución N° 2/26, respecto de los procesos de privatización y concesión de Nucleoeléctrica Argentina S.A. (NASA), Intercargo S.A.U., Yacimientos Carboníferos Río Turbio (YCRT), Energía Argentina S.A. (ENARSA), Agua y Saneamientos Argentinos S.A. (AySA), los Sistemas Hidroeléctricos Diamante y Los Nihuiles, y la Vía Navegable Troncal (Hidrovía Paraná-Paraguay).</details>
+      </div>
+    </div>
+  </div>
+</section>
+<p class="meta" style="margin-top:8px"><span class="dot c1"></span> Diputados &nbsp; <span class="dot c2"></span> Senado &nbsp; <span class="dot c3"></span> Ambas / bicameral</p>
+
+<h2>Volumen</h2>
+<section class="graficos">
+  <div class="panel graf">
+    <h3>Notas sobre el Congreso por día</h3>
+    <div class="nota">Hoy contra los 7 días anteriores · promedio 101</div>
+    <div class="columnas" role="img" aria-label="Notas por día, últimos 8 días">
+      <div class="col  "
+           data-tip="Do 22: 29 notas">
+        <div class="c" style="height: 15.1%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Lu 23: 36 notas">
+        <div class="c" style="height: 18.8%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Ma 24: 62 notas">
+        <div class="c" style="height: 32.3%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Mi 25: 136 notas">
+        <div class="c" style="height: 70.8%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Ju 26: 174 notas">
+        <div class="c" style="height: 90.6%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Vi 27: 192 notas">
+        <div class="c" style="height: 100.0%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Sá 28: 76 notas">
+        <div class="c" style="height: 39.6%"></div>
+      </div>
+      <div class="col hoy "
+           data-tip="Do 29: 39 notas">
+<span class="cap">39</span>        <div class="c" style="height: 20.3%"></div>
+      </div>
+    </div>
+    <div class="ejes"><span class="">Do 22</span><span class="">Lu 23</span><span class="">Ma 24</span><span class="">Mi 25</span><span class="">Ju 26</span><span class="">Vi 27</span><span class="">Sá 28</span><span class="hoy">Hoy</span></div>
+  </div>
+
+  <div class="panel graf">
+    <h3>Notas por medio</h3>
+    <div class="nota">Hoy, con el promedio diario de los 7 días anteriores</div>
+<div class="leyenda"><span><i class="key-bar"></i>Hoy</span><span><i class="key-tick"></i>Promedio 7 días</span></div>    <div class="barras">
+      <span class="lbl" title="Infobae">Infobae</span>
+      <span class="track" data-tip="Infobae: 8 hoy · promedio 10.7">
+        <span class="bar" style="width: 50.9%"></span><span class="v">8</span>
+<span class="tick" style="left: calc(68.2% - 1px)"></span>      </span>
+      <span class="lbl" title="Clarín">Clarín</span>
+      <span class="track" data-tip="Clarín: 6 hoy · promedio 9.6">
+        <span class="bar" style="width: 38.2%"></span><span class="v">6</span>
+<span class="tick" style="left: calc(60.9% - 1px)"></span>      </span>
+      <span class="lbl" title="Perfil">Perfil</span>
+      <span class="track" data-tip="Perfil: 5 hoy · promedio 10.4">
+        <span class="bar" style="width: 31.8%"></span><span class="v">5</span>
+<span class="tick" style="left: calc(66.4% - 1px)"></span>      </span>
+      <span class="lbl" title="Parlamentario.com">Parlamentario.com</span>
+      <span class="track" data-tip="Parlamentario.com: 4 hoy · promedio 15.7">
+        <span class="bar" style="width: 25.5%"></span><span class="v">4</span>
+<span class="tick" style="left: calc(100.0% - 1px)"></span>      </span>
+      <span class="lbl" title="El Cronista">El Cronista</span>
+      <span class="track" data-tip="El Cronista: 4 hoy · promedio 4.4">
+        <span class="bar" style="width: 25.5%"></span><span class="v">4</span>
+<span class="tick" style="left: calc(28.2% - 1px)"></span>      </span>
+      <span class="lbl" title="Página/12">Página/12</span>
+      <span class="track" data-tip="Página/12: 3 hoy · promedio 5.6">
+        <span class="bar" style="width: 19.1%"></span><span class="v">3</span>
+<span class="tick" style="left: calc(35.5% - 1px)"></span>      </span>
+      <span class="lbl" title="TN">TN</span>
+      <span class="track" data-tip="TN: 2 hoy · promedio 7.6">
+        <span class="bar" style="width: 12.7%"></span><span class="v">2</span>
+<span class="tick" style="left: calc(48.2% - 1px)"></span>      </span>
+      <span class="lbl" title="La Política Online">La Política Online</span>
+      <span class="track" data-tip="La Política Online: 2 hoy · promedio 1.3">
+        <span class="bar" style="width: 12.7%"></span><span class="v">2</span>
+<span class="tick" style="left: calc(8.2% - 1px)"></span>      </span>
+      <span class="lbl" title="La Nación">La Nación</span>
+      <span class="track" data-tip="La Nación: 1 hoy · promedio 9.3">
+        <span class="bar" style="width: 6.4%"></span><span class="v">1</span>
+<span class="tick" style="left: calc(59.1% - 1px)"></span>      </span>
+      <span class="lbl" title="Letra P">Letra P</span>
+      <span class="track" data-tip="Letra P: 1 hoy · promedio 3.6">
+        <span class="bar" style="width: 6.4%"></span><span class="v">1</span>
+<span class="tick" style="left: calc(22.7% - 1px)"></span>      </span>
+      <span class="lbl" title="elDiarioAR">elDiarioAR</span>
+      <span class="track" data-tip="elDiarioAR: 1 hoy · promedio 2.9">
+        <span class="bar" style="width: 6.4%"></span><span class="v">1</span>
+<span class="tick" style="left: calc(18.2% - 1px)"></span>      </span>
+      <span class="lbl" title="C5N">C5N</span>
+      <span class="track" data-tip="C5N: 1 hoy · promedio 2.9">
+        <span class="bar" style="width: 6.4%"></span><span class="v">1</span>
+<span class="tick" style="left: calc(18.2% - 1px)"></span>      </span>
+      <span class="lbl" title="Senado (prensa)">Senado (prensa)</span>
+      <span class="track" data-tip="Senado (prensa): 1 hoy · promedio 1.1">
+        <span class="bar" style="width: 6.4%"></span><span class="v">1</span>
+<span class="tick" style="left: calc(7.3% - 1px)"></span>      </span>
+    </div>
+  </div>
+
+  <div class="panel graf ancho">
+    <h3>Notas por tema</h3>
+    <div class="nota">Los 10 temas con más cobertura · el número entre paréntesis es la cantidad de medios</div>
+    <div class="barras">
+      <span class="lbl" title="Malvinas: oficialistas y aliados reivindicaron el fallo del Tribunal del Mar y reclamaron aprobar la Ley de Defensa de la Soberanía">1. Malvinas: oficialistas y aliados reivindicaron el fallo del Tribunal del Mar y reclamaron aprobar la Ley de Defensa de la Soberanía</span>
+      <span class="track" data-tip="Malvinas: oficialistas y aliados reivindicaron el fallo del Tribunal del Mar y reclamaron aprobar la Ley de Defensa de la Soberanía — 6 notas, 4 medios">
+        <span class="bar" style="width: 100.0%"></span><span class="v">6 (4)</span>
+      </span>
+      <span class="lbl" title="Mayans cuestionó a Quirno tras el fallo del Tribunal del Mar: “No entiende nada de la política internacional”">2. Mayans cuestionó a Quirno tras el fallo del Tribunal del Mar: “No entiende nada de la política internacional”</span>
+      <span class="track" data-tip="Mayans cuestionó a Quirno tras el fallo del Tribunal del Mar: “No entiende nada de la política internacional” — 4 notas, 4 medios">
+        <span class="bar" style="width: 66.7%"></span><span class="v">4 (4)</span>
+      </span>
+      <span class="lbl" title="Tras el fallo adverso en el Tribunal del Mar, el oficialismo apura el tratamiento de la ley de Malvinas en Diputados">3. Tras el fallo adverso en el Tribunal del Mar, el oficialismo apura el tratamiento de la ley de Malvinas en Diputados</span>
+      <span class="track" data-tip="Tras el fallo adverso en el Tribunal del Mar, el oficialismo apura el tratamiento de la ley de Malvinas en Diputados — 3 notas, 3 medios">
+        <span class="bar" style="width: 50.0%"></span><span class="v">3 (3)</span>
+      </span>
+      <span class="lbl" title="Las encuestas que preocupan al Gobierno: Bullrich se consolida y Villarruel mejora su imagen">4. Las encuestas que preocupan al Gobierno: Bullrich se consolida y Villarruel mejora su imagen</span>
+      <span class="track" data-tip="Las encuestas que preocupan al Gobierno: Bullrich se consolida y Villarruel mejora su imagen — 3 notas, 2 medios">
+        <span class="bar" style="width: 50.0%"></span><span class="v">3 (2)</span>
+      </span>
+      <span class="lbl" title="Presión de la Iglesia, lobby empresarial y un fuerte golpe a la publicidad en los deportes: lo que dejó la sanción de la ley de ludopatía">5. Presión de la Iglesia, lobby empresarial y un fuerte golpe a la publicidad en los deportes: lo que dejó la sanción de la ley de ludopatía</span>
+      <span class="track" data-tip="Presión de la Iglesia, lobby empresarial y un fuerte golpe a la publicidad en los deportes: lo que dejó la sanción de la ley de ludopatía — 2 notas, 2 medios">
+        <span class="bar" style="width: 33.3%"></span><span class="v">2 (2)</span>
+      </span>
+      <span class="lbl" title="La crisis Milei-Lula llega al Congreso: un senador brasileño visita a la oposición argentina y no verá al Gobierno">6. La crisis Milei-Lula llega al Congreso: un senador brasileño visita a la oposición argentina y no verá al Gobierno</span>
+      <span class="track" data-tip="La crisis Milei-Lula llega al Congreso: un senador brasileño visita a la oposición argentina y no verá al Gobierno — 2 notas, 2 medios">
+        <span class="bar" style="width: 33.3%"></span><span class="v">2 (2)</span>
+      </span>
+      <span class="lbl" title="El ministro de Narnia">7. El ministro de Narnia</span>
+      <span class="track" data-tip="El ministro de Narnia — 1 nota, 1 medio">
+        <span class="bar" style="width: 16.7%"></span><span class="v">1 (1)</span>
+      </span>
+      <span class="lbl" title="Cuenta regresiva para un diciembre caliente: prioridades, reunión clave y las presiones del “enmascarado”">8. Cuenta regresiva para un diciembre caliente: prioridades, reunión clave y las presiones del “enmascarado”</span>
+      <span class="track" data-tip="Cuenta regresiva para un diciembre caliente: prioridades, reunión clave y las presiones del “enmascarado” — 1 nota, 1 medio">
+        <span class="bar" style="width: 16.7%"></span><span class="v">1 (1)</span>
+      </span>
+      <span class="lbl" title="La oposición en Córdoba hace política con chistes en las redes mientras la calle pide seriedad">9. La oposición en Córdoba hace política con chistes en las redes mientras la calle pide seriedad</span>
+      <span class="track" data-tip="La oposición en Córdoba hace política con chistes en las redes mientras la calle pide seriedad — 1 nota, 1 medio">
+        <span class="bar" style="width: 16.7%"></span><span class="v">1 (1)</span>
+      </span>
+      <span class="lbl" title="Las PASO y el Presupuesto 2027 son prioridades del Gobierno en las sesiones extraordinarias del Congreso">10. Las PASO y el Presupuesto 2027 son prioridades del Gobierno en las sesiones extraordinarias del Congreso</span>
+      <span class="track" data-tip="Las PASO y el Presupuesto 2027 son prioridades del Gobierno en las sesiones extraordinarias del Congreso — 1 nota, 1 medio">
+        <span class="bar" style="width: 16.7%"></span><span class="v">1 (1)</span>
+      </span>
+    </div>
+  </div>
+</section>
+
+<h2>Todas las notas</h2>
+<section class="panel">
+  <div class="filtros">
+    <select id="f-camara" aria-label="Cámara"><option value="">Todas las cámaras</option><option>Diputados</option><option>Senado</option><option>Ambas</option><option>Sin determinar</option></select>
+    <select id="f-tipo" aria-label="Tipo"><option value="">Todos los tipos</option><option>Comisión</option><option>Negociación política</option><option>Otro</option><option>Proyecto</option><option>Sesión</option></select>
+    <select id="f-medio" aria-label="Medio"><option value="">Todos los medios</option><option>C5N</option><option>Clarín</option><option>El Cronista</option><option>Infobae</option><option>La Nación</option><option>La Política Online</option><option>Letra P</option><option>Parlamentario.com</option><option>Perfil</option><option>Página/12</option><option>Senado (prensa)</option><option>TN</option><option>elDiarioAR</option></select>
+    <input id="f-texto" type="search" placeholder="Buscar en títulos…" aria-label="Buscar">
+    <span class="cuenta" id="cuenta"></span>
+  </div>
+  <div class="tabla-wrap">
+  <table id="tabla">
+    <thead><tr><th>Tema</th><th>Hora</th><th>Medio</th><th>Nota</th><th>Cámara</th><th>Tipo</th></tr></thead>
+    <tbody>
+      <tr class="" data-camara="Diputados" data-tipo="Negociación política" data-medio="Parlamentario.com" data-texto="malvinas: oficialistas y aliados reivindicaron el fallo del tribunal del mar y reclamaron aprobar la ley de defensa de la soberanía dirigentes de la libertad avanza, el pro y bloques aliados destacaron que el organismo internacional reconociera la existencia de una disputa de soberanía con el reino unido. además, renovaron la presión para que el congreso avance con la iniciativa impulsada por el gobierno. la entrada malvinas… defensa de la soberanía nacional">
+        <td class="tema-col"><b>1</b> · 4 medios<br>Defensa de la soberanía nacional</td>
+        <td class="num">01:58</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/11/29/malvinas-oficialistas-y-aliados-reivindicaron-el-fallo-del-tribunal-del-mar-y-reclamaron-aprobar-la-ley-de-defensa-de-la-soberania/" target="_blank" rel="noopener">Malvinas: oficialistas y aliados reivindicaron el fallo del Tribunal del Mar y reclamaron aprobar la Ley de Defensa de la Soberanía</a><div class="baj">Dirigentes de La Libertad Avanza, el Pro y bloques aliados destacaron que el organismo internacional reconociera la existencia de una disputa de soberanía con el Reino Unido. Además, renovaron la presión para que el Congreso avance con la iniciativa impulsada por el Gobierno. La entrada Malvinas…</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Negociación política" data-medio="Infobae" data-texto="el fallo adverso en el tribunal del mar amenaza con agravar las peleas internas del gobierno la derrota en hamburgo reavivó los reproches por la estrategia diplomática y agrega tensión a la disputa por una iniciativa clave en el congreso defensa de la soberanía nacional">
+        <td class="tema-col"></td>
+        <td class="num">01:47</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/11/29/el-fallo-adverso-en-el-tribunal-del-mar-amenaza-con-agravar-las-peleas-internas-del-gobierno/" target="_blank" rel="noopener">El fallo adverso en el Tribunal del Mar amenaza con agravar las peleas internas del Gobierno</a><div class="baj">La derrota en Hamburgo reavivó los reproches por la estrategia diplomática y agrega tensión a la disputa por una iniciativa clave en el Congreso</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Negociación política" data-medio="Parlamentario.com" data-texto="malvinas: tras el fallo adverso en hamburgo, el gobierno redobla la presión por la ley de defensa de la soberanía nacional la casa rosada destacó que el tribunal internacional del derecho del mar reconoció la existencia de una disputa de soberanía entre la argentina y el reino unido y pidió a la cámara de diputados avanzar la próxima semana con una ley que considera clave para fortalecer la defensa de los derechos… defensa de la soberanía nacional">
+        <td class="tema-col"></td>
+        <td class="num">22:26</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/11/28/malvinas-tras-el-fallo-adverso-en-hamburgo-el-gobierno-redobla-la-presion-por-la-ley-de-defensa-de-la-soberania-nacional/" target="_blank" rel="noopener">Malvinas: tras el fallo adverso en Hamburgo, el Gobierno redobla la presión por la Ley de Defensa de la Soberanía Nacional</a><div class="baj">La Casa Rosada destacó que el Tribunal Internacional del Derecho del Mar reconoció la existencia de una disputa de soberanía entre la Argentina y el Reino Unido y pidió a la Cámara de Diputados avanzar la próxima semana con una ley que considera clave para fortalecer la defensa de los derechos…</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Negociación política" data-medio="Infobae" data-texto="el gobierno anunció nuevas sanciones contra accionistas de navitas tras el rechazo del tribunal del mar por el petróleo de malvinas la medida se dirige a fondos vinculados con la petrolera que participa en sea lion, por presuntas violaciones a la ley 26.659 sobre actividades hidrocarburíferas no autorizadas en la plataforma continental argentina. ya son más de 65 las compañías y proveedores sancionados defensa de la soberanía nacional">
+        <td class="tema-col"></td>
+        <td class="num">18:40</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/11/28/el-gobierno-anuncio-nuevas-sanciones-contra-accionistas-de-navitas-tras-el-rechazo-del-tribunal-del-mar-por-el-petroleo-de-malvinas/" target="_blank" rel="noopener">El Gobierno anunció nuevas sanciones contra accionistas de Navitas tras el rechazo del Tribunal del Mar por el petróleo de Malvinas</a><div class="baj">La medida se dirige a fondos vinculados con la petrolera que participa en Sea Lion, por presuntas violaciones a la Ley 26.659 sobre actividades hidrocarburíferas no autorizadas en la plataforma continental argentina. Ya son más de 65 las compañías y proveedores sancionados</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Negociación política" data-medio="Clarín" data-texto="tras el revés ante el tribunal del mar, el oficialismo busca acelerar la aprobación de la ley malvinas  defensa de la soberanía nacional">
+        <td class="tema-col"></td>
+        <td class="num">17:31</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/politica/reves-tribunal-mar-oficialismo-busca-acelerar-aprobacion-ley-malvinas_0_NqhdqLTUsI.html" target="_blank" rel="noopener">Tras el revés ante el Tribunal del Mar, el oficialismo busca acelerar la aprobación de la Ley Malvinas</a></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Negociación política" data-medio="Perfil" data-texto="malvinas: el gobierno acusa el impacto del tribunal del mar y busca rescatar el compromiso británico de no perforar hasta 2027 mientras el ecosistema libertario festejó, en la línea diplomática del palacio san martín reconocen el fallo como un resultado esperable. el arbitraje todavía no tiene árbitros y la ley de defensa de la soberanía nacional espera una nueva sesión. leer más defensa de la soberanía nacional">
+        <td class="tema-col"></td>
+        <td class="num">14:41</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/malvinas-el-gobierno-acusa-el-impacto-del-tribunal-del-mar-y-busca-rescatar-el-compromiso-britanico-de-no-perforar-hasta-2027-a31i13e3BWbS" target="_blank" rel="noopener">Malvinas: el Gobierno acusa el impacto del Tribunal del Mar y busca rescatar el compromiso británico de no perforar hasta 2027</a><div class="baj">Mientras el ecosistema libertario festejó, en la línea diplomática del Palacio San Martín reconocen el fallo como un resultado esperable. El arbitraje todavía no tiene árbitros y la Ley de Defensa de la Soberanía Nacional espera una nueva sesión. Leer más</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Negociación política" data-medio="Infobae" data-texto="mayans cuestionó a quirno tras el fallo del tribunal del mar: “no entiende nada de la política internacional” el senador justicialista responsabilizó al canciller por recurrir a una instancia sin competencia sobre las islas. cuestionó el rumbo económico del gobierno, al advertir sobre el endeudamiento, la pérdida de empleos registrados y el deterioro de las jubilaciones ">
+        <td class="tema-col"><b>2</b> · 4 medios</td>
+        <td class="num">12:58</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/11/29/mayans-cuestiono-a-quirno-tras-el-fallo-del-tribunal-del-mar-no-entiende-nada-de-la-politica-internacional/" target="_blank" rel="noopener">Mayans cuestionó a Quirno tras el fallo del Tribunal del Mar: “No entiende nada de la política internacional”</a><div class="baj">El senador justicialista responsabilizó al canciller por recurrir a una instancia sin competencia sobre las islas. Cuestionó el rumbo económico del Gobierno, al advertir sobre el endeudamiento, la pérdida de empleos registrados y el deterioro de las jubilaciones</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Senado" data-tipo="Negociación política" data-medio="Clarín" data-texto="josé mayans apuntó contra quirno tras el fallo en contra en el tribunal del mar: “es un desastre, no entiende nada” el senador peronista también cuestionó la profundización de la crisis diplomática con brasil. sobre la posible suspensión de las paso, consideró que el peronismo debe &#34;buscar la forma&#34; de encontrar un candidato porque &#34;el dedo es complicado&#34;. ">
+        <td class="tema-col"></td>
+        <td class="num">10:36</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/politica/jose-mayans-apunto-quirno-fallo-tribunal-mar-desastre-entiende_0_x0i99Bt73i.html" target="_blank" rel="noopener">José Mayans apuntó contra Quirno tras el fallo en contra en el Tribunal del Mar: “Es un desastre, no entiende nada”</a><div class="baj">El senador peronista también cuestionó la profundización de la crisis diplomática con Brasil. Sobre la posible suspensión de las PASO, consideró que el peronismo debe &#34;buscar la forma&#34; de encontrar un candidato porque &#34;el dedo es complicado&#34;.</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Senado" data-tipo="Negociación política" data-medio="Parlamentario.com" data-texto="la oposición salió al cruce de quirno tras el fallo sobre malvinas y se multiplican los pedidos de renuncia dirigentes de distintos espacios políticos cuestionaron la estrategia del gobierno por malvinas tras el rechazo del tribunal del mar. reclaman la renuncia o interpelación de pablo quirno. la entrada la oposición salió al cruce de quirno tras el fallo sobre malvinas y se multiplican los pedidos de… ">
+        <td class="tema-col"></td>
+        <td class="num">22:56</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/11/28/la-oposicion-salio-al-cruce-de-quirno-tras-el-fallo-sobre-malvinas-y-se-multiplican-los-pedidos-de-renuncia/" target="_blank" rel="noopener">La oposición salió al cruce de Quirno tras el fallo sobre Malvinas y se multiplican los pedidos de renuncia</a><div class="baj">Dirigentes de distintos espacios políticos cuestionaron la estrategia del Gobierno por Malvinas tras el rechazo del Tribunal del Mar. Reclaman la renuncia o interpelación de Pablo Quirno. La entrada La oposición salió al cruce de Quirno tras el fallo sobre Malvinas y se multiplican los pedidos de…</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Senado" data-tipo="Negociación política" data-medio="Perfil" data-texto="malvinas: el peronismo cuestionó la estrategia de lla tras el fallo del tribunal del mar y llevarán el tema al congreso dirigentes del pj y el frente renovador cuestionaron los pasos de cancillería de llevar el reclamo contra el proyecto petrolero sea lion ante un tribunal internacional. leer más ">
+        <td class="tema-col"></td>
+        <td class="num">16:43</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/malvinas-el-peronismo-cuestiono-la-estrategia-de-quirno-tras-el-fallo-del-tribunal-del-mar-y-pidio-explicaciones-en-el-congreso-aDd6r8S93XHF" target="_blank" rel="noopener">Malvinas: el peronismo cuestionó la estrategia de LLA tras el fallo del Tribunal del Mar y llevarán el tema al Congreso</a><div class="baj">Dirigentes del PJ y el Frente Renovador cuestionaron los pasos de Cancillería de llevar el reclamo contra el proyecto petrolero Sea Lion ante un tribunal internacional. Leer más</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Negociación política" data-medio="La Nación" data-texto="tras el fallo adverso en el tribunal del mar, el oficialismo apura el tratamiento de la ley de malvinas en diputados después del pedido del presidente, el titular de la cámara baja, martín menem, buscará aprobar el proyecto la semana próxima; el asesor santiago caputo afirmó que seguir dilatando el debate “roza la traición a la patria” ">
+        <td class="tema-col"><b>3</b> · 3 medios</td>
+        <td class="num">19:06</td>
+        <td>La Nación</td>
+        <td><a href="https://www.lanacion.com.ar/politica/tras-el-fallo-adverso-en-el-tribunal-del-mar-el-oficialismo-apura-el-tratamiento-de-la-ley-de-nid28112026/" target="_blank" rel="noopener">Tras el fallo adverso en el Tribunal del Mar, el oficialismo apura el tratamiento de la ley de Malvinas en Diputados</a><div class="baj">Después del pedido del Presidente, el titular de la Cámara baja, Martín Menem, buscará aprobar el proyecto la semana próxima; el asesor Santiago Caputo afirmó que seguir dilatando el debate “roza la traición a la Patria”</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Negociación política" data-medio="TN" data-texto="martín menem buscará su reelección en diputados, en medio de la disputa por la tercera minoría y la crisis de la ucr  ">
+        <td class="tema-col"></td>
+        <td class="num">21:18</td>
+        <td>TN</td>
+        <td><a href="https://tn.com.ar/politica/2026/11/28/martin-menem-buscara-su-reeleccion-en-diputados-en-medio-de-la-disputa-por-la-tercera-minoria-y-la-crisis-de-la-ucr/" target="_blank" rel="noopener">Martín Menem buscará su reelección en Diputados, en medio de la disputa por la tercera minoría y la crisis de la UCR</a></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Negociación política" data-medio="La Política Online" data-texto="ritondo le hace un guiño a santiago caputo y presiona a menem para que trate la ley malvinas en posteos diferentes, el diputado y el asesor de milei presionaron al presidente de diputados para que apruebe la ley. ">
+        <td class="tema-col"></td>
+        <td class="num">18:10</td>
+        <td>La Política Online</td>
+        <td><a href="https://www.lapoliticaonline.com/politica/ritondo-le-hace-un-guino-a-santiago-caputo-y-presiona-a-menem-para-que-trate-la-ley-malvinas/" target="_blank" rel="noopener">Ritondo le hace un guiño a Santiago Caputo y presiona a Menem para que trate la ley Malvinas</a><div class="baj">En posteos diferentes, el diputado y el asesor de Milei presionaron al presidente de Diputados para que apruebe la ley.</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Negociación política" data-medio="Infobae" data-texto="las encuestas que preocupan al gobierno: bullrich se consolida y villarruel mejora su imagen un relevamiento de opinión pública encendió señales de atención en el oficialismo. la senadora aparece con el mejor diferencial de imagen entre los dirigentes medidos y conserva un potencial de voto del 22,9% si compitiera por fuera de la libertad avanza. la vicepresidenta, por su parte… ">
+        <td class="tema-col"><b>4</b> · 2 medios</td>
+        <td class="num">01:45</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/11/29/las-encuestas-que-preocupan-al-gobierno-bullrich-se-consolida-y-villarruel-mejora-su-imagen/" target="_blank" rel="noopener">Las encuestas que preocupan al Gobierno: Bullrich se consolida y Villarruel mejora su imagen</a><div class="baj">Un relevamiento de opinión pública encendió señales de atención en el oficialismo. La senadora aparece con el mejor diferencial de imagen entre los dirigentes medidos y conserva un potencial de voto del 22,9% si compitiera por fuera de La Libertad Avanza. La vicepresidenta, por su parte…</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Senado" data-tipo="Negociación política" data-medio="Clarín" data-texto="una nueva encuesta se metió a fondo con patricia bullrich: ¿cuántos votos tiene? ¿representa al gobierno de milei? es el último estudio nacional de management &amp; fit. también evaluó la imagen de la jefa libertaria en el senado y la comparó con el presidente. datos clave para 2027. ">
+        <td class="tema-col"></td>
+        <td class="num">06:00</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/politica/nueva-encuesta-metio-fondo-patricia-bullrich-votos-representa-gobierno-milei_0_wneoSybPD1.html" target="_blank" rel="noopener">Una nueva encuesta se metió a fondo con Patricia Bullrich: ¿Cuántos votos tiene? ¿Representa al Gobierno de Milei?</a><div class="baj">Es el último estudio nacional de Management &amp; Fit. También evaluó la imagen de la jefa libertaria en el Senado y la comparó con el Presidente. Datos clave para 2027.</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Senado" data-tipo="Negociación política" data-medio="Infobae" data-texto="la libertad avanza suma tensión para definir el candidato a gobernador en córdoba: el rol de patricia bullrich gabriel bornoroni y rodrigo de loredo aseguran que lideran las encuestas para suceder a martín llaryora, pero todavía no acuerdan cómo se resolverá la disputa. por qué la senadora aparece como un factor que podría inclinar la balanza ">
+        <td class="tema-col"></td>
+        <td class="num">01:48</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/11/29/la-libertad-avanza-suma-tension-para-definir-el-candidato-a-gobernador-en-cordoba-el-rol-de-patricia-bullrich/" target="_blank" rel="noopener">La Libertad Avanza suma tensión para definir el candidato a gobernador en Córdoba: el rol de Patricia Bullrich</a><div class="baj">Gabriel Bornoroni y Rodrigo de Loredo aseguran que lideran las encuestas para suceder a Martín Llaryora, pero todavía no acuerdan cómo se resolverá la disputa. Por qué la senadora aparece como un factor que podría inclinar la balanza</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Ambas" data-tipo="Sesión" data-medio="Perfil" data-texto="presión de la iglesia, lobby empresarial y un fuerte golpe a la publicidad en los deportes: lo que dejó la sanción de la ley de ludopatía estimaciones privadas ubican la facturación del juego online legal en unos us$1.720 millones este año. el senado sancionó tras dos años de freno. los bloqueos y nuevos delitos quedaron en un proyecto oficialista aparte, que irá a diputados. leer más ">
+        <td class="tema-col"><b>5</b> · 2 medios</td>
+        <td class="num">17:48</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/presion-de-la-iglesia-lobby-empresarial-y-un-fuerte-golpe-a-la-publicidad-en-los-deportes-lo-que-dejo-la-sancion-de-la-ley-de-ludopatia-aLaTJ7I4UTpw" target="_blank" rel="noopener">Presión de la Iglesia, lobby empresarial y un fuerte golpe a la publicidad en los deportes: lo que dejó la sanción de la ley de ludopatía</a><div class="baj">Estimaciones privadas ubican la facturación del juego online legal en unos US$1.720 millones este año. El Senado sancionó tras dos años de freno. Los bloqueos y nuevos delitos quedaron en un proyecto oficialista aparte, que irá a Diputados. Leer más</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Sesión" data-medio="Clarín" data-texto="el senado aprobó por unanimidad la ley de ludopatía  ">
+        <td class="tema-col"></td>
+        <td class="num">09:41</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/videos/senado-aprobo-unanimidad-ley-ludopatia_3_l7bz2rbiY1.html" target="_blank" rel="noopener">El Senado aprobó por unanimidad la Ley de Ludopatía</a></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Negociación política" data-medio="Infobae" data-texto="la crisis milei-lula llega al congreso: un senador brasileño visita a la oposición argentina y no verá al gobierno nelsinho trad, titular de la comisión de relaciones exteriores del senado de brasil, llega a buenos aires en el peor momento bilateral desde que milei asumió. el oficialismo rechazó participar y la cancillería asegura que no tiene nada en agenda. ">
+        <td class="tema-col"><b>6</b> · 2 medios</td>
+        <td class="num">17:35</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/11/28/la-crisis-milei-lula-llega-al-congreso-un-senador-brasileno-visita-a-la-oposicion-argentina-y-el-gobierno-no-lo-vera/" target="_blank" rel="noopener">La crisis Milei-Lula llega al Congreso: un senador brasileño visita a la oposición argentina y no verá al Gobierno</a><div class="baj">Nelsinho Trad, titular de la Comisión de Relaciones Exteriores del Senado de Brasil, llega a Buenos Aires en el peor momento bilateral desde que Milei asumió. El oficialismo rechazó participar y la Cancillería asegura que no tiene nada en agenda.</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Senado" data-tipo="Negociación política" data-medio="Perfil" data-texto="el senador brasileño nelsinho trad visitará buenos aires y se reunirá con legisladores de la oposición llegará el lunes 30 de noviembre por invitación de legisladores argentinos y no tendrá reuniones con el gobierno nacional. buscará &#34;reducir las tensiones&#34; entre ambos países. leer más ">
+        <td class="tema-col"></td>
+        <td class="num">05:37</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/el-senador-brasileno-nelsinho-trad-visitara-buenos-aires-agpa95X9INhO" target="_blank" rel="noopener">El senador brasileño Nelsinho Trad visitará Buenos Aires y se reunirá con legisladores de la oposición</a><div class="baj">Llegará el lunes 30 de noviembre por invitación de legisladores argentinos y no tendrá reuniones con el Gobierno nacional. Buscará &#34;reducir las tensiones&#34; entre ambos países. Leer más</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Sesión" data-medio="Página/12" data-texto="el ministro de narnia entran más dólares que nunca ycomo nunca, se fugan. mientras, caputo dice estar “agotado” y empieza la danza de nombres para sucederlo. la media sanción de la suspensión de las paso dio un poco de aire al final de una semana temblorosa. ">
+        <td class="tema-col"><b>7</b> · 1 medio</td>
+        <td class="num">13:46</td>
+        <td>Página/12</td>
+        <td><a href="https://www.pagina12.com.ar/2026/11/29/el-ministro-de-narnia/" target="_blank" rel="noopener">El ministro de Narnia</a><div class="baj">Entran más dólares que nunca ycomo nunca, se fugan. Mientras, Caputo dice estar “agotado” y empieza la danza de nombres para sucederlo. La media sanción de la suspensión de las PASO dio un poco de aire al final de una semana temblorosa.</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Negociación política" data-medio="El Cronista" data-texto="cuenta regresiva para un diciembre caliente: prioridades, reunión clave y las presiones del “enmascarado” el oficialismo definirá mañana cómo enfrentar los cambios al presupuesto que sus aliados se resisten a revertir. las negociaciones por el súper rigi exponen, además, diferencias internas frente a las presiones empresariales. malvinas, gobernadores y jueces electorales completan la antesala del año… ">
+        <td class="tema-col"><b>8</b> · 1 medio</td>
+        <td class="num">13:07</td>
+        <td>El Cronista</td>
+        <td><a href="https://www.cronista.com/economia-politica/cuenta-regresiva-para-un-diciembre-caliente-prioridades-reunion-clave-y-las-presiones-del-enmascarado/" target="_blank" rel="noopener">Cuenta regresiva para un diciembre caliente: prioridades, reunión clave y las presiones del “enmascarado”</a><div class="baj">El oficialismo definirá mañana cómo enfrentar los cambios al Presupuesto que sus aliados se resisten a revertir. Las negociaciones por el Súper RIGI exponen, además, diferencias internas frente a las presiones empresariales. Malvinas, gobernadores y jueces electorales completan la antesala del año…</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Negociación política" data-medio="Página/12" data-texto="la oposición en córdoba hace política con chistes en las redes mientras la calle pide seriedad entre los volantazos de luis juez, el radicalismo libertario de rodrigo de loredo y la falta de peso propio de gabriel bornoroni, la oposición cordobesa se enreda en internas de cartel. mientras tanto, el ajuste golpea el bolsillo y hasta quienes votaron de violeta empiezan a mirar de reojo a sus… ">
+        <td class="tema-col"><b>9</b> · 1 medio</td>
+        <td class="num">10:53</td>
+        <td>Página/12</td>
+        <td><a href="https://www.pagina12.com.ar/2026/11/29/la-oposicion-en-cordoba-hace-politica-con-chistes-en-las-redes-mientras-la-calle-pide-seriedad/" target="_blank" rel="noopener">La oposición en Córdoba hace política con chistes en las redes mientras la calle pide seriedad</a><div class="baj">Entre los volantazos de Luis Juez, el radicalismo libertario de Rodrigo De Loredo y la falta de peso propio de Gabriel Bornoroni, la oposición cordobesa se enreda en internas de cartel. Mientras tanto, el ajuste golpea el bolsillo y hasta quienes votaron de violeta empiezan a mirar de reojo a sus…</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Sesión" data-medio="TN" data-texto="las paso y el presupuesto 2027 son prioridades del gobierno en las sesiones extraordinarias del congreso  presupuesto 2027">
+        <td class="tema-col"><b>10</b> · 1 medio<br>Presupuesto 2027</td>
+        <td class="num">09:43</td>
+        <td>TN</td>
+        <td><a href="https://tn.com.ar/opinion/2026/11/29/las-paso-y-el-presupuesto-2027-son-prioridades-del-gobierno-en-las-sesiones-extraordinarias-del-congreso/" target="_blank" rel="noopener">Las PASO y el Presupuesto 2027 son prioridades del Gobierno en las sesiones extraordinarias del Congreso</a></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Proyecto" data-medio="El Cronista" data-texto="un mexicano creó ladrillos de sargazo para construir casas: asegura que permiten ahorrar hasta un 40% en la construcción omar vázquez desarrolló sargablock en quintana roo, un proyecto que transforma el alga marina en bloques para levantar viviendas. ">
+        <td class="tema-col"><b>11</b> · 1 medio</td>
+        <td class="num">09:19</td>
+        <td>El Cronista</td>
+        <td><a href="https://www.cronista.com/mexico/actualidad-mx/un-mexicano-creo-ladrillos-de-sargazo-para-construir-casas-asegura-que-permiten-ahorrar-hasta-un-40-en-la-construccion/" target="_blank" rel="noopener">Un mexicano creó ladrillos de sargazo para construir casas: asegura que permiten ahorrar hasta un 40% en la construcción</a><div class="baj">Omar Vázquez desarrolló Sargablock en Quintana Roo, un proyecto que transforma el alga marina en bloques para levantar viviendas.</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Sesión" data-medio="El Cronista" data-texto="elecciones generales del 29n, en directo | la participación en españa sube más de cinco puntos respecto a 2023 en el primer avance oficial españa celebra este domingo las elecciones generales del 29n. más de 38 millones de electores están llamados a las urnas para renovar el congreso y elegir a 209 senadores. sigue en el cronista, minuto a minuto, el voto de los candidatos, los datos de participación, el escrutinio y los resultados. ">
+        <td class="tema-col"><b>12</b> · 1 medio</td>
+        <td class="num">08:36</td>
+        <td>El Cronista</td>
+        <td><a href="https://www.cronista.com/espana/politica-es/camino-a-la-moncloa-minuto-a-minuto-del-29-n-las-elecciones-que-definen-el-futuro-de-espana/" target="_blank" rel="noopener">Elecciones generales del 29N, en directo | La participación en España sube más de cinco puntos respecto a 2023 en el primer avance oficial</a><div class="baj">España celebra este domingo las elecciones generales del 29N. Más de 38 millones de electores están llamados a las urnas para renovar el Congreso y elegir a 209 senadores. Sigue en El Cronista, minuto a minuto, el voto de los candidatos, los datos de participación, el escrutinio y los resultados.</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Otro" data-medio="El Cronista" data-texto="bullrich no afloja, adorni de incógnito y la medalla perdida de milei la senadora volvió a quedar en el centro de la escena con sus videos y una fuerte pelea por la ley de ludopatía, mientras el exjefe de gabinete busca volver al ruedo con barba y gorra y el presidente regresó de paraguay sin una condecoración que tenía prevista. ">
+        <td class="tema-col"><b>13</b> · 1 medio</td>
+        <td class="num">08:34</td>
+        <td>El Cronista</td>
+        <td><a href="https://www.cronista.com/columnistas/bullrich-no-afloja-adorni-de-incognito-y-la-medalla-perdida-de-milei/" target="_blank" rel="noopener">Bullrich no afloja, Adorni de incógnito y la medalla perdida de Milei</a><div class="baj">La senadora volvió a quedar en el centro de la escena con sus videos y una fuerte pelea por la ley de ludopatía, mientras el exjefe de Gabinete busca volver al ruedo con barba y gorra y el Presidente regresó de Paraguay sin una condecoración que tenía prevista.</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Negociación política" data-medio="Letra P" data-texto="javier milei consiguió aire legislativo, pero los gobernadores le siguen marcando la cancha  ">
+        <td class="tema-col"><b>14</b> · 1 medio</td>
+        <td class="num">08:14</td>
+        <td>Letra P</td>
+        <td><a href="https://www.letrap.com.ar/congreso/javier-milei-consiguio-aire-legislativo-pero-los-gobernadores-le-siguen-marcando-la-cancha-n5428593" target="_blank" rel="noopener">Javier Milei consiguió aire legislativo, pero los gobernadores le siguen marcando la cancha</a></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Negociación política" data-medio="Parlamentario.com" data-texto="¿adónde irán los 200 millones de dólares que el gobierno se ahorrará por las paso? convertido en el argumento central del oficialismo, el costo de las elecciones primarias fue repetido una y otra vez durante el debate en el senado. mientras el gobierno se acerca a su objetivo de suspenderlas, sufrió un traspié con el presupuesto, aunque el objetivo central de aprobar la ley de… ">
+        <td class="tema-col"><b>15</b> · 1 medio</td>
+        <td class="num">02:09</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/11/29/adonde-iran-los-200-millones-de-dolares-que-el-gobierno-se-ahorrara-por-las-paso/" target="_blank" rel="noopener">¿Adónde irán los 200 millones de dólares que el Gobierno se ahorrará por las PASO?</a><div class="baj">Convertido en el argumento central del oficialismo, el costo de las elecciones primarias fue repetido una y otra vez durante el debate en el Senado. Mientras el Gobierno se acerca a su objetivo de suspenderlas, sufrió un traspié con el Presupuesto, aunque el objetivo central de aprobar la ley de…</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Proyecto" data-medio="Infobae" data-texto="la importante foto que busca milei y el resultado que la casa rosada no puede predecir el gobierno finalizó una semana tensa en el plano financiero, pero con victorias políticas en el congreso. hay incógnitas sobre cómo se comportará el mercado en las próximas semanas. continúan las tensiones dentro de la mesa política, pero el presidente toma la iniciativa con una actividad de alto… ">
+        <td class="tema-col"><b>16</b> · 1 medio</td>
+        <td class="num">01:45</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/11/29/la-importante-foto-que-busca-milei-y-el-resultado-que-la-casa-rosada-no-puede-predecir/" target="_blank" rel="noopener">La importante foto que busca Milei y el resultado que la Casa Rosada no puede predecir</a><div class="baj">El Gobierno finalizó una semana tensa en el plano financiero, pero con victorias políticas en el Congreso. Hay incógnitas sobre cómo se comportará el mercado en las próximas semanas. Continúan las tensiones dentro de la Mesa Política, pero el Presidente toma la iniciativa con una actividad de alto…</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Negociación política" data-medio="Infobae" data-texto="milei aplica el manual de supervivencia política: china y el pragmatismo de caja chica el presidente apeló al gigante asiático para calmar al mercado. la cumbre del g20 en miami y las condiciones que pondría el gobierno chino para destrabar el swap. bullrich baila al ritmo de la oposición. furia en el senado por la falta de negociación para el financiamiento universitario. con las… ">
+        <td class="tema-col"><b>17</b> · 1 medio</td>
+        <td class="num">01:44</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/11/29/milei-aplica-el-manual-de-supervivencia-politica-china-y-el-pragmatismo-de-caja-chica/" target="_blank" rel="noopener">Milei aplica el manual de supervivencia política: China y el pragmatismo de caja chica</a><div class="baj">El Presidente apeló al gigante asiático para calmar al mercado. La cumbre del G20 en Miami y las condiciones que pondría el gobierno chino para destrabar el swap. Bullrich baila al ritmo de la oposición. Furia en el Senado por la falta de negociación para el financiamiento universitario. Con las…</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Sesión" data-medio="elDiarioAR" data-texto="la reforma política no alcanza: milei se aleja de la primera vuelta y bullrich gana autonomía el riesgo país no se derrumbó después de que el senado aprobó la suspensión de las paso. una reforma con gusto a poco y una interna en tiempo de descuento. el día después de que el senado aprobó la reforma política, el riesgo país cayó por debajo de los mil puntos, pero cerró más arriba de lo que… ">
+        <td class="tema-col"><b>18</b> · 1 medio</td>
+        <td class="num">00:02</td>
+        <td>elDiarioAR</td>
+        <td><a href="https://www.eldiarioar.com/politica/reforma-politica-no-alcanza-milei-aleja-primera-vuelta-bullrich-gana-autonomia_1_13700719.html" target="_blank" rel="noopener">La reforma política no alcanza: Milei se aleja de la primera vuelta y Bullrich gana autonomía</a><div class="baj">El riesgo país no se derrumbó después de que el Senado aprobó la suspensión de las PASO. Una reforma con gusto a poco y una interna en tiempo de descuento. El día después de que el Senado aprobó la reforma política, el riesgo país cayó por debajo de los mil puntos, pero cerró más arriba de lo que…</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Otro" data-medio="C5N" data-texto="germán martínez en tvr: &#34;discutir entre caputo y sturzenegger es como hacerlo entre milei y bullrich&#34;  ">
+        <td class="tema-col"><b>19</b> · 1 medio</td>
+        <td class="num">22:59</td>
+        <td>C5N</td>
+        <td><a href="https://www.c5n.com/politica/german-martinez-tvr-discutir-caputo-y-sturzenegger-es-como-hacerlo-milei-y-bullrich-n255581" target="_blank" rel="noopener">Germán Martínez en TVR: &#34;Discutir entre Caputo y Sturzenegger es como hacerlo entre Milei y Bullrich&#34;</a></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Otro" data-medio="Página/12" data-texto="reclaman que el jefe de la side explique ante el congreso el reclutamiento de nuevos espías  ">
+        <td class="tema-col"><b>20</b> · 1 medio</td>
+        <td class="num">20:31</td>
+        <td>Página/12</td>
+        <td><a href="https://www.pagina12.com.ar/2026/11/27/reclaman-que-el-jefe-de-la-side-explique-ante-el-congreso-el-reclutamiento-de-nuevos-espias/" target="_blank" rel="noopener">Reclaman que el jefe de la SIDE explique ante el Congreso el reclutamiento de nuevos espías</a></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Sesión" data-medio="La Política Online" data-texto="bronca en el pj porque sus senadores votaron con el gobierno eliminar la elección directa en el parlasur el bloque del pj apoyó que los representantes del parlasur sean elegidos por el congreso. dicen que es para tener más días de descanso. ">
+        <td class="tema-col"><b>21</b> · 1 medio</td>
+        <td class="num">20:11</td>
+        <td>La Política Online</td>
+        <td><a href="https://www.lapoliticaonline.com/politica/bronca-en-el-peronismo-porque-sus-senadores-votaron-con-el-gobierno-la-modi/" target="_blank" rel="noopener">Bronca en el PJ porque sus senadores votaron con el gobierno eliminar la elección directa en el Parlasur</a><div class="baj">El bloque del PJ apoyó que los representantes del Parlasur sean elegidos por el Congreso. Dicen que es para tener más días de descanso.</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Comisión" data-medio="Clarín" data-texto="mauricio macri estrena documental y tiende un puente con la rosada: karina milei y patricia bullrich, invitadas estrella también irán ministros nacionales, su primo jefe de gobierno y reaparece marcos peña. &#34;se explora una alianza política&#34;, dijeron cerca de la jefa de senadores de lla. ">
+        <td class="tema-col"><b>22</b> · 1 medio</td>
+        <td class="num">18:31</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/politica/mauricio-macri-estrena-documental-tiende-puente-rosada-karina-milei-patricia-bullrich-invitadas-estrella_0_jVG456WZXW.html" target="_blank" rel="noopener">Mauricio Macri estrena documental y tiende un puente con la Rosada: Karina Milei y Patricia Bullrich, invitadas estrella</a><div class="baj">También irán ministros nacionales, su primo jefe de Gobierno y reaparece Marcos Peña. &#34;Se explora una alianza política&#34;, dijeron cerca de la jefa de senadores de LLA.</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Comisión</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Otro" data-medio="Clarín" data-texto="suspensión de las paso: el pj prepara su tercera cumbre con massa, máximo y kicillof y quiere dar el golpe en diputados  ">
+        <td class="tema-col"><b>23</b> · 1 medio</td>
+        <td class="num">17:18</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/politica/suspension-paso-pj-prepara-tercera-cumbre-massa-maximo-kicillof-quiere-dar-golpe-diputados_0_Saslugpirn.html" target="_blank" rel="noopener">Suspensión de las PASO: el PJ prepara su tercera cumbre con Massa, Máximo y Kicillof y quiere dar el golpe en Diputados</a></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Otro" data-medio="Perfil" data-texto="la diputada oficialista lemoine acusó a maría o&#39;donnell de mentir y milei la respaldó la referente de lla en el congreso la acusó de construir una “mentira” sobre una presunta censura a marcelo bonelli en clarín. el presidente la citó, habló de una “periodista mintiendo para ensuciar al gobierno” y, más tarde, lemoine le agradeció. leer más ">
+        <td class="tema-col"><b>24</b> · 1 medio</td>
+        <td class="num">14:52</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/lemoine-acuso-a-odonnell-de-mentir-y-milei-la-respaldo-ajDhv2y7qpx3" target="_blank" rel="noopener">La diputada oficialista Lemoine acusó a María O&#39;Donnell de mentir y Milei la respaldó</a><div class="baj">La referente de LLA en el Congreso la acusó de construir una “mentira” sobre una presunta censura a Marcelo Bonelli en Clarín. El Presidente la citó, habló de una “periodista mintiendo para ensuciar al gobierno” y, más tarde, Lemoine le agradeció. Leer más</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Otro" data-medio="Senado (prensa)" data-texto="por el día de la provincialización de santa cruz el congreso se viste de azul con motivo del día de la provincialización de santa cruz, el palacio legislativo se ilumina de color azul, en reconocimiento a este acontecimiento significativo para la historia institucional de la provincia y en valoración de su importancia en la co... ">
+        <td class="tema-col"><b>25</b> · 1 medio</td>
+        <td class="num">00:00</td>
+        <td>Senado (prensa)</td>
+        <td><a href="https://www.senado.gob.ar/prensa/24673/noticias" target="_blank" rel="noopener">POR EL DÍA DE LA PROVINCIALIZACIÓN DE SANTA CRUZ EL CONGRESO SE VISTE DE AZUL</a><div class="baj">Con motivo del Día de la Provincialización de Santa Cruz, el Palacio Legislativo se ilumina de color azul, en reconocimiento a este acontecimiento significativo para la historia institucional de la provincia y en valoración de su importancia en la co...</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Otro</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+
+<footer id="fuentes">
+  <div class="panel">
+    <b>Fuentes.</b> Corrida del 2026-11-29 a las 13:53 hs (hora argentina) ·
+    <span class="estado-ok">18 respondieron bien</span> · <span class="estado-mal">3 no respondieron</span>.
+    <ul>
+<li><span class="estado-mal">✕</span> <b>Diputados (agenda)</b>: https://www.hcdn.gob.ar/comisiones/agenda/: HTTPStatusError: Client error &#39;403 Forbidden&#39; for url &#39;https://www.hcdn.gob.ar/comisiones/agenda/&#39;
+For more information check:...</li><li><span class="estado-mal">✕</span> <b>Diputados (prensa)</b>: https://www.hcdn.gob.ar/prensa/: HTTPStatusError: Client error &#39;403 Forbidden&#39; for url &#39;https://www.hcdn.gob.ar/prensa/&#39;
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403</li><li><span class="estado-mal">✕</span> <b>Boletín Oficial</b>: no se leyó ningún ítem (¿cambió el formato?)</li>    </ul>
+<div class="meta" style="margin-top:6px">X/Twitter: no se consultó (desactivado en cuentas_x.yaml).</div>  </div>
+</footer>
+</div>
+<div id="tip" role="tooltip"></div>
+
+<script>
+(function () {
+  // Tooltip para barras y columnas
+  var tip = document.getElementById('tip');
+  document.addEventListener('mousemove', function (ev) {
+    var el = ev.target.closest('[data-tip]');
+    if (!el) { tip.style.opacity = 0; return; }
+    tip.textContent = el.getAttribute('data-tip');
+    var x = Math.min(ev.clientX + 12, window.innerWidth - tip.offsetWidth - 8);
+    tip.style.left = x + 'px';
+    tip.style.top = (ev.clientY + 14) + 'px';
+    tip.style.opacity = 1;
+  });
+
+  // Filtros de la tabla
+  var filas = Array.prototype.slice.call(document.querySelectorAll('#tabla tbody tr'));
+  var campos = { camara: document.getElementById('f-camara'), tipo: document.getElementById('f-tipo'),
+                 medio: document.getElementById('f-medio') };
+  var texto = document.getElementById('f-texto');
+  var cuenta = document.getElementById('cuenta');
+  function quitarTildes(s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+  function aplicar() {
+    var q = quitarTildes(texto.value.trim().toLowerCase());
+    var visibles = 0;
+    filas.forEach(function (tr) {
+      var ok = Object.keys(campos).every(function (k) { return !campos[k].value || tr.dataset[k] === campos[k].value; });
+      if (ok && q) ok = quitarTildes(tr.dataset.texto).indexOf(q) !== -1;
+      tr.hidden = !ok;
+      if (ok) visibles++;
+    });
+    cuenta.textContent = 'Mostrando ' + visibles + ' de ' + filas.length + ' notas';
+  }
+  Object.keys(campos).forEach(function (k) { campos[k].addEventListener('change', aplicar); });
+  texto.addEventListener('input', aplicar);
+  aplicar();
+})();
+</script>
+</body>
+</html>
