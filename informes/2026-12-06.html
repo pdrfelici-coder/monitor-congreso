@@ -1,0 +1,863 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Congreso · 2026-12-06</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e; --muted: #6d6b65;
+  --grid: #e1e0d9; --axis: #c3c2b7; --ring: rgba(11,11,11,.10); --wash: #f0efec;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --deemph: #aeaca4;
+  --link: #1c5cab; --good: #006300; --critical: #d03b3b; --warning-ink: #8a5a00;
+  --sesion-bg: #eef4fc;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --ink: #ffffff; --ink-2: #c3c2b7; --muted: #9a988f;
+    --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,.10); --wash: #262624;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --deemph: #4a4945;
+    --link: #86b6ef; --good: #0ca30c; --critical: #e66767; --warning-ink: #fab219;
+    --sesion-bg: #17263a;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d; --surface: #1a1a19; --ink: #ffffff; --ink-2: #c3c2b7; --muted: #9a988f;
+  --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,.10); --wash: #262624;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --deemph: #4a4945;
+  --link: #86b6ef; --good: #0ca30c; --critical: #e66767; --warning-ink: #fab219;
+  --sesion-bg: #17263a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 24px 16px 48px; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; margin-bottom: 20px; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+h1 { font-size: 26px; margin: 2px 0 0; font-weight: 650; }
+h2 { font-size: 13px; font-weight: 650; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); margin: 32px 0 12px; }
+.meta { color: var(--ink-2); font-size: 13px; }
+.panel { background: var(--surface); border-radius: 12px; box-shadow: 0 0 0 1px var(--ring); }
+
+/* KPIs */
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.kpi { padding: 14px 16px; }
+.kpi .lbl { font-size: 13px; color: var(--ink-2); }
+.kpi .val { font-size: 34px; font-weight: 650; line-height: 1.15; margin-top: 2px; }
+.kpi .sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.kpi .sub.up { color: var(--good); }
+.kpi.alerta .val { color: var(--critical); }
+.icono { display: inline-block; width: 1em; text-align: center; }
+
+/* Tarjetas top */
+.top { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+.card { padding: 14px 16px 12px; display: flex; flex-direction: column; gap: 8px; }
+.card.primero { grid-column: 1 / -1; }
+.card-head { display: flex; align-items: center; gap: 10px; }
+.puesto { width: 26px; height: 26px; border-radius: 50%; background: var(--wash); display: grid; place-items: center;
+  font-weight: 650; font-size: 13px; color: var(--ink-2); flex: none; }
+.cobertura { font-size: 13px; color: var(--ink-2); display: flex; align-items: center; gap: 8px; }
+.cobertura b { font-size: 20px; color: var(--ink); font-weight: 650; }
+.pips { display: inline-flex; gap: 2px; }
+.pips i { width: 8px; height: 8px; border-radius: 2px; background: var(--s1); display: block; }
+.card h3 { margin: 0; font-size: 17px; line-height: 1.3; font-weight: 600; }
+.card.primero h3 { font-size: 21px; }
+.card h3 a { color: var(--ink); }
+.card p.bajada { margin: 0; color: var(--ink-2); font-size: 14px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--wash); color: var(--ink-2);
+  display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.chip.proyecto { box-shadow: inset 0 0 0 1px var(--axis); background: transparent; color: var(--ink); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex: none; display: inline-block; }
+.dot.c1 { background: var(--s1); } .dot.c2 { background: var(--s2); } .dot.c3 { background: var(--s3); }
+.medios { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; margin-top: auto;
+  padding-top: 8px; border-top: 1px solid var(--grid); }
+
+/* Agenda */
+.agenda { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+.dia { padding: 12px 14px; }
+.dia h4 { margin: 0 0 8px; font-size: 14px; font-weight: 650; display: flex; gap: 8px; align-items: center; }
+.hoy-tag { font-size: 11px; font-weight: 650; text-transform: uppercase; letter-spacing: .05em; background: var(--s1); color: #fff;
+  padding: 1px 6px; border-radius: 4px; }
+.ev { display: grid; grid-template-columns: 44px 1fr; gap: 2px 8px; padding: 6px 0; border-top: 1px solid var(--grid); font-size: 13.5px; }
+.ev:first-of-type { border-top: 0; }
+.ev .hora { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.ev .tit { font-weight: 550; display: flex; gap: 6px; align-items: baseline; }
+.ev .tit .dot { transform: translateY(-1px); }
+.ev .det { grid-column: 2; color: var(--ink-2); font-size: 12.5px; }
+.ev.sesion { background: var(--sesion-bg); margin: 0 -8px; padding: 8px; border-radius: 8px; border-top: 0; }
+.ev.sesion .tit { font-weight: 700; }
+.ev.suspendida .tit span.t { text-decoration: line-through; color: var(--muted); }
+.tag { font-size: 11px; font-weight: 650; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2); }
+.tag.warn { color: var(--warning-ink); }
+details summary { cursor: pointer; color: var(--muted); font-size: 12px; list-style: none; }
+details summary::-webkit-details-marker { display: none; }
+details[open] summary { margin-bottom: 2px; }
+.vacio { color: var(--muted); font-size: 13.5px; padding: 12px 14px; }
+
+/* Gráficos */
+.graficos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.graf { padding: 14px 16px 16px; }
+.graf.ancho { grid-column: 1 / -1; }
+.graf h3 { margin: 0; font-size: 15px; font-weight: 600; }
+.graf .nota { font-size: 12.5px; color: var(--muted); margin: 2px 0 12px; }
+.leyenda { display: flex; gap: 14px; font-size: 12.5px; color: var(--ink-2); margin: -4px 0 10px; }
+.leyenda span { display: inline-flex; align-items: center; gap: 6px; }
+.key-bar { width: 14px; height: 8px; border-radius: 2px; background: var(--s1); }
+.key-tick { width: 2px; height: 14px; background: var(--ink); }
+.barras { display: grid; grid-template-columns: minmax(90px, 34%) 1fr; gap: 4px 10px; align-items: center; }
+.barras .lbl { font-size: 13px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.track { position: relative; height: 22px; display: flex; align-items: center; border-left: 1px solid var(--axis); }
+.bar { height: 16px; background: var(--s1); border-radius: 0 4px 4px 0; min-width: 2px; }
+.track .v { font-size: 12.5px; color: var(--ink-2); margin-left: 6px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tick { position: absolute; top: 1px; bottom: 1px; width: 2px; background: var(--ink); border-radius: 1px;
+  box-shadow: 0 0 0 2px var(--surface); }
+.columnas { display: flex; align-items: flex-end; gap: 2px; height: 150px; border-bottom: 1px solid var(--axis); padding: 18px 0 0; }
+.col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; position: relative; }
+.col .c { width: 100%; max-width: 24px; background: var(--deemph); border-radius: 4px 4px 0 0; min-height: 2px; }
+.col.hoy .c { background: var(--s1); }
+.col .cap { font-size: 12.5px; font-weight: 650; margin-bottom: 4px; }
+.col.sin-datos .c { background: transparent; box-shadow: inset 0 0 0 1px var(--grid); height: 100%; border-radius: 4px 4px 0 0; }
+.ejes { display: flex; gap: 2px; margin-top: 6px; }
+.ejes span { flex: 1; text-align: center; font-size: 11.5px; color: var(--muted); }
+.ejes span.hoy { color: var(--ink); font-weight: 650; }
+[data-tip] { cursor: default; }
+#tip { position: fixed; pointer-events: none; z-index: 10; background: var(--ink); color: var(--surface); font-size: 12.5px;
+  padding: 6px 9px; border-radius: 6px; max-width: 320px; opacity: 0; transition: opacity .08s; }
+
+/* Tabla */
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--grid); }
+.filtros select, .filtros input { font: inherit; font-size: 13.5px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--axis);
+  background: var(--surface); color: var(--ink); }
+.filtros input { flex: 1; min-width: 160px; }
+.filtros .cuenta { font-size: 12.5px; color: var(--muted); margin-left: auto; }
+.tabla-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th { text-align: left; font-size: 12px; font-weight: 600; color: var(--muted); padding: 8px 10px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+td { padding: 8px 10px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+td.num { font-variant-numeric: tabular-nums; color: var(--ink-2); white-space: nowrap; }
+td .baj { color: var(--ink-2); font-size: 12.5px; margin-top: 2px; }
+tr.inicio-tema td { border-top: 2px solid var(--axis); }
+td.tema-col { color: var(--ink-2); font-size: 12.5px; min-width: 150px; }
+tr[hidden] { display: none; }
+
+/* X y pie */
+.tuits { padding: 4px 14px; }
+.tuit { padding: 8px 0; border-top: 1px solid var(--grid); font-size: 13.5px; }
+.tuit:first-child { border-top: 0; }
+footer { margin-top: 32px; font-size: 13px; color: var(--ink-2); }
+footer .panel { padding: 12px 14px; }
+footer ul { margin: 6px 0 0; padding-left: 18px; }
+footer li { margin: 2px 0; overflow-wrap: anywhere; }
+.estado-ok { color: var(--good); font-weight: 600; }
+.estado-mal { color: var(--critical); font-weight: 600; }
+
+@media (max-width: 760px) {
+  .kpis { grid-template-columns: 1fr 1fr; }
+  .graficos { grid-template-columns: 1fr; }
+  .top, .agenda { grid-template-columns: 1fr; }
+  h1 { font-size: 22px; }
+  .kpi .val { font-size: 28px; }
+}
+@media print {
+  .filtros, #tip { display: none; }
+  body { background: #fff; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div>
+    <div class="eyebrow">Monitor del Congreso</div>
+    <h1>Domingo 6 de diciembre de 2026</h1>
+  </div>
+  <div class="meta"><a href="archivo.html">Días anteriores</a> · Corrida 13:58 hs · 19/21 fuentes respondieron · <a href="#fuentes">2 caídas</a></div>
+</header>
+
+<section class="kpis" aria-label="Resumen">
+  <div class="panel kpi">
+    <div class="lbl">Notas sobre el Congreso</div>
+    <div class="val">45</div>
+      <div class="sub ">▼ -44% vs. promedio de 6 días (80)</div>
+  </div>
+  <div class="panel kpi"><div class="lbl">Temas</div><div class="val">27</div>
+    <div class="sub">6 cubiertos por 2+ medios</div></div>
+  <div class="panel kpi"><div class="lbl">Medios con cobertura</div><div class="val">13</div>
+    <div class="sub">incluye fuentes oficiales</div></div>
+  <div class="panel kpi alerta"><div class="lbl">Fuentes caídas</div>
+    <div class="val"><span class="icono" aria-hidden="true">!</span>2</div>
+    <div class="sub"><a href="#fuentes">ver cuáles</a></div></div>
+</section>
+
+<h2>Lo más cubierto</h2>
+<section class="top">
+  <article class="panel card primero">
+    <div class="card-head">
+      <span class="puesto">1</span>
+      <span class="cobertura"><b>9</b> medios
+        <span class="pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+· 12 notas</span>
+    </div>
+    <h3><a href="https://tn.com.ar/politica/2026/12/05/milei-anticipa-la-campana-2027-con-un-acto-para-resaltar-el-triunfo-de-karina-en-la-interna-y-condicionar-a-los-gobernadores/" target="_blank" rel="noopener">Javier Milei encabezó el Congreso de la Juventud de LLA en Rosario: “Vamos a ganar en primera vuelta y enterrar el pasado decadente”</a></h3>
+    <div class="chips">
+      <span class="chip"><span class="dot "></span>Sin determinar</span>
+      <span class="chip">Negociación política</span>
+    </div>
+    <div class="medios">
+<a href="https://tn.com.ar/politica/2026/12/05/milei-anticipa-la-campana-2027-con-un-acto-para-resaltar-el-triunfo-de-karina-en-la-interna-y-condicionar-a-los-gobernadores/" target="_blank" rel="noopener" title="Javier Milei encabezó el Congreso de la Juventud de LLA en Rosario: “Vamos a ganar en primera vuelta y enterrar el pasado decadente”">TN ↗</a><a href="https://www.a24.com/politica/javier-milei-habla-en-congreso-nacional-la-juventud-lla-n1623129" target="_blank" rel="noopener" title="Javier Milei encabezó el Congreso de la Juventud de LLA: &#34;Vamos a enterrar el pasado&#34;">A24 ↗</a><a href="https://www.clarin.com/politica/javier-milei-medidas-vivo-segui-todas-novedades-gobierno-minuto-minuto_0_NQ5WDY1cg4.html" target="_blank" rel="noopener" title="Javier Milei y sus medidas, EN VIVO: seguí todas las novedades del Gobierno minuto a minuto">Clarín ↗</a><a href="https://www.infobae.com/politica/2026/12/05/javier-milei-cierra-el-acto-de-la-juventud-libertaria-en-rosario/" target="_blank" rel="noopener" title="Milei arengó a la juventud libertaria en Rosario y apuntó contra el kirchnerismo: “Les vamos a ganar en primera vuelta”">Infobae ↗</a><a href="https://www.perfil.com/politica/el-breve-discurso-baile-de-karina-milei-en-rosario-dio-que-hablar-en-las-redes-sociales-az6yC1z3QrXq" target="_blank" rel="noopener" title="El breve discurso-baile de Karina Milei en Rosario dio que hablar en las redes sociales">Perfil ↗</a><a href="https://www.eldiarioar.com/politica/milei-apunto-cristina-lula-juventud-libertaria-hundir-pasado-decadente_1_13719682.html" target="_blank" rel="noopener" title="Milei apuntó contra Cristina y Lula ante la juventud libertaria: “Vamos a hundir ese pasado decadente”">elDiarioAR ↗</a><a href="https://www.cronista.com/economia-politica/milei-calienta-la-campana-electoral-de-2027-con-un-mensaje-a-los-jovenes-hay-que-enterrar-al-pasado-decadente/" target="_blank" rel="noopener" title="Milei calentó la campaña ante miles de jóvenes con una fuerte apuesta por la reelección: “Vamos a ganar en primera vuelta”">El Cronista ↗</a><a href="https://www.lanacion.com.ar/politica/milei-arengo-a-una-multitud-de-jovenes-en-rosario-hoy-la-alegria-es-liberal-nid05122026/" target="_blank" rel="noopener" title="Javier Milei apuntó contra el kirchnerismo y arengó a una multitud de jóvenes en un acto en Rosario: “No vamos a volver al pasado”">La Nación ↗</a><a href="https://www.clarin.com/videos/llego-milei-congreso-juventud-lla-rosario_3_lRRfxTiWtV.html" target="_blank" rel="noopener" title="Así llegó Milei al Congreso de la Juventud de LLA en Rosario">Clarín ↗</a><a href="https://www.lanacion.com.ar/politica/milei-va-a-rosario-para-un-acto-con-la-juventud-de-lla-cruzado-por-dos-polemicos-videos-y-un-evento-nid05122026/" target="_blank" rel="noopener" title="Milei está en Rosario para un acto con la juventud de LLA">La Nación ↗</a><a href="https://www.perfil.com/politica/javier-milei-habla-congreso-nacional-juventud-libertad-avanza-rosario-ab8Ng2h0In4X" target="_blank" rel="noopener" title="Milei habló en el Congreso de la Juventud de LLA: &#34;Vuelven para ser más chorros y más corruptos&#34;">Perfil ↗</a><a href="https://www.c5n.com/politica/milei-discurso-congreso-juventud-libertad-avanza-rosario-5-diciembre-2026" target="_blank" rel="noopener" title="En modo campaña, Javier Milei cerró el Congreso de la Juventud de LLA: &#34;Con la ayuda de ustedes seremos gobierno nuevamente&#34;">C5N ↗</a>    </div>
+  </article>
+  <article class="panel card ">
+    <div class="card-head">
+      <span class="puesto">2</span>
+      <span class="cobertura"><b>3</b> medios
+        <span class="pips" aria-hidden="true"><i></i><i></i><i></i></span>
+</span>
+    </div>
+    <h3><a href="https://www.clarin.com/politica/murio-roberto-salvarezza-exministro-ciencia-tecnologia-alberto-fernandez_0_tr73TC7P58.html" target="_blank" rel="noopener">Murió Roberto Salvarezza, exministro de Ciencia y Tecnología de Alberto Fernández</a></h3>
+<p class="bajada">Tenía 74 años. También fue diputado nacional entre 2017 y 2019, y presidente del Conicet durante el segundo mandato de Cristina Kirchner. Desde 2024 conducía el Directorio de la Comisión de Investigaciones Científicas (CIC) de la provincia de Buenos Aires. Los mensajes de despedida.</p>    <div class="chips">
+      <span class="chip"><span class="dot c1"></span>Diputados</span>
+      <span class="chip">Comisión</span>
+    </div>
+    <div class="medios">
+<a href="https://www.clarin.com/politica/murio-roberto-salvarezza-exministro-ciencia-tecnologia-alberto-fernandez_0_tr73TC7P58.html" target="_blank" rel="noopener" title="Murió Roberto Salvarezza, exministro de Ciencia y Tecnología de Alberto Fernández">Clarín ↗</a><a href="https://www.parlamentario.com/2026/12/05/fallecio-roberto-salvarezza-exdiputado-nacional-y-referente-de-la-ciencia-argentina/" target="_blank" rel="noopener" title="Falleció Roberto Salvarezza, exdiputado nacional y referente de la ciencia argentina">Parlamentario.com ↗</a><a href="https://www.ambito.com/politica/murio-roberto-salvarezza-exministro-ciencia-la-nacion-n6352981" target="_blank" rel="noopener" title="Murió Roberto Salvarezza, exministro de Ciencia de la Nación">Ámbito ↗</a>    </div>
+  </article>
+  <article class="panel card ">
+    <div class="card-head">
+      <span class="puesto">3</span>
+      <span class="cobertura"><b>2</b> medios
+        <span class="pips" aria-hidden="true"><i></i><i></i></span>
+</span>
+    </div>
+    <h3><a href="https://www.clarin.com/politica/avanza-acuerdo-diputados-silla-vacante-magistratura-opositores-ponen-alerta_0_rTZGXa9UgQ.html" target="_blank" rel="noopener">Avanza el acuerdo en Diputados por la silla vacante en la Magistratura y opositores se ponen en alerta</a></h3>
+<p class="bajada">En noviembre vencieron los mandatos de los ocho consejeros que les corresponden a ambas cámaras. Faltaba designar uno en la Cámara baja, y negociaron entre el Gobierno, el PRO y Provincias Unidas.</p>    <div class="chips">
+      <span class="chip"><span class="dot c1"></span>Diputados</span>
+      <span class="chip">Negociación política</span>
+    </div>
+    <div class="medios">
+<a href="https://www.clarin.com/politica/avanza-acuerdo-diputados-silla-vacante-magistratura-opositores-ponen-alerta_0_rTZGXa9UgQ.html" target="_blank" rel="noopener" title="Avanza el acuerdo en Diputados por la silla vacante en la Magistratura y opositores se ponen en alerta">Clarín ↗</a><a href="https://www.perfil.com/politica/la-rotacion-de-una-banca-en-el-consejo-de-la-magistratura-desato-una-nueva-disputa-en-diputados-axfY83D8DRVH" target="_blank" rel="noopener" title="La rotación de una banca en el Consejo de la Magistratura desató una nueva disputa en Diputados">Perfil ↗</a>    </div>
+  </article>
+  <article class="panel card ">
+    <div class="card-head">
+      <span class="puesto">4</span>
+      <span class="cobertura"><b>2</b> medios
+        <span class="pips" aria-hidden="true"><i></i><i></i></span>
+</span>
+    </div>
+    <h3><a href="https://www.perfil.com/politica/marcela-pagano-confeso-desear-que-milei-no-termine-su-mandato-explico-como-se-lo-podria-destituir-y-definio-a-caputo-como-un-cuevero-de-baja-monta-ayJyV5k6AtkF" target="_blank" rel="noopener">Marcela Pagano confesó desear que Milei no termine su mandato, explicó como se lo podría destituir, y definió a Caputo como un “cuevero de baja monta”</a></h3>
+<p class="bajada">La diputada también denunció que &#34;no hay superávit fiscal&#34;. Y aseguró que lo que está haciendo el Gobierno &#34;es timbear dinero de otras cajas para poder maquillar con intereses financieros algunos números&#34;. Leer más</p>    <div class="chips">
+      <span class="chip"><span class="dot c1"></span>Diputados</span>
+      <span class="chip">Otro</span>
+    </div>
+    <div class="medios">
+<a href="https://www.perfil.com/politica/marcela-pagano-confeso-desear-que-milei-no-termine-su-mandato-explico-como-se-lo-podria-destituir-y-definio-a-caputo-como-un-cuevero-de-baja-monta-ayJyV5k6AtkF" target="_blank" rel="noopener" title="Marcela Pagano confesó desear que Milei no termine su mandato, explicó como se lo podría destituir, y definió a Caputo como un “cuevero de baja monta”">Perfil ↗</a><a href="https://www.lanacion.com.ar/politica/marcela-pagano-dijo-que-desea-que-milei-no-logre-terminar-su-mandato-nid05122026/" target="_blank" rel="noopener" title="Marcela Pagano dijo que desea que Milei no logre terminar su mandato">La Nación ↗</a>    </div>
+  </article>
+  <article class="panel card ">
+    <div class="card-head">
+      <span class="puesto">5</span>
+      <span class="cobertura"><b>2</b> medios
+        <span class="pips" aria-hidden="true"><i></i><i></i></span>
+</span>
+    </div>
+    <h3><a href="https://www.infobae.com/politica/2026/12/05/la-juventud-karinista-tendra-su-primer-acto-con-javier-milei-y-buscan-ganar-poder-rumbo-a-las-elecciones-del-2027/" target="_blank" rel="noopener">La juventud karinista tendrá su primer acto con Javier Milei y busca ganar poder rumbo a las elecciones del 2027</a></h3>
+<p class="bajada">El Presidente cerrará el Congreso Nacional de los jóvenes estructurados en el partido de La Libertad Avanza en Rosario. Esperan más de 5.500 militantes y una foto que muestre estructura y alcance hacia el armado de las listas. Las Fuerzas del Cielo tuvieron su evento blue en el Gran Rex con La Misa…</p>    <div class="chips">
+      <span class="chip"><span class="dot "></span>Sin determinar</span>
+      <span class="chip">Otro</span>
+    </div>
+    <div class="medios">
+<a href="https://www.infobae.com/politica/2026/12/05/la-juventud-karinista-tendra-su-primer-acto-con-javier-milei-y-buscan-ganar-poder-rumbo-a-las-elecciones-del-2027/" target="_blank" rel="noopener" title="La juventud karinista tendrá su primer acto con Javier Milei y busca ganar poder rumbo a las elecciones del 2027">Infobae ↗</a><a href="https://www.lanacion.com.ar/politica/el-gordo-dan-llevo-la-misa-al-gran-rex-la-presencia-de-santiago-caputo-y-el-mensaje-al-sector-de-nid05122026/" target="_blank" rel="noopener" title="El Gordo Dan llevó “La Misa” al Gran Rex: la presencia de Santiago Caputo y el mensaje al sector de Karina Milei">La Nación ↗</a>    </div>
+  </article>
+</section>
+
+<h2>Agenda legislativa</h2>
+<div class="panel vacio">No hay sesiones ni reuniones de comisión publicadas para los próximos días.</div>
+<p class="meta" style="margin-top:8px"><span class="dot c1"></span> Diputados &nbsp; <span class="dot c2"></span> Senado &nbsp; <span class="dot c3"></span> Ambas / bicameral</p>
+
+<h2>Volumen</h2>
+<section class="graficos">
+  <div class="panel graf">
+    <h3>Notas sobre el Congreso por día</h3>
+    <div class="nota">Hoy contra los 7 días anteriores · promedio 80 · los días sin corrida quedan vacíos</div>
+    <div class="columnas" role="img" aria-label="Notas por día, últimos 8 días">
+      <div class="col  "
+           data-tip="Do 29: 39 notas">
+        <div class="c" style="height: 34.8%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Lu 30: 65 notas">
+        <div class="c" style="height: 58.0%"></div>
+      </div>
+      <div class="col  sin-datos"
+           data-tip="Ma 1: sin corrida">
+        <div class="c" style="height: 100%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Mi 2: 103 notas">
+        <div class="c" style="height: 92.0%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Ju 3: 112 notas">
+        <div class="c" style="height: 100.0%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Vi 4: 106 notas">
+        <div class="c" style="height: 94.6%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Sá 5: 54 notas">
+        <div class="c" style="height: 48.2%"></div>
+      </div>
+      <div class="col hoy "
+           data-tip="Do 6: 45 notas">
+<span class="cap">45</span>        <div class="c" style="height: 40.2%"></div>
+      </div>
+    </div>
+    <div class="ejes"><span class="">Do 29</span><span class="">Lu 30</span><span class="">Ma 1</span><span class="">Mi 2</span><span class="">Ju 3</span><span class="">Vi 4</span><span class="">Sá 5</span><span class="hoy">Hoy</span></div>
+  </div>
+
+  <div class="panel graf">
+    <h3>Notas por medio</h3>
+    <div class="nota">Hoy, con el promedio diario de los 7 días anteriores</div>
+<div class="leyenda"><span><i class="key-bar"></i>Hoy</span><span><i class="key-tick"></i>Promedio 7 días</span></div>    <div class="barras">
+      <span class="lbl" title="Perfil">Perfil</span>
+      <span class="track" data-tip="Perfil: 11 hoy · promedio 10.5">
+        <span class="bar" style="width: 69.5%"></span><span class="v">11</span>
+<span class="tick" style="left: calc(66.3% - 1px)"></span>      </span>
+      <span class="lbl" title="El Cronista">El Cronista</span>
+      <span class="track" data-tip="El Cronista: 6 hoy · promedio 2.2">
+        <span class="bar" style="width: 37.9%"></span><span class="v">6</span>
+<span class="tick" style="left: calc(13.7% - 1px)"></span>      </span>
+      <span class="lbl" title="Infobae">Infobae</span>
+      <span class="track" data-tip="Infobae: 5 hoy · promedio 9.8">
+        <span class="bar" style="width: 31.6%"></span><span class="v">5</span>
+<span class="tick" style="left: calc(62.1% - 1px)"></span>      </span>
+      <span class="lbl" title="La Nación">La Nación</span>
+      <span class="track" data-tip="La Nación: 5 hoy · promedio 5.8">
+        <span class="bar" style="width: 31.6%"></span><span class="v">5</span>
+<span class="tick" style="left: calc(36.8% - 1px)"></span>      </span>
+      <span class="lbl" title="Clarín">Clarín</span>
+      <span class="track" data-tip="Clarín: 4 hoy · promedio 9.0">
+        <span class="bar" style="width: 25.3%"></span><span class="v">4</span>
+<span class="tick" style="left: calc(56.8% - 1px)"></span>      </span>
+      <span class="lbl" title="Parlamentario.com">Parlamentario.com</span>
+      <span class="track" data-tip="Parlamentario.com: 3 hoy · promedio 15.8">
+        <span class="bar" style="width: 18.9%"></span><span class="v">3</span>
+<span class="tick" style="left: calc(100.0% - 1px)"></span>      </span>
+      <span class="lbl" title="Ámbito">Ámbito</span>
+      <span class="track" data-tip="Ámbito: 3 hoy · promedio 5.3">
+        <span class="bar" style="width: 18.9%"></span><span class="v">3</span>
+<span class="tick" style="left: calc(33.7% - 1px)"></span>      </span>
+      <span class="lbl" title="TN">TN</span>
+      <span class="track" data-tip="TN: 2 hoy · promedio 5.3">
+        <span class="bar" style="width: 12.6%"></span><span class="v">2</span>
+<span class="tick" style="left: calc(33.7% - 1px)"></span>      </span>
+      <span class="lbl" title="C5N">C5N</span>
+      <span class="track" data-tip="C5N: 2 hoy · promedio 2.2">
+        <span class="bar" style="width: 12.6%"></span><span class="v">2</span>
+<span class="tick" style="left: calc(13.7% - 1px)"></span>      </span>
+      <span class="lbl" title="A24">A24</span>
+      <span class="track" data-tip="A24: 1 hoy · promedio 1.2">
+        <span class="bar" style="width: 6.3%"></span><span class="v">1</span>
+<span class="tick" style="left: calc(7.4% - 1px)"></span>      </span>
+      <span class="lbl" title="elDiarioAR">elDiarioAR</span>
+      <span class="track" data-tip="elDiarioAR: 1 hoy · promedio 2.0">
+        <span class="bar" style="width: 6.3%"></span><span class="v">1</span>
+<span class="tick" style="left: calc(12.6% - 1px)"></span>      </span>
+      <span class="lbl" title="Página/12">Página/12</span>
+      <span class="track" data-tip="Página/12: 1 hoy · promedio 4.2">
+        <span class="bar" style="width: 6.3%"></span><span class="v">1</span>
+<span class="tick" style="left: calc(26.3% - 1px)"></span>      </span>
+      <span class="lbl" title="Letra P">Letra P</span>
+      <span class="track" data-tip="Letra P: 1 hoy · promedio 1.5">
+        <span class="bar" style="width: 6.3%"></span><span class="v">1</span>
+<span class="tick" style="left: calc(9.5% - 1px)"></span>      </span>
+    </div>
+  </div>
+
+  <div class="panel graf ancho">
+    <h3>Notas por tema</h3>
+    <div class="nota">Los 10 temas con más cobertura · el número entre paréntesis es la cantidad de medios</div>
+    <div class="barras">
+      <span class="lbl" title="Javier Milei encabezó el Congreso de la Juventud de LLA en Rosario: “Vamos a ganar en primera vuelta y enterrar el pasado decadente”">1. Javier Milei encabezó el Congreso de la Juventud de LLA en Rosario: “Vamos a ganar en primera vuelta y enterrar el pasado decadente”</span>
+      <span class="track" data-tip="Javier Milei encabezó el Congreso de la Juventud de LLA en Rosario: “Vamos a ganar en primera vuelta y enterrar el pasado decadente” — 12 notas, 9 medios">
+        <span class="bar" style="width: 100.0%"></span><span class="v">12 (9)</span>
+      </span>
+      <span class="lbl" title="Murió Roberto Salvarezza, exministro de Ciencia y Tecnología de Alberto Fernández">2. Murió Roberto Salvarezza, exministro de Ciencia y Tecnología de Alberto Fernández</span>
+      <span class="track" data-tip="Murió Roberto Salvarezza, exministro de Ciencia y Tecnología de Alberto Fernández — 3 notas, 3 medios">
+        <span class="bar" style="width: 25.0%"></span><span class="v">3 (3)</span>
+      </span>
+      <span class="lbl" title="Avanza el acuerdo en Diputados por la silla vacante en la Magistratura y opositores se ponen en alerta">3. Avanza el acuerdo en Diputados por la silla vacante en la Magistratura y opositores se ponen en alerta</span>
+      <span class="track" data-tip="Avanza el acuerdo en Diputados por la silla vacante en la Magistratura y opositores se ponen en alerta — 2 notas, 2 medios">
+        <span class="bar" style="width: 16.7%"></span><span class="v">2 (2)</span>
+      </span>
+      <span class="lbl" title="Marcela Pagano confesó desear que Milei no termine su mandato, explicó como se lo podría destituir, y definió a Caputo como un “cuevero de baja monta”">4. Marcela Pagano confesó desear que Milei no termine su mandato, explicó como se lo podría destituir, y definió a Caputo como un “cuevero de baja monta”</span>
+      <span class="track" data-tip="Marcela Pagano confesó desear que Milei no termine su mandato, explicó como se lo podría destituir, y definió a Caputo como un “cuevero de baja monta” — 2 notas, 2 medios">
+        <span class="bar" style="width: 16.7%"></span><span class="v">2 (2)</span>
+      </span>
+      <span class="lbl" title="La juventud karinista tendrá su primer acto con Javier Milei y busca ganar poder rumbo a las elecciones del 2027">5. La juventud karinista tendrá su primer acto con Javier Milei y busca ganar poder rumbo a las elecciones del 2027</span>
+      <span class="track" data-tip="La juventud karinista tendrá su primer acto con Javier Milei y busca ganar poder rumbo a las elecciones del 2027 — 2 notas, 2 medios">
+        <span class="bar" style="width: 16.7%"></span><span class="v">2 (2)</span>
+      </span>
+      <span class="lbl" title="Los senadores cobrarán más de $13 millones en enero y se amplía la brecha salarial con los diputados">6. Los senadores cobrarán más de $13 millones en enero y se amplía la brecha salarial con los diputados</span>
+      <span class="track" data-tip="Los senadores cobrarán más de $13 millones en enero y se amplía la brecha salarial con los diputados — 2 notas, 2 medios">
+        <span class="bar" style="width: 16.7%"></span><span class="v">2 (2)</span>
+      </span>
+      <span class="lbl" title="El Gobierno reenvió su proyecto de &#34;Competitividad Financiera&#34;: qué propone para plazos fijos y el mercado de valores">7. El Gobierno reenvió su proyecto de &#34;Competitividad Financiera&#34;: qué propone para plazos fijos y el mercado de valores</span>
+      <span class="track" data-tip="El Gobierno reenvió su proyecto de &#34;Competitividad Financiera&#34;: qué propone para plazos fijos y el mercado de valores — 2 notas, 1 medio">
+        <span class="bar" style="width: 16.7%"></span><span class="v">2 (1)</span>
+      </span>
+      <span class="lbl" title="Propato vinculó la causa Malvinas con la defensa de los recursos estratégicos en una jornada de la Universidad Nacional del Oeste">8. Propato vinculó la causa Malvinas con la defensa de los recursos estratégicos en una jornada de la Universidad Nacional del Oeste</span>
+      <span class="track" data-tip="Propato vinculó la causa Malvinas con la defensa de los recursos estratégicos en una jornada de la Universidad Nacional del Oeste — 1 nota, 1 medio">
+        <span class="bar" style="width: 8.3%"></span><span class="v">1 (1)</span>
+      </span>
+      <span class="lbl" title="Paulón impulsa una ley para regular los usos abusivos de la inteligencia artificial y combatir los deepfakes">9. Paulón impulsa una ley para regular los usos abusivos de la inteligencia artificial y combatir los deepfakes</span>
+      <span class="track" data-tip="Paulón impulsa una ley para regular los usos abusivos de la inteligencia artificial y combatir los deepfakes — 1 nota, 1 medio">
+        <span class="bar" style="width: 8.3%"></span><span class="v">1 (1)</span>
+      </span>
+      <span class="lbl" title="Guillermo Michel volvió a pedir una interna abierta para elegir el candidato del peronismo y resaltó la figura de Sergio Massa">10. Guillermo Michel volvió a pedir una interna abierta para elegir el candidato del peronismo y resaltó la figura de Sergio Massa</span>
+      <span class="track" data-tip="Guillermo Michel volvió a pedir una interna abierta para elegir el candidato del peronismo y resaltó la figura de Sergio Massa — 1 nota, 1 medio">
+        <span class="bar" style="width: 8.3%"></span><span class="v">1 (1)</span>
+      </span>
+    </div>
+  </div>
+</section>
+
+<h2>Todas las notas</h2>
+<section class="panel">
+  <div class="filtros">
+    <select id="f-camara" aria-label="Cámara"><option value="">Todas las cámaras</option><option>Diputados</option><option>Senado</option><option>Ambas</option><option>Sin determinar</option></select>
+    <select id="f-tipo" aria-label="Tipo"><option value="">Todos los tipos</option><option>Comisión</option><option>Negociación política</option><option>Otro</option><option>Proyecto</option><option>Sesión</option><option>Veto / DNU</option></select>
+    <select id="f-medio" aria-label="Medio"><option value="">Todos los medios</option><option>A24</option><option>C5N</option><option>Clarín</option><option>El Cronista</option><option>Infobae</option><option>La Nación</option><option>Letra P</option><option>Parlamentario.com</option><option>Perfil</option><option>Página/12</option><option>TN</option><option>elDiarioAR</option><option>Ámbito</option></select>
+    <input id="f-texto" type="search" placeholder="Buscar en títulos…" aria-label="Buscar">
+    <span class="cuenta" id="cuenta"></span>
+  </div>
+  <div class="tabla-wrap">
+  <table id="tabla">
+    <thead><tr><th>Tema</th><th>Hora</th><th>Medio</th><th>Nota</th><th>Cámara</th><th>Tipo</th></tr></thead>
+    <tbody>
+      <tr class="" data-camara="Sin determinar" data-tipo="Negociación política" data-medio="TN" data-texto="javier milei encabezó el congreso de la juventud de lla en rosario: “vamos a ganar en primera vuelta y enterrar el pasado decadente”  ">
+        <td class="tema-col"><b>1</b> · 9 medios</td>
+        <td class="num">22:12</td>
+        <td>TN</td>
+        <td><a href="https://tn.com.ar/politica/2026/12/05/milei-anticipa-la-campana-2027-con-un-acto-para-resaltar-el-triunfo-de-karina-en-la-interna-y-condicionar-a-los-gobernadores/" target="_blank" rel="noopener">Javier Milei encabezó el Congreso de la Juventud de LLA en Rosario: “Vamos a ganar en primera vuelta y enterrar el pasado decadente”</a></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Sin determinar" data-tipo="Negociación política" data-medio="A24" data-texto="javier milei encabezó el congreso de la juventud de lla: &#34;vamos a enterrar el pasado&#34;  ">
+        <td class="tema-col"></td>
+        <td class="num">10:54</td>
+        <td>A24</td>
+        <td><a href="https://www.a24.com/politica/javier-milei-habla-en-congreso-nacional-la-juventud-lla-n1623129" target="_blank" rel="noopener">Javier Milei encabezó el Congreso de la Juventud de LLA: &#34;Vamos a enterrar el pasado&#34;</a></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Sin determinar" data-tipo="Negociación política" data-medio="Clarín" data-texto="javier milei y sus medidas, en vivo: seguí todas las novedades del gobierno minuto a minuto tras el multitudinario acto libertario en rosario, el presidente se prepara para el segundo congreso de la libertad avanza bonaerense, que se hará jueves en pilar. la agenda de la semana y cómo avanzan las negociaciones en el congreso. ">
+        <td class="tema-col"></td>
+        <td class="num">09:10</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/politica/javier-milei-medidas-vivo-segui-todas-novedades-gobierno-minuto-minuto_0_NQ5WDY1cg4.html" target="_blank" rel="noopener">Javier Milei y sus medidas, EN VIVO: seguí todas las novedades del Gobierno minuto a minuto</a><div class="baj">Tras el multitudinario acto libertario en Rosario, el Presidente se prepara para el segundo Congreso de La Libertad Avanza bonaerense, que se hará jueves en Pilar. La agenda de la semana y cómo avanzan las negociaciones en el Congreso.</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Sin determinar" data-tipo="Negociación política" data-medio="Infobae" data-texto="milei arengó a la juventud libertaria en rosario y apuntó contra el kirchnerismo: “les vamos a ganar en primera vuelta” el presidente cerró en rosario el congreso nacional de la juventud de la libertad avanza con un mensaje dirigido a la campaña de 2027. ante más de 5.000 militantes, anticipó que el oficialismo buscará asegurar la reelección sin balotaje y llamó a “hundir y enterrar el pasado decadente” ">
+        <td class="tema-col"></td>
+        <td class="num">07:33</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/12/05/javier-milei-cierra-el-acto-de-la-juventud-libertaria-en-rosario/" target="_blank" rel="noopener">Milei arengó a la juventud libertaria en Rosario y apuntó contra el kirchnerismo: “Les vamos a ganar en primera vuelta”</a><div class="baj">El presidente cerró en Rosario el Congreso Nacional de la Juventud de La Libertad Avanza con un mensaje dirigido a la campaña de 2027. Ante más de 5.000 militantes, anticipó que el oficialismo buscará asegurar la reelección sin balotaje y llamó a “hundir y enterrar el pasado decadente”</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Sin determinar" data-tipo="Negociación política" data-medio="Perfil" data-texto="el breve discurso-baile de karina milei en rosario dio que hablar en las redes sociales la participación de la hermana del presidente en el congreso nacional de la juventud de la libertad avanza (lla) celebrado en rosario provocó innumerables comentarios, a favor y en contra. por ejemplo, &#34;no te pronuncia ni una s”. leer más ">
+        <td class="tema-col"></td>
+        <td class="num">02:12</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/el-breve-discurso-baile-de-karina-milei-en-rosario-dio-que-hablar-en-las-redes-sociales-az6yC1z3QrXq" target="_blank" rel="noopener">El breve discurso-baile de Karina Milei en Rosario dio que hablar en las redes sociales</a><div class="baj">La participación de la hermana del presidente en el Congreso Nacional de la Juventud de La Libertad Avanza (LLA) celebrado en Rosario provocó innumerables comentarios, a favor y en contra. Por ejemplo, &#34;no te pronuncia ni una S”. Leer más</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Sin determinar" data-tipo="Negociación política" data-medio="elDiarioAR" data-texto="milei apuntó contra cristina y lula ante la juventud libertaria: “vamos a hundir ese pasado decadente” el presidente cerró en el parque españa el congreso nacional de los jóvenes de la libertad avanza, frente a una bandera con la leyenda “milei 2027”. en la casa rosada lo presentan como el lanzamiento de su campaña por la reelección. el presidente javier milei cerró este sábado el congreso nacional… ">
+        <td class="tema-col"></td>
+        <td class="num">00:02</td>
+        <td>elDiarioAR</td>
+        <td><a href="https://www.eldiarioar.com/politica/milei-apunto-cristina-lula-juventud-libertaria-hundir-pasado-decadente_1_13719682.html" target="_blank" rel="noopener">Milei apuntó contra Cristina y Lula ante la juventud libertaria: “Vamos a hundir ese pasado decadente”</a><div class="baj">El Presidente cerró en el Parque España el congreso nacional de los jóvenes de La Libertad Avanza, frente a una bandera con la leyenda “Milei 2027”. En la Casa Rosada lo presentan como el lanzamiento de su campaña por la reelección. El presidente Javier Milei cerró este sábado el Congreso Nacional…</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Sin determinar" data-tipo="Negociación política" data-medio="El Cronista" data-texto="milei calentó la campaña ante miles de jóvenes con una fuerte apuesta por la reelección: “vamos a ganar en primera vuelta” el presidente cerró el congreso nacional de la juventud de la libertad avanza ante miles de militantes. la convocatoria reunió a referentes libertarios de todo el país y tiene un fuerte componente electoral. ">
+        <td class="tema-col"></td>
+        <td class="num">22:18</td>
+        <td>El Cronista</td>
+        <td><a href="https://www.cronista.com/economia-politica/milei-calienta-la-campana-electoral-de-2027-con-un-mensaje-a-los-jovenes-hay-que-enterrar-al-pasado-decadente/" target="_blank" rel="noopener">Milei calentó la campaña ante miles de jóvenes con una fuerte apuesta por la reelección: “Vamos a ganar en primera vuelta”</a><div class="baj">El Presidente cerró el Congreso Nacional de la Juventud de La Libertad Avanza ante miles de militantes. La convocatoria reunió a referentes libertarios de todo el país y tiene un fuerte componente electoral.</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Sin determinar" data-tipo="Negociación política" data-medio="La Nación" data-texto="javier milei apuntó contra el kirchnerismo y arengó a una multitud de jóvenes en un acto en rosario: “no vamos a volver al pasado” en modo campaña, el presidente brindó un discurso en el cierre del congreso de la juventud lla en el parque españa con fuertes críticas contra la oposición y al periodismo; vaticinó un triunfo oficialista en 2027 ">
+        <td class="tema-col"></td>
+        <td class="num">22:07</td>
+        <td>La Nación</td>
+        <td><a href="https://www.lanacion.com.ar/politica/milei-arengo-a-una-multitud-de-jovenes-en-rosario-hoy-la-alegria-es-liberal-nid05122026/" target="_blank" rel="noopener">Javier Milei apuntó contra el kirchnerismo y arengó a una multitud de jóvenes en un acto en Rosario: “No vamos a volver al pasado”</a><div class="baj">En modo campaña, el Presidente brindó un discurso en el cierre del Congreso de la Juventud LLA en el Parque España con fuertes críticas contra la oposición y al periodismo; vaticinó un triunfo oficialista en 2027</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Sin determinar" data-tipo="Negociación política" data-medio="Clarín" data-texto="así llegó milei al congreso de la juventud de lla en rosario  ">
+        <td class="tema-col"></td>
+        <td class="num">20:35</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/videos/llego-milei-congreso-juventud-lla-rosario_3_lRRfxTiWtV.html" target="_blank" rel="noopener">Así llegó Milei al Congreso de la Juventud de LLA en Rosario</a></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Sin determinar" data-tipo="Negociación política" data-medio="La Nación" data-texto="milei está en rosario para un acto con la juventud de lla el presidente participa este sábado del congreso nacional de un sector de la juventud que responde a su hermana ">
+        <td class="tema-col"></td>
+        <td class="num">20:35</td>
+        <td>La Nación</td>
+        <td><a href="https://www.lanacion.com.ar/politica/milei-va-a-rosario-para-un-acto-con-la-juventud-de-lla-cruzado-por-dos-polemicos-videos-y-un-evento-nid05122026/" target="_blank" rel="noopener">Milei está en Rosario para un acto con la juventud de LLA</a><div class="baj">El Presidente participa este sábado del congreso nacional de un sector de la juventud que responde a su hermana</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Sin determinar" data-tipo="Negociación política" data-medio="Perfil" data-texto="milei habló en el congreso de la juventud de lla: &#34;vuelven para ser más chorros y más corruptos&#34; estuvieron en el escenario referentes juveniles de la libertad avanza, karina milei y cerró el presidente con un discurso en el que planteó numerosas veces no volver &#34;al pasado&#34;. leer más ">
+        <td class="tema-col"></td>
+        <td class="num">20:21</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/javier-milei-habla-congreso-nacional-juventud-libertad-avanza-rosario-ab8Ng2h0In4X" target="_blank" rel="noopener">Milei habló en el Congreso de la Juventud de LLA: &#34;Vuelven para ser más chorros y más corruptos&#34;</a><div class="baj">Estuvieron en el escenario referentes juveniles de La Libertad Avanza, Karina Milei y cerró el Presidente con un discurso en el que planteó numerosas veces no volver &#34;al pasado&#34;. Leer más</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Sin determinar" data-tipo="Negociación política" data-medio="C5N" data-texto="en modo campaña, javier milei cerró el congreso de la juventud de lla: &#34;con la ayuda de ustedes seremos gobierno nuevamente&#34;  ">
+        <td class="tema-col"></td>
+        <td class="num">19:05</td>
+        <td>C5N</td>
+        <td><a href="https://www.c5n.com/politica/milei-discurso-congreso-juventud-libertad-avanza-rosario-5-diciembre-2026" target="_blank" rel="noopener">En modo campaña, Javier Milei cerró el Congreso de la Juventud de LLA: &#34;Con la ayuda de ustedes seremos gobierno nuevamente&#34;</a></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Comisión" data-medio="Clarín" data-texto="murió roberto salvarezza, exministro de ciencia y tecnología de alberto fernández tenía 74 años. también fue diputado nacional entre 2017 y 2019, y presidente del conicet durante el segundo mandato de cristina kirchner. desde 2024 conducía el directorio de la comisión de investigaciones científicas (cic) de la provincia de buenos aires. los mensajes de despedida. ">
+        <td class="tema-col"><b>2</b> · 3 medios</td>
+        <td class="num">20:17</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/politica/murio-roberto-salvarezza-exministro-ciencia-tecnologia-alberto-fernandez_0_tr73TC7P58.html" target="_blank" rel="noopener">Murió Roberto Salvarezza, exministro de Ciencia y Tecnología de Alberto Fernández</a><div class="baj">Tenía 74 años. También fue diputado nacional entre 2017 y 2019, y presidente del Conicet durante el segundo mandato de Cristina Kirchner. Desde 2024 conducía el Directorio de la Comisión de Investigaciones Científicas (CIC) de la provincia de Buenos Aires. Los mensajes de despedida.</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Comisión</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Comisión" data-medio="Parlamentario.com" data-texto="falleció roberto salvarezza, exdiputado nacional y referente de la ciencia argentina tenía 74 años. bioquímico, investigador y gestor científico, presidió el conicet, fue diputado nacional por la provincia de buenos aires, ministro de ciencia durante el gobierno de alberto fernández y, desde 2024, encabezaba la comisión de investigaciones científicas bonaerense. la entrada falleció… ">
+        <td class="tema-col"></td>
+        <td class="num">21:02</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/05/fallecio-roberto-salvarezza-exdiputado-nacional-y-referente-de-la-ciencia-argentina/" target="_blank" rel="noopener">Falleció Roberto Salvarezza, exdiputado nacional y referente de la ciencia argentina</a><div class="baj">Tenía 74 años. Bioquímico, investigador y gestor científico, presidió el Conicet, fue diputado nacional por la provincia de Buenos Aires, ministro de Ciencia durante el gobierno de Alberto Fernández y, desde 2024, encabezaba la Comisión de Investigaciones Científicas bonaerense. La entrada Falleció…</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Comisión</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Comisión" data-medio="Ámbito" data-texto="murió roberto salvarezza, exministro de ciencia de la nación encabezó el ministerio entre 2019 y 2021, con una ardúa labor en la pandemia. previamente, había sido director del conicet y diputado nacional. ">
+        <td class="tema-col"></td>
+        <td class="num">18:43</td>
+        <td>Ámbito</td>
+        <td><a href="https://www.ambito.com/politica/murio-roberto-salvarezza-exministro-ciencia-la-nacion-n6352981" target="_blank" rel="noopener">Murió Roberto Salvarezza, exministro de Ciencia de la Nación</a><div class="baj">Encabezó el Ministerio entre 2019 y 2021, con una ardúa labor en la pandemia. Previamente, había sido director del Conicet y diputado nacional.</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Comisión</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Negociación política" data-medio="Clarín" data-texto="avanza el acuerdo en diputados por la silla vacante en la magistratura y opositores se ponen en alerta en noviembre vencieron los mandatos de los ocho consejeros que les corresponden a ambas cámaras. faltaba designar uno en la cámara baja, y negociaron entre el gobierno, el pro y provincias unidas. ">
+        <td class="tema-col"><b>3</b> · 2 medios</td>
+        <td class="num">06:00</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/politica/avanza-acuerdo-diputados-silla-vacante-magistratura-opositores-ponen-alerta_0_rTZGXa9UgQ.html" target="_blank" rel="noopener">Avanza el acuerdo en Diputados por la silla vacante en la Magistratura y opositores se ponen en alerta</a><div class="baj">En noviembre vencieron los mandatos de los ocho consejeros que les corresponden a ambas cámaras. Faltaba designar uno en la Cámara baja, y negociaron entre el Gobierno, el PRO y Provincias Unidas.</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Negociación política" data-medio="Perfil" data-texto="la rotación de una banca en el consejo de la magistratura desató una nueva disputa en diputados el pro y provincias unidas acordaron alternarse en el cargo, pero el peronismo cuestiona la legalidad del mecanismo y apunta contra martín menem. leer más ">
+        <td class="tema-col"></td>
+        <td class="num">10:14</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/la-rotacion-de-una-banca-en-el-consejo-de-la-magistratura-desato-una-nueva-disputa-en-diputados-axfY83D8DRVH" target="_blank" rel="noopener">La rotación de una banca en el Consejo de la Magistratura desató una nueva disputa en Diputados</a><div class="baj">El PRO y Provincias Unidas acordaron alternarse en el cargo, pero el peronismo cuestiona la legalidad del mecanismo y apunta contra Martín Menem. Leer más</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Otro" data-medio="Perfil" data-texto="marcela pagano confesó desear que milei no termine su mandato, explicó como se lo podría destituir, y definió a caputo como un “cuevero de baja monta” la diputada también denunció que &#34;no hay superávit fiscal&#34;. y aseguró que lo que está haciendo el gobierno &#34;es timbear dinero de otras cajas para poder maquillar con intereses financieros algunos números&#34;. leer más ">
+        <td class="tema-col"><b>4</b> · 2 medios</td>
+        <td class="num">01:20</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/marcela-pagano-confeso-desear-que-milei-no-termine-su-mandato-explico-como-se-lo-podria-destituir-y-definio-a-caputo-como-un-cuevero-de-baja-monta-ayJyV5k6AtkF" target="_blank" rel="noopener">Marcela Pagano confesó desear que Milei no termine su mandato, explicó como se lo podría destituir, y definió a Caputo como un “cuevero de baja monta”</a><div class="baj">La diputada también denunció que &#34;no hay superávit fiscal&#34;. Y aseguró que lo que está haciendo el Gobierno &#34;es timbear dinero de otras cajas para poder maquillar con intereses financieros algunos números&#34;. Leer más</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Otro" data-medio="La Nación" data-texto="marcela pagano dijo que desea que milei no logre terminar su mandato aludió al instrumento de juicio político para desplazar al presidente y llamó “cuevero de baja monta” a luis caputo ">
+        <td class="tema-col"></td>
+        <td class="num">22:36</td>
+        <td>La Nación</td>
+        <td><a href="https://www.lanacion.com.ar/politica/marcela-pagano-dijo-que-desea-que-milei-no-logre-terminar-su-mandato-nid05122026/" target="_blank" rel="noopener">Marcela Pagano dijo que desea que Milei no logre terminar su mandato</a><div class="baj">Aludió al instrumento de juicio político para desplazar al Presidente y llamó “cuevero de baja monta” a Luis Caputo</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Otro" data-medio="Infobae" data-texto="la juventud karinista tendrá su primer acto con javier milei y busca ganar poder rumbo a las elecciones del 2027 el presidente cerrará el congreso nacional de los jóvenes estructurados en el partido de la libertad avanza en rosario. esperan más de 5.500 militantes y una foto que muestre estructura y alcance hacia el armado de las listas. las fuerzas del cielo tuvieron su evento blue en el gran rex con la misa… ">
+        <td class="tema-col"><b>5</b> · 2 medios</td>
+        <td class="num">16:18</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/12/05/la-juventud-karinista-tendra-su-primer-acto-con-javier-milei-y-buscan-ganar-poder-rumbo-a-las-elecciones-del-2027/" target="_blank" rel="noopener">La juventud karinista tendrá su primer acto con Javier Milei y busca ganar poder rumbo a las elecciones del 2027</a><div class="baj">El Presidente cerrará el Congreso Nacional de los jóvenes estructurados en el partido de La Libertad Avanza en Rosario. Esperan más de 5.500 militantes y una foto que muestre estructura y alcance hacia el armado de las listas. Las Fuerzas del Cielo tuvieron su evento blue en el Gran Rex con La Misa…</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="" data-camara="Sin determinar" data-tipo="Otro" data-medio="La Nación" data-texto="el gordo dan llevó “la misa” al gran rex: la presencia de santiago caputo y el mensaje al sector de karina milei los referentes de las fuerzas del cielo buscaron exhibir su poder de convocatoria en la previa del congreso de la juventud libertaria en rosario ">
+        <td class="tema-col"></td>
+        <td class="num">21:46</td>
+        <td>La Nación</td>
+        <td><a href="https://www.lanacion.com.ar/politica/el-gordo-dan-llevo-la-misa-al-gran-rex-la-presencia-de-santiago-caputo-y-el-mensaje-al-sector-de-nid05122026/" target="_blank" rel="noopener">El Gordo Dan llevó “La Misa” al Gran Rex: la presencia de Santiago Caputo y el mensaje al sector de Karina Milei</a><div class="baj">Los referentes de Las Fuerzas del Cielo buscaron exhibir su poder de convocatoria en la previa del congreso de la juventud libertaria en Rosario</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Ambas" data-tipo="Negociación política" data-medio="Perfil" data-texto="los senadores cobrarán más de $13 millones en enero y se amplía la brecha salarial con los diputados el nuevo incremento del 1,5% llevará las dietas de los integrantes de la cámara alta a $13.115.760 brutos. la actualización corresponde al último tramo de la paritaria legislativa y reavivó los cuestionamientos por la diferencia de ingresos entre ambas cámaras del congreso. leer más ">
+        <td class="tema-col"><b>6</b> · 2 medios</td>
+        <td class="num">20:36</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/los-senadores-cobraran-mas-de-13-millones-en-enero-y-se-amplia-la-brecha-salarial-con-los-diputados-ahqGU5X94DGS" target="_blank" rel="noopener">Los senadores cobrarán más de $13 millones en enero y se amplía la brecha salarial con los diputados</a><div class="baj">El nuevo incremento del 1,5% llevará las dietas de los integrantes de la Cámara alta a $13.115.760 brutos. La actualización corresponde al último tramo de la paritaria legislativa y reavivó los cuestionamientos por la diferencia de ingresos entre ambas cámaras del Congreso. Leer más</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Negociación política" data-medio="El Cronista" data-texto="nuevo aumento para los senadores: cobrarán $ 13 millones por mes y crece la tensión en diputados en diciembre se aplicará el último tramo del acuerdo paritario de los empleados legislativos. el incremento profundizará la diferencia salarial entre ambas cámaras, en medio del reclamo de miguel ángel pichetto. ">
+        <td class="tema-col"></td>
+        <td class="num">19:31</td>
+        <td>El Cronista</td>
+        <td><a href="https://www.cronista.com/economia-politica/nuevo-aumento-para-los-senadores-cobraran-13-millones-por-mes-y-crece-la-tension-en-diputados/" target="_blank" rel="noopener">Nuevo aumento para los senadores: cobrarán $ 13 millones por mes y crece la tensión en Diputados</a><div class="baj">En diciembre se aplicará el último tramo del acuerdo paritario de los empleados legislativos. El incremento profundizará la diferencia salarial entre ambas cámaras, en medio del reclamo de Miguel Ángel Pichetto.</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Proyecto" data-medio="Ámbito" data-texto="el gobierno reenvió su proyecto de &#34;competitividad financiera&#34;: qué propone para plazos fijos y el mercado de valores la ley regula herramientas financieras y establece nuevos parámetros para las garantías y el crédito. se trata de la última propuesta que faltaba conocerse dentro del temario de sesiones extraordinarias. ">
+        <td class="tema-col"><b>7</b> · 1 medio</td>
+        <td class="num">18:26</td>
+        <td>Ámbito</td>
+        <td><a href="https://www.ambito.com/politica/el-gobierno-reenvio-su-proyecto-competitividad-financiera-que-propone-plazos-fijos-y-el-mercado-valores-n6352980" target="_blank" rel="noopener">El Gobierno reenvió su proyecto de &#34;Competitividad Financiera&#34;: qué propone para plazos fijos y el mercado de valores</a><div class="baj">La ley regula herramientas financieras y establece nuevos parámetros para las garantías y el crédito. Se trata de la última propuesta que faltaba conocerse dentro del temario de sesiones extraordinarias.</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="" data-camara="Sin determinar" data-tipo="Proyecto" data-medio="Ámbito" data-texto="ley de competitividad financiera: qué cambia para las empresas, los ahorristas y los inversores el proyecto de javier milei  ">
+        <td class="tema-col"></td>
+        <td class="num">09:46</td>
+        <td>Ámbito</td>
+        <td><a href="https://www.ambito.com/economia/ley-competitividad-financiera-que-cambia-las-empresas-los-ahorristas-y-los-inversores-el-proyecto-javier-milei-n6353042" target="_blank" rel="noopener">Ley de Competitividad Financiera: qué cambia para las empresas, los ahorristas y los inversores el proyecto de Javier Milei</a></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Otro" data-medio="Parlamentario.com" data-texto="propato vinculó la causa malvinas con la defensa de los recursos estratégicos en una jornada de la universidad nacional del oeste la diputada nacional participó de una actividad sobre soberanía, energía y recursos naturales organizada en la uno. durante su exposición, reivindicó el reclamo argentino sobre las islas y sostuvo que la cuestión malvinas debe abordarse como una política de estado vinculada al control de recursos… ">
+        <td class="tema-col"><b>8</b> · 1 medio</td>
+        <td class="num">12:40</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/06/propato-vinculo-la-causa-malvinas-con-la-defensa-de-los-recursos-estrategicos-en-una-jornada-de-la-universidad-nacional-del-oeste/" target="_blank" rel="noopener">Propato vinculó la causa Malvinas con la defensa de los recursos estratégicos en una jornada de la Universidad Nacional del Oeste</a><div class="baj">La diputada nacional participó de una actividad sobre soberanía, energía y recursos naturales organizada en la UNO. Durante su exposición, reivindicó el reclamo argentino sobre las islas y sostuvo que la cuestión Malvinas debe abordarse como una política de Estado vinculada al control de recursos…</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Proyecto" data-medio="Parlamentario.com" data-texto="paulón impulsa una ley para regular los usos abusivos de la inteligencia artificial y combatir los deepfakes la iniciativa busca establecer un marco de protección frente a la creación y difusión de imágenes, voces y contenidos sintéticos sin consentimiento. incluye medidas para resguardar a artistas y trabajadores audiovisuales y prevenir manipulaciones durante campañas electorales. el diputado nacional… ">
+        <td class="tema-col"><b>9</b> · 1 medio</td>
+        <td class="num">12:31</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/06/paulon-impulsa-una-ley-para-regular-los-usos-abusivos-de-la-inteligencia-artificial-y-combatir-los-deepfakes/" target="_blank" rel="noopener">Paulón impulsa una ley para regular los usos abusivos de la inteligencia artificial y combatir los deepfakes</a><div class="baj">La iniciativa busca establecer un marco de protección frente a la creación y difusión de imágenes, voces y contenidos sintéticos sin consentimiento. Incluye medidas para resguardar a artistas y trabajadores audiovisuales y prevenir manipulaciones durante campañas electorales. El diputado nacional…</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Sesión" data-medio="Infobae" data-texto="guillermo michel volvió a pedir una interna abierta para elegir el candidato del peronismo y resaltó la figura de sergio massa el diputado nacional rechazó una definición de postulaciones &#34;a dedo&#34; y afirmó que el exministro evitó una caída anticipada del gobierno de alberto fernández. &#34;es una persona que está muy preparada&#34;, sostuvo ">
+        <td class="tema-col"><b>10</b> · 1 medio</td>
+        <td class="num">11:22</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/12/06/guillermo-michel-volvio-a-pedir-una-interna-abierta-para-elegir-el-candidato-del-peronismo-y-resalto-la-figura-de-sergio-massa/" target="_blank" rel="noopener">Guillermo Michel volvió a pedir una interna abierta para elegir el candidato del peronismo y resaltó la figura de Sergio Massa</a><div class="baj">El diputado nacional rechazó una definición de postulaciones &#34;a dedo&#34; y afirmó que el exministro evitó una caída anticipada del gobierno de Alberto Fernández. &#34;Es una persona que está muy preparada&#34;, sostuvo</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Negociación política" data-medio="El Cronista" data-texto="se acerca el nuevo gobierno en españa tras el 29n mientras feijóo y sánchez asisten al aniversario de la constitución en el congreso el presidente del gobierno en funciones y el líder de la oposición coinciden en el congreso para abrir los contactos institucionales de la nueva etapa. ">
+        <td class="tema-col"><b>11</b> · 1 medio</td>
+        <td class="num">09:05</td>
+        <td>El Cronista</td>
+        <td><a href="https://www.cronista.com/espana/actualidad-es/se-acerca-el-nuevo-gobierno-en-espana-tras-el-29n-mientras-feijoo-y-sanchez-asisten-al-aniversario-de-la-constitucion-en-el-congreso/" target="_blank" rel="noopener">Se acerca el nuevo Gobierno en España tras el 29N mientras Feijóo y Sánchez asisten al aniversario de la Constitución en el Congreso</a><div class="baj">El presidente del Gobierno en funciones y el líder de la oposición coinciden en el Congreso para abrir los contactos institucionales de la nueva etapa.</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Negociación política" data-medio="El Cronista" data-texto="el toma y daca del gobierno con los gobernadores para aprobar las reformas y la advertencia hacia 2027 los gobernadores se coordinaron para que cada región se lleve una porción antes del año electoral, en la recta final del capítulo reformista del congreso antes del arranque de la campaña electoral ">
+        <td class="tema-col"><b>12</b> · 1 medio</td>
+        <td class="num">08:00</td>
+        <td>El Cronista</td>
+        <td><a href="https://www.cronista.com/economia-politica/la-red-de-apoyos-regionales-que-armo-el-gobierno-para-aprobar-las-reformas-y-la-advertencia-hacia-2027/" target="_blank" rel="noopener">El toma y daca del Gobierno con los gobernadores para aprobar las reformas y la advertencia hacia 2027</a><div class="baj">Los gobernadores se coordinaron para que cada región se lleve una porción antes del año electoral, en la recta final del capítulo reformista del Congreso antes del arranque de la campaña electoral</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Sesión" data-medio="El Cronista" data-texto="paquetería, carreteras y transporte: aprobaron en diputados facilitar el acceso a la información de mercancías para investigar delitos la cámara de diputados aprobó eliminar una restricción para que autoridades accedan a datos de mercancías, envíos y destinos de paqueterías y transportistas al investigar delitos. ">
+        <td class="tema-col"><b>13</b> · 1 medio</td>
+        <td class="num">07:13</td>
+        <td>El Cronista</td>
+        <td><a href="https://www.cronista.com/mexico/actualidad-mx/paqueteria-carreteras-y-transporte-aprobaron-en-diputados-facilitar-el-acceso-a-la-informacion-de-mercancias-para-investigar-delitos/" target="_blank" rel="noopener">Paquetería, carreteras y transporte: aprobaron en Diputados facilitar el acceso a la información de mercancías para investigar delitos</a><div class="baj">La Cámara de Diputados aprobó eliminar una restricción para que autoridades accedan a datos de mercancías, envíos y destinos de paqueterías y transportistas al investigar delitos.</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Sesión" data-medio="El Cronista" data-texto="imss-bienestar da un paso para convertirse en ley: diputados aprueban nueva regulación para personas sin seguridad social la cámara de diputados aprobó una reforma que establece un nuevo marco legal para el imss-bienestar y regula la atención médica gratuita a personas sin seguridad social. ">
+        <td class="tema-col"><b>14</b> · 1 medio</td>
+        <td class="num">05:49</td>
+        <td>El Cronista</td>
+        <td><a href="https://www.cronista.com/mexico/actualidad-mx/imss-bienestar-da-un-paso-para-convertirse-en-ley-diputados-aprueban-nueva-regulacion-para-personas-sin-seguridad-social/" target="_blank" rel="noopener">IMSS-Bienestar da un paso para convertirse en ley: diputados aprueban nueva regulación para personas sin seguridad social</a><div class="baj">La Cámara de Diputados aprobó una reforma que establece un nuevo marco legal para el IMSS-Bienestar y regula la atención médica gratuita a personas sin seguridad social.</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Otro" data-medio="Perfil" data-texto="pj: poroteo en diputados, una muestra de buena voluntad y el desafío para 2027 el peronismo no abandona el poroteo por la suspensión de las primarias en diputados. la nueva cumbre del pj ¿antes o después de esta definición?. el objetivo es cerrar el año ordenado aunque haya pocas definiciones sobre cómo enfrenar a javier milei el 2027. entre los dirigentes que volverán a… ">
+        <td class="tema-col"><b>15</b> · 1 medio</td>
+        <td class="num">03:35</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/pj-poroteo-en-diputados-una-muestra-de-buena-voluntad-y-el-desafio-para-2027-aX3Hv0N1wGwe" target="_blank" rel="noopener">PJ: poroteo en Diputados, una muestra de buena voluntad y el desafío para 2027</a><div class="baj">El peronismo no abandona el poroteo por la suspensión de las primarias en Diputados. La nueva cumbre del PJ ¿antes o después de esta definición?. El objetivo es cerrar el año ordenado aunque haya pocas definiciones sobre cómo enfrenar a Javier Milei el 2027. Entre los dirigentes que volverán a…</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Otro" data-medio="La Nación" data-texto="pliegos en el senado: solo uno de los 20 candidatos a jueces del gobierno ocupó el primer lugar en su concurso varios mejoraron su posición por la baja de otros postulantes, la revisión de sus antecedentes o por las cuestionadas entrevistas personales en el consejo de la magistratura ">
+        <td class="tema-col"><b>16</b> · 1 medio</td>
+        <td class="num">03:25</td>
+        <td>La Nación</td>
+        <td><a href="https://www.lanacion.com.ar/politica/pliegos-en-el-senado-solo-uno-de-los-20-candidatos-a-jueces-del-gobierno-ocupo-el-primer-lugar-en-su-nid06122026/" target="_blank" rel="noopener">Pliegos en el Senado: solo uno de los 20 candidatos a jueces del Gobierno ocupó el primer lugar en su concurso</a><div class="baj">Varios mejoraron su posición por la baja de otros postulantes, la revisión de sus antecedentes o por las cuestionadas entrevistas personales en el Consejo de la Magistratura</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Negociación política" data-medio="Perfil" data-texto="los ejes del pacto karina-mauricio: apoyo en el congreso, distritos pro y listas conjuntas tras la presencia de la secretaria general de la presidencia en el documental sobre el gobierno de cambiemos, junto al expresidente tomaron el control de las negociaciones entre los partidos. el compromiso de respetar los territorios que gobierna el macrismo y las condiciones para un acuerdo en la… ">
+        <td class="tema-col"><b>17</b> · 1 medio</td>
+        <td class="num">01:01</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/los-ejes-del-pacto-karina-mauricio-apoyo-en-el-congreso-distritos-pro-y-listas-conjuntas-axReX8t3z8A8" target="_blank" rel="noopener">Los ejes del pacto Karina-Mauricio: apoyo en el Congreso, distritos PRO y listas conjuntas</a><div class="baj">Tras la presencia de la secretaria general de la Presidencia en el documental sobre el Gobierno de Cambiemos, junto al expresidente tomaron el control de las negociaciones entre los partidos. El compromiso de respetar los territorios que gobierna el macrismo y las condiciones para un acuerdo en la…</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Negociación política" data-medio="Infobae" data-texto="senado: los aliados del gobierno se anticipan al año electoral y exigen ajustes para evitar que crezca la oposición los bloques que aseguran votos y que coincidirían en un potencial armado durante 2027 advierten un desgaste innecesario. blindaje a patricia bullrich, a la que califican como la única que cumple con la palabra. crece la desconfianza sobre el karinista “lule” menem. casi nadie percibe definiciones… ">
+        <td class="tema-col"><b>18</b> · 1 medio</td>
+        <td class="num">00:57</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/12/06/senado-los-aliados-del-gobierno-se-anticipan-al-ano-electoral-y-exigen-ajustes-para-evitar-que-crezca-la-oposicion/" target="_blank" rel="noopener">Senado: los aliados del Gobierno se anticipan al año electoral y exigen ajustes para evitar que crezca la oposición</a><div class="baj">Los bloques que aseguran votos y que coincidirían en un potencial armado durante 2027 advierten un desgaste innecesario. Blindaje a Patricia Bullrich, a la que califican como la única que cumple con la palabra. Crece la desconfianza sobre el karinista “Lule” Menem. Casi nadie percibe definiciones…</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Negociación política" data-medio="Infobae" data-texto="círculo rojo: el debate judicial que atraviesa al gobierno y la pelea con final abierto entre los primos macri en el oficialismo se discute si avanzar o no sobre la procuración en el senado durante el verano. el plan mahiques. el apoyo de los gobernadores y las reelecciones en manos de la corte. intentos de intermediarios para acercar al ex presidente con el jefe de gobierno. la tregua que no fue. riesgos y… ">
+        <td class="tema-col"><b>19</b> · 1 medio</td>
+        <td class="num">00:55</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/12/06/circulo-rojo-el-debate-judicial-que-atraviesa-al-gobierno-y-la-pelea-con-final-abierto-entre-los-primos-macri/" target="_blank" rel="noopener">Círculo rojo: el debate judicial que atraviesa al Gobierno y la pelea con final abierto entre los primos Macri</a><div class="baj">En el oficialismo se discute si avanzar o no sobre la Procuración en el Senado durante el verano. El plan Mahiques. El apoyo de los gobernadores y las reelecciones en manos de la Corte. Intentos de intermediarios para acercar al ex presidente con el jefe de Gobierno. La tregua que no fue. Riesgos y…</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Proyecto" data-medio="Perfil" data-texto="la ley malvinas en crisis por la interna de santiago caputo, menem y bullrich el proyecto de defensa de la soberanía, con sello de santiago caputo, tiene dictamen en diputados y cuenta regresiva para diciembre, pero conserva puntos que dividen al gobierno y a sus aliados. martín menem y el asesor discuten la fecha, patricia bullrich cuestiona su contenido y la iniciativa del… ">
+        <td class="tema-col"><b>20</b> · 1 medio</td>
+        <td class="num">00:55</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/la-ley-malvinas-en-crisis-por-la-interna-de-santiago-caputo-menem-y-bullrich-ap03b3j0BGKx" target="_blank" rel="noopener">La ley Malvinas en crisis por la interna de Santiago Caputo, Menem y Bullrich</a><div class="baj">El proyecto de Defensa de la Soberanía, con sello de Santiago Caputo, tiene dictamen en Diputados y cuenta regresiva para diciembre, pero conserva puntos que dividen al Gobierno y a sus aliados. Martín Menem y el asesor discuten la fecha, Patricia Bullrich cuestiona su contenido y la iniciativa del…</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Negociación política" data-medio="Página/12" data-texto="milei, en la encrucijada por la negociación de bullrich con los rectores en el senado  ">
+        <td class="tema-col"><b>21</b> · 1 medio</td>
+        <td class="num">00:29</td>
+        <td>Página/12</td>
+        <td><a href="https://www.pagina12.com.ar/2026/12/05/milei-en-la-encrucijada-por-la-negociacion-de-bullrich-con-los-rectores-en-el-senado/" target="_blank" rel="noopener">Milei, en la encrucijada por la negociación de Bullrich con los rectores en el Senado</a></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Proyecto" data-medio="Perfil" data-texto="máximo kirchner volvió a marcar diferencias dentro del pj y pidió que el peronismo defina su programa para 2027 el diputado nacional cuestionó a los sectores que priorizan un acuerdo electoral sin discutir un proyecto de gobierno y planteó interrogantes sobre el endeudamiento, el rigi y las inversiones extranjeras. leer más ">
+        <td class="tema-col"><b>22</b> · 1 medio</td>
+        <td class="num">00:02</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/maximo-kirchner-volvio-a-marcar-diferencias-dentro-del-pj-y-pidio-que-el-peronismo-defina-su-programa-para-2027-aOw2E2e2zwfY" target="_blank" rel="noopener">Máximo Kirchner volvió a marcar diferencias dentro del PJ y pidió que el peronismo defina su programa para 2027</a><div class="baj">El diputado nacional cuestionó a los sectores que priorizan un acuerdo electoral sin discutir un proyecto de gobierno y planteó interrogantes sobre el endeudamiento, el RIGI y las inversiones extranjeras. Leer más</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Otro" data-medio="Letra P" data-texto="pami, la factura que debe gabriel bornoroni en córdoba  ">
+        <td class="tema-col"><b>23</b> · 1 medio</td>
+        <td class="num">00:00</td>
+        <td>Letra P</td>
+        <td><a href="https://www.letrap.com.ar/politica/pami-la-factura-que-debe-gabriel-bornoroni-cordoba-n5428789" target="_blank" rel="noopener">PAMI, la factura que debe Gabriel Bornoroni en Córdoba</a></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Veto / DNU" data-medio="Perfil" data-texto="presupuesto 2027: las universidades aceptarían discutir un número menor a $11 billones, pero con la ley de financiamiento como piso entre los rectores admiten que el escenario en el congreso cambió y que un veto de milei dejaría vigente la partida de 2026. salarios, hospitales y programas, condiciones del acuerdo. leer más presupuesto 2027">
+        <td class="tema-col"><b>24</b> · 1 medio<br>Presupuesto 2027</td>
+        <td class="num">18:50</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/presupuesto-2027-las-universidades-aceptarian-discutir-un-numero-menor-a-11-billones-pero-con-la-ley-de-financiamiento-como-piso-aPCHw7U2JJeX" target="_blank" rel="noopener">Presupuesto 2027: las universidades aceptarían discutir un número menor a $11 billones, pero con la ley de financiamiento como piso</a><div class="baj">Entre los rectores admiten que el escenario en el Congreso cambió y que un veto de Milei dejaría vigente la partida de 2026. Salarios, hospitales y programas, condiciones del acuerdo. Leer más</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Veto / DNU</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Otro" data-medio="Perfil" data-texto="milei ya gastó $207 millones en viajes por el país y comienza una nueva gira en clave electoral según el informe presentado por la jefatura de gabinete ante el senado el jefe de estado realizó 14 viajes dentro del territorio nacional. leer más ">
+        <td class="tema-col"><b>25</b> · 1 medio</td>
+        <td class="num">16:03</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/milei-ya-gasto-207-millones-en-viajes-por-el-pais-y-comienza-una-nueva-gira-en-clave-electoral-aWeUX9P2WC7W" target="_blank" rel="noopener">Milei ya gastó $207 millones en viajes por el país y comienza una nueva gira en clave electoral</a><div class="baj">Según el informe presentado por la jefatura de Gabinete ante el Senado el jefe de Estado realizó 14 viajes dentro del territorio nacional. Leer más</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Otro" data-medio="TN" data-texto="el senado postergó el tratamiento del pliego del juez daniel rafecas mientras avanza la causa por presunto lavado en la afa  ">
+        <td class="tema-col"><b>26</b> · 1 medio</td>
+        <td class="num">15:44</td>
+        <td>TN</td>
+        <td><a href="https://tn.com.ar/politica/2026/12/05/el-senado-postergo-el-tratamiento-del-pliego-del-juez-daniel-rafecas-mientras-avanza-la-causa-por-presunto-lavado-en-la-afa/" target="_blank" rel="noopener">El Senado postergó el tratamiento del pliego del juez Daniel Rafecas mientras avanza la causa por presunto lavado en la AFA</a></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Otro" data-medio="C5N" data-texto="trabajo digno, acceso a la vivienda y prestaciones: los reclamos ante la nueva ley de discapacidad  emergencia en discapacidad">
+        <td class="tema-col"><b>27</b> · 1 medio<br>Emergencia en discapacidad</td>
+        <td class="num">14:33</td>
+        <td>C5N</td>
+        <td><a href="https://www.c5n.com/sociedad/trabajo-digno-acceso-la-vivienda-y-prestaciones-los-reclamos-la-nueva-ley-discapacidad-n255990" target="_blank" rel="noopener">Trabajo digno, acceso a la vivienda y prestaciones: los reclamos ante la nueva ley de Discapacidad</a></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+
+<footer id="fuentes">
+  <div class="panel">
+    <b>Fuentes.</b> Corrida del 2026-12-06 a las 13:58 hs (hora argentina) ·
+    <span class="estado-ok">19 respondieron bien</span> · <span class="estado-mal">2 no respondieron</span>.
+    <ul>
+<li><span class="estado-mal">✕</span> <b>Diputados (agenda)</b>: https://www.hcdn.gob.ar/comisiones/agenda/: HTTPStatusError: Client error &#39;403 Forbidden&#39; for url &#39;https://www.hcdn.gob.ar/comisiones/agenda/&#39;
+For more information check:...</li><li><span class="estado-mal">✕</span> <b>Diputados (prensa)</b>: https://www.hcdn.gob.ar/prensa/: HTTPStatusError: Client error &#39;403 Forbidden&#39; for url &#39;https://www.hcdn.gob.ar/prensa/&#39;
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403</li>    </ul>
+<div class="meta" style="margin-top:6px">X/Twitter: no se consultó (desactivado en cuentas_x.yaml).</div>  </div>
+</footer>
+</div>
+<div id="tip" role="tooltip"></div>
+
+<script>
+(function () {
+  // Tooltip para barras y columnas
+  var tip = document.getElementById('tip');
+  document.addEventListener('mousemove', function (ev) {
+    var el = ev.target.closest('[data-tip]');
+    if (!el) { tip.style.opacity = 0; return; }
+    tip.textContent = el.getAttribute('data-tip');
+    var x = Math.min(ev.clientX + 12, window.innerWidth - tip.offsetWidth - 8);
+    tip.style.left = x + 'px';
+    tip.style.top = (ev.clientY + 14) + 'px';
+    tip.style.opacity = 1;
+  });
+
+  // Filtros de la tabla
+  var filas = Array.prototype.slice.call(document.querySelectorAll('#tabla tbody tr'));
+  var campos = { camara: document.getElementById('f-camara'), tipo: document.getElementById('f-tipo'),
+                 medio: document.getElementById('f-medio') };
+  var texto = document.getElementById('f-texto');
+  var cuenta = document.getElementById('cuenta');
+  function quitarTildes(s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+  function aplicar() {
+    var q = quitarTildes(texto.value.trim().toLowerCase());
+    var visibles = 0;
+    filas.forEach(function (tr) {
+      var ok = Object.keys(campos).every(function (k) { return !campos[k].value || tr.dataset[k] === campos[k].value; });
+      if (ok && q) ok = quitarTildes(tr.dataset.texto).indexOf(q) !== -1;
+      tr.hidden = !ok;
+      if (ok) visibles++;
+    });
+    cuenta.textContent = 'Mostrando ' + visibles + ' de ' + filas.length + ' notas';
+  }
+  Object.keys(campos).forEach(function (k) { campos[k].addEventListener('change', aplicar); });
+  texto.addEventListener('input', aplicar);
+  aplicar();
+})();
+</script>
+</body>
+</html>
