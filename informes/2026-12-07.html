@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Congreso · 2026-12-07</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e; --muted: #6d6b65;
+  --grid: #e1e0d9; --axis: #c3c2b7; --ring: rgba(11,11,11,.10); --wash: #f0efec;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --deemph: #aeaca4;
+  --link: #1c5cab; --good: #006300; --critical: #d03b3b; --warning-ink: #8a5a00;
+  --sesion-bg: #eef4fc;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --ink: #ffffff; --ink-2: #c3c2b7; --muted: #9a988f;
+    --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,.10); --wash: #262624;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --deemph: #4a4945;
+    --link: #86b6ef; --good: #0ca30c; --critical: #e66767; --warning-ink: #fab219;
+    --sesion-bg: #17263a;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d; --surface: #1a1a19; --ink: #ffffff; --ink-2: #c3c2b7; --muted: #9a988f;
+  --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,.10); --wash: #262624;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --deemph: #4a4945;
+  --link: #86b6ef; --good: #0ca30c; --critical: #e66767; --warning-ink: #fab219;
+  --sesion-bg: #17263a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 24px 16px 48px; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; margin-bottom: 20px; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+h1 { font-size: 26px; margin: 2px 0 0; font-weight: 650; }
+h2 { font-size: 13px; font-weight: 650; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); margin: 32px 0 12px; }
+.meta { color: var(--ink-2); font-size: 13px; }
+.panel { background: var(--surface); border-radius: 12px; box-shadow: 0 0 0 1px var(--ring); }
+
+/* KPIs */
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.kpi { padding: 14px 16px; }
+.kpi .lbl { font-size: 13px; color: var(--ink-2); }
+.kpi .val { font-size: 34px; font-weight: 650; line-height: 1.15; margin-top: 2px; }
+.kpi .sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.kpi .sub.up { color: var(--good); }
+.kpi.alerta .val { color: var(--critical); }
+.icono { display: inline-block; width: 1em; text-align: center; }
+
+/* Tarjetas top */
+.top { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+.card { padding: 14px 16px 12px; display: flex; flex-direction: column; gap: 8px; }
+.card.primero { grid-column: 1 / -1; }
+.card-head { display: flex; align-items: center; gap: 10px; }
+.puesto { width: 26px; height: 26px; border-radius: 50%; background: var(--wash); display: grid; place-items: center;
+  font-weight: 650; font-size: 13px; color: var(--ink-2); flex: none; }
+.cobertura { font-size: 13px; color: var(--ink-2); display: flex; align-items: center; gap: 8px; }
+.cobertura b { font-size: 20px; color: var(--ink); font-weight: 650; }
+.pips { display: inline-flex; gap: 2px; }
+.pips i { width: 8px; height: 8px; border-radius: 2px; background: var(--s1); display: block; }
+.card h3 { margin: 0; font-size: 17px; line-height: 1.3; font-weight: 600; }
+.card.primero h3 { font-size: 21px; }
+.card h3 a { color: var(--ink); }
+.card p.bajada { margin: 0; color: var(--ink-2); font-size: 14px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--wash); color: var(--ink-2);
+  display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.chip.proyecto { box-shadow: inset 0 0 0 1px var(--axis); background: transparent; color: var(--ink); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex: none; display: inline-block; }
+.dot.c1 { background: var(--s1); } .dot.c2 { background: var(--s2); } .dot.c3 { background: var(--s3); }
+.medios { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; margin-top: auto;
+  padding-top: 8px; border-top: 1px solid var(--grid); }
+
+/* Agenda */
+.agenda { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+.dia { padding: 12px 14px; }
+.dia h4 { margin: 0 0 8px; font-size: 14px; font-weight: 650; display: flex; gap: 8px; align-items: center; }
+.hoy-tag { font-size: 11px; font-weight: 650; text-transform: uppercase; letter-spacing: .05em; background: var(--s1); color: #fff;
+  padding: 1px 6px; border-radius: 4px; }
+.ev { display: grid; grid-template-columns: 44px 1fr; gap: 2px 8px; padding: 6px 0; border-top: 1px solid var(--grid); font-size: 13.5px; }
+.ev:first-of-type { border-top: 0; }
+.ev .hora { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.ev .tit { font-weight: 550; display: flex; gap: 6px; align-items: baseline; }
+.ev .tit .dot { transform: translateY(-1px); }
+.ev .det { grid-column: 2; color: var(--ink-2); font-size: 12.5px; }
+.ev.sesion { background: var(--sesion-bg); margin: 0 -8px; padding: 8px; border-radius: 8px; border-top: 0; }
+.ev.sesion .tit { font-weight: 700; }
+.ev.suspendida .tit span.t { text-decoration: line-through; color: var(--muted); }
+.tag { font-size: 11px; font-weight: 650; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2); }
+.tag.warn { color: var(--warning-ink); }
+details summary { cursor: pointer; color: var(--muted); font-size: 12px; list-style: none; }
+details summary::-webkit-details-marker { display: none; }
+details[open] summary { margin-bottom: 2px; }
+.vacio { color: var(--muted); font-size: 13.5px; padding: 12px 14px; }
+
+/* Gráficos */
+.graficos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.graf { padding: 14px 16px 16px; }
+.graf.ancho { grid-column: 1 / -1; }
+.graf h3 { margin: 0; font-size: 15px; font-weight: 600; }
+.graf .nota { font-size: 12.5px; color: var(--muted); margin: 2px 0 12px; }
+.leyenda { display: flex; gap: 14px; font-size: 12.5px; color: var(--ink-2); margin: -4px 0 10px; }
+.leyenda span { display: inline-flex; align-items: center; gap: 6px; }
+.key-bar { width: 14px; height: 8px; border-radius: 2px; background: var(--s1); }
+.key-tick { width: 2px; height: 14px; background: var(--ink); }
+.barras { display: grid; grid-template-columns: minmax(90px, 34%) 1fr; gap: 4px 10px; align-items: center; }
+.barras .lbl { font-size: 13px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.track { position: relative; height: 22px; display: flex; align-items: center; border-left: 1px solid var(--axis); }
+.bar { height: 16px; background: var(--s1); border-radius: 0 4px 4px 0; min-width: 2px; }
+.track .v { font-size: 12.5px; color: var(--ink-2); margin-left: 6px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tick { position: absolute; top: 1px; bottom: 1px; width: 2px; background: var(--ink); border-radius: 1px;
+  box-shadow: 0 0 0 2px var(--surface); }
+.columnas { display: flex; align-items: flex-end; gap: 2px; height: 150px; border-bottom: 1px solid var(--axis); padding: 18px 0 0; }
+.col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; position: relative; }
+.col .c { width: 100%; max-width: 24px; background: var(--deemph); border-radius: 4px 4px 0 0; min-height: 2px; }
+.col.hoy .c { background: var(--s1); }
+.col .cap { font-size: 12.5px; font-weight: 650; margin-bottom: 4px; }
+.col.sin-datos .c { background: transparent; box-shadow: inset 0 0 0 1px var(--grid); height: 100%; border-radius: 4px 4px 0 0; }
+.ejes { display: flex; gap: 2px; margin-top: 6px; }
+.ejes span { flex: 1; text-align: center; font-size: 11.5px; color: var(--muted); }
+.ejes span.hoy { color: var(--ink); font-weight: 650; }
+[data-tip] { cursor: default; }
+#tip { position: fixed; pointer-events: none; z-index: 10; background: var(--ink); color: var(--surface); font-size: 12.5px;
+  padding: 6px 9px; border-radius: 6px; max-width: 320px; opacity: 0; transition: opacity .08s; }
+
+/* Tabla */
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--grid); }
+.filtros select, .filtros input { font: inherit; font-size: 13.5px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--axis);
+  background: var(--surface); color: var(--ink); }
+.filtros input { flex: 1; min-width: 160px; }
+.filtros .cuenta { font-size: 12.5px; color: var(--muted); margin-left: auto; }
+.tabla-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th { text-align: left; font-size: 12px; font-weight: 600; color: var(--muted); padding: 8px 10px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+td { padding: 8px 10px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+td.num { font-variant-numeric: tabular-nums; color: var(--ink-2); white-space: nowrap; }
+td .baj { color: var(--ink-2); font-size: 12.5px; margin-top: 2px; }
+tr.inicio-tema td { border-top: 2px solid var(--axis); }
+td.tema-col { color: var(--ink-2); font-size: 12.5px; min-width: 150px; }
+tr[hidden] { display: none; }
+
+/* X y pie */
+.tuits { padding: 4px 14px; }
+.tuit { padding: 8px 0; border-top: 1px solid var(--grid); font-size: 13.5px; }
+.tuit:first-child { border-top: 0; }
+footer { margin-top: 32px; font-size: 13px; color: var(--ink-2); }
+footer .panel { padding: 12px 14px; }
+footer ul { margin: 6px 0 0; padding-left: 18px; }
+footer li { margin: 2px 0; overflow-wrap: anywhere; }
+.estado-ok { color: var(--good); font-weight: 600; }
+.estado-mal { color: var(--critical); font-weight: 600; }
+
+@media (max-width: 760px) {
+  .kpis { grid-template-columns: 1fr 1fr; }
+  .graficos { grid-template-columns: 1fr; }
+  .top, .agenda { grid-template-columns: 1fr; }
+  h1 { font-size: 22px; }
+  .kpi .val { font-size: 28px; }
+}
+@media print {
+  .filtros, #tip { display: none; }
+  body { background: #fff; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div>
+    <div class="eyebrow">Monitor del Congreso</div>
+    <h1>Lunes 7 de diciembre de 2026</h1>
+  </div>
+  <div class="meta"><a href="archivo.html">Días anteriores</a> · Corrida 18:42 hs · 19/21 fuentes respondieron · <a href="#fuentes">2 caídas</a></div>
+</header>
+
+<section class="kpis" aria-label="Resumen">
+  <div class="panel kpi">
+    <div class="lbl">Notas sobre el Congreso</div>
+    <div class="val">35</div>
+      <div class="sub ">▼ -57% vs. promedio de 6 días (81)</div>
+  </div>
+  <div class="panel kpi"><div class="lbl">Temas</div><div class="val">27</div>
+    <div class="sub">5 cubiertos por 2+ medios</div></div>
+  <div class="panel kpi"><div class="lbl">Medios con cobertura</div><div class="val">14</div>
+    <div class="sub">incluye fuentes oficiales</div></div>
+  <div class="panel kpi alerta"><div class="lbl">Fuentes caídas</div>
+    <div class="val"><span class="icono" aria-hidden="true">!</span>2</div>
+    <div class="sub"><a href="#fuentes">ver cuáles</a></div></div>
+</section>
+
+<h2>Lo más cubierto</h2>
+<section class="top">
+  <article class="panel card primero">
+    <div class="card-head">
+      <span class="puesto">1</span>
+      <span class="cobertura"><b>3</b> medios
+        <span class="pips" aria-hidden="true"><i></i><i></i><i></i></span>
+</span>
+    </div>
+    <h3><a href="https://www.clarin.com/politica/funcionaria-britanica-habla-fracaso-apelacion-argentina-tribunal-mar-lanzo-velada-advertencia-ley-malvinas_0_GzDP1qTCRg.html" target="_blank" rel="noopener">Una funcionaria británica habla de &#34;fracaso&#34; por la apelación argentina al Tribunal del Mar y lanzó una velada advertencia sobre la ley Malvinas</a></h3>
+<p class="bajada">Uma Kumaran advirtió que Londres responderá de forma firme si avanza la iniciativa legislativa impulsada por el gobierno de Milei para sancionar la explotación no autorizada. La respuesta del canciller Quirno a la postura británica.</p>    <div class="chips">
+      <span class="chip"><span class="dot "></span>Sin determinar</span>
+      <span class="chip">Proyecto</span>
+<span class="chip proyecto">Defensa de la soberanía nacional</span>    </div>
+    <div class="medios">
+<a href="https://www.clarin.com/politica/funcionaria-britanica-habla-fracaso-apelacion-argentina-tribunal-mar-lanzo-velada-advertencia-ley-malvinas_0_GzDP1qTCRg.html" target="_blank" rel="noopener" title="Una funcionaria británica habla de &#34;fracaso&#34; por la apelación argentina al Tribunal del Mar y lanzó una velada advertencia sobre la ley Malvinas">Clarín ↗</a><a href="https://www.perfil.com/politica/una-legisladora-britanica-celebro-el-fallo-del-tribunal-del-mar-y-quirno-salio-al-cruce-aEICw7c89F5A" target="_blank" rel="noopener" title="Una legisladora británica celebró el fallo del Tribunal del Mar y el canciller argentino Quirno salió al cruce">Perfil ↗</a><a href="https://www.ambito.com/politica/malvinas-el-reino-unido-advirtio-al-gobierno-que-respondera-si-avanza-la-ley-soberania-nacional-n6353376" target="_blank" rel="noopener" title="Malvinas: el Reino Unido advirtió al Gobierno que responderá si avanza la ley de Defensa de la Soberanía Nacional">Ámbito ↗</a>    </div>
+  </article>
+  <article class="panel card ">
+    <div class="card-head">
+      <span class="puesto">2</span>
+      <span class="cobertura"><b>3</b> medios
+        <span class="pips" aria-hidden="true"><i></i><i></i><i></i></span>
+</span>
+    </div>
+    <h3><a href="https://www.perfil.com/politica/en-silencio-por-el-giro-en-israel-el-gobierno-apuesta-a-consolidar-su-agenda-local-con-presupuesto-paso-y-malvinas-amuSJ8c1QhMf" target="_blank" rel="noopener">En silencio por el giro en Israel, el Gobierno apuesta a consolidar su agenda local con Presupuesto, PASO y Malvinas</a></h3>
+<p class="bajada">Milei evitó aún pronunciarse sobre la eventual salida del aliado Netanyahu. El foco local está en acelerar las conversaciones con los aliados por las extraordinarias del Congreso. El Presupuesto 2027 concentra las mayores diferencias. Leer más</p>    <div class="chips">
+      <span class="chip"><span class="dot "></span>Sin determinar</span>
+      <span class="chip">Sesión</span>
+<span class="chip proyecto">Presupuesto 2027</span>    </div>
+    <div class="medios">
+<a href="https://www.perfil.com/politica/en-silencio-por-el-giro-en-israel-el-gobierno-apuesta-a-consolidar-su-agenda-local-con-presupuesto-paso-y-malvinas-amuSJ8c1QhMf" target="_blank" rel="noopener" title="En silencio por el giro en Israel, el Gobierno apuesta a consolidar su agenda local con Presupuesto, PASO y Malvinas">Perfil ↗</a><a href="https://www.a24.com/politica/sesiones-extraordinarias-del-congreso-las-fechas-clave-y-los-proyectos-que-busca-aprobar-el-gobierno-n1623436" target="_blank" rel="noopener" title="Sesiones extraordinarias del Congreso: las fechas clave y los proyectos que busca aprobar el Gobierno">A24 ↗</a><a href="https://www.lanacion.com.ar/politica/el-congreso-sin-tregua-tres-leyes-encaminadas-y-una-agenda-de-milei-que-amenaza-con-desbordar-nid06122026/" target="_blank" rel="noopener" title="El Congreso, sin tregua: tres leyes encaminadas y una agenda de Milei que amenaza con desbordar diciembre">La Nación ↗</a>    </div>
+  </article>
+  <article class="panel card ">
+    <div class="card-head">
+      <span class="puesto">3</span>
+      <span class="cobertura"><b>2</b> medios
+        <span class="pips" aria-hidden="true"><i></i><i></i></span>
+· 3 notas</span>
+    </div>
+    <h3><a href="https://www.c5n.com/politica/polemica-cordoba-gabriel-bornoroni-15-mil-afiliados-pami-y-allanamientos-lavado-rio-cuarto-n256326" target="_blank" rel="noopener">Polémica en Córdoba con Gabriel Bornoroni: 15 mil afiliados sin PAMI y allanamientos por lavado en Río Cuarto</a></h3>
+    <div class="chips">
+      <span class="chip"><span class="dot c1"></span>Diputados</span>
+      <span class="chip">Otro</span>
+    </div>
+    <div class="medios">
+<a href="https://www.c5n.com/politica/polemica-cordoba-gabriel-bornoroni-15-mil-afiliados-pami-y-allanamientos-lavado-rio-cuarto-n256326" target="_blank" rel="noopener" title="Polémica en Córdoba con Gabriel Bornoroni: 15 mil afiliados sin PAMI y allanamientos por lavado en Río Cuarto">C5N ↗</a><a href="https://www.letrap.com.ar/politica/bornoroni-acelera-su-plan-cordoba-karina-milei-y-martin-menem-mientras-enfria-la-unidad-opositora-n5428814" target="_blank" rel="noopener" title="Bornoroni acelera su plan en Córdoba con Karina Milei y Martín Menem mientras enfría la unidad opositora">Letra P ↗</a><a href="https://www.letrap.com.ar/politica/encuesta-cordoba-loredo-se-apoya-tres-numeros-pelearles-la-candidatura-bornoroni-y-juez-n5428806" target="_blank" rel="noopener" title="Encuesta en Córdoba: De Loredo se apoya en tres números para pelearles la candidatura a Bornoroni y a Juez">Letra P ↗</a>    </div>
+  </article>
+  <article class="panel card ">
+    <div class="card-head">
+      <span class="puesto">4</span>
+      <span class="cobertura"><b>2</b> medios
+        <span class="pips" aria-hidden="true"><i></i><i></i></span>
+</span>
+    </div>
+    <h3><a href="https://www.infobae.com/politica/2026/12/07/senado-el-acuerdo-comercial-con-los-estados-unidos-suma-siete-firmas-y-lla-busca-tres-restantes-para-dictaminar/" target="_blank" rel="noopener">Senado: el acuerdo comercial con los Estados Unidos suma siete firmas y LLA busca tres restantes para dictaminar</a></h3>
+<p class="bajada">Una radical quiso apurarlo días atrás y su propio bloque pidió estirar unos días la definición. Opositores creen que fue actuado para no exponer al oficialismo. El interés de la Casa Rosada y la participación de legisladores en un evento de AmCham, tras la reunión de la comisión de Relaciones…</p>    <div class="chips">
+      <span class="chip"><span class="dot c2"></span>Senado</span>
+      <span class="chip">Negociación política</span>
+<span class="chip proyecto">Presupuesto 2027</span>    </div>
+    <div class="medios">
+<a href="https://www.infobae.com/politica/2026/12/07/senado-el-acuerdo-comercial-con-los-estados-unidos-suma-siete-firmas-y-lla-busca-tres-restantes-para-dictaminar/" target="_blank" rel="noopener" title="Senado: el acuerdo comercial con los Estados Unidos suma siete firmas y LLA busca tres restantes para dictaminar">Infobae ↗</a><a href="https://www.ambito.com/politica/presupuesto-2027-el-gobierno-busca-llegar-un-acuerdo-las-universidades-antes-del-ano-electoral-n6353353" target="_blank" rel="noopener" title="Presupuesto 2027: el Gobierno busca llegar a un acuerdo con las universidades antes de fin de año">Ámbito ↗</a>    </div>
+  </article>
+  <article class="panel card ">
+    <div class="card-head">
+      <span class="puesto">5</span>
+      <span class="cobertura"><b>2</b> medios
+        <span class="pips" aria-hidden="true"><i></i><i></i></span>
+</span>
+    </div>
+    <h3><a href="https://www.infobae.com/politica/2026/12/07/lilia-lemoine-minimizo-la-interna-de-lla-los-arrepentidos-de-milei-eran-infiltrados-que-nunca-pensaron-como-nosotros/" target="_blank" rel="noopener">Lilia Lemoine minimizó la interna de LLA: &#34;Los arrepentidos de Milei eran infiltrados que nunca pensaron como nosotros&#34;</a></h3>
+<p class="bajada">La diputada libertaria apuntó contra quienes rompieron con el oficialismo. A Victoria Villarruel la consideró &#34;una traidora&#34; que probablemente se postule en 2027. Críticas a Kicillof y el deseo de que Milei cierre una &#34;fórmula ganadora&#34; con Patricia Bullrich para las próximas elecciones</p>    <div class="chips">
+      <span class="chip"><span class="dot c1"></span>Diputados</span>
+      <span class="chip">Negociación política</span>
+    </div>
+    <div class="medios">
+<a href="https://www.infobae.com/politica/2026/12/07/lilia-lemoine-minimizo-la-interna-de-lla-los-arrepentidos-de-milei-eran-infiltrados-que-nunca-pensaron-como-nosotros/" target="_blank" rel="noopener" title="Lilia Lemoine minimizó la interna de LLA: &#34;Los arrepentidos de Milei eran infiltrados que nunca pensaron como nosotros&#34;">Infobae ↗</a><a href="https://www.perfil.com/politica/lemoine-apunto-contra-villarruel-y-apoyo-una-formula-milei-bullrich-acOSW6z8MQYI" target="_blank" rel="noopener" title="Lemoine apuntó contra Villarruel y apoyó una fórmula Milei-Bullrich">Perfil ↗</a>    </div>
+  </article>
+</section>
+
+<h2>Agenda legislativa</h2>
+<div class="panel vacio">No hay sesiones ni reuniones de comisión publicadas para los próximos días.</div>
+<p class="meta" style="margin-top:8px"><span class="dot c1"></span> Diputados &nbsp; <span class="dot c2"></span> Senado &nbsp; <span class="dot c3"></span> Ambas / bicameral</p>
+
+<h2>Volumen</h2>
+<section class="graficos">
+  <div class="panel graf">
+    <h3>Notas sobre el Congreso por día</h3>
+    <div class="nota">Hoy contra los 7 días anteriores · promedio 81 · los días sin corrida quedan vacíos</div>
+    <div class="columnas" role="img" aria-label="Notas por día, últimos 8 días">
+      <div class="col  "
+           data-tip="Lu 30: 65 notas">
+        <div class="c" style="height: 58.0%"></div>
+      </div>
+      <div class="col  sin-datos"
+           data-tip="Ma 1: sin corrida">
+        <div class="c" style="height: 100%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Mi 2: 103 notas">
+        <div class="c" style="height: 92.0%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Ju 3: 112 notas">
+        <div class="c" style="height: 100.0%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Vi 4: 106 notas">
+        <div class="c" style="height: 94.6%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Sá 5: 54 notas">
+        <div class="c" style="height: 48.2%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Do 6: 45 notas">
+        <div class="c" style="height: 40.2%"></div>
+      </div>
+      <div class="col hoy "
+           data-tip="Lu 7: 35 notas">
+<span class="cap">35</span>        <div class="c" style="height: 31.2%"></div>
+      </div>
+    </div>
+    <div class="ejes"><span class="">Lu 30</span><span class="">Ma 1</span><span class="">Mi 2</span><span class="">Ju 3</span><span class="">Vi 4</span><span class="">Sá 5</span><span class="">Do 6</span><span class="hoy">Hoy</span></div>
+  </div>
+
+  <div class="panel graf">
+    <h3>Notas por medio</h3>
+    <div class="nota">Hoy, con el promedio diario de los 7 días anteriores</div>
+<div class="leyenda"><span><i class="key-bar"></i>Hoy</span><span><i class="key-tick"></i>Promedio 7 días</span></div>    <div class="barras">
+      <span class="lbl" title="Letra P">Letra P</span>
+      <span class="track" data-tip="Letra P: 5 hoy · promedio 1.5">
+        <span class="bar" style="width: 31.9%"></span><span class="v">5</span>
+<span class="tick" style="left: calc(9.6% - 1px)"></span>      </span>
+      <span class="lbl" title="Infobae">Infobae</span>
+      <span class="track" data-tip="Infobae: 5 hoy · promedio 9.2">
+        <span class="bar" style="width: 31.9%"></span><span class="v">5</span>
+<span class="tick" style="left: calc(58.5% - 1px)"></span>      </span>
+      <span class="lbl" title="Clarín">Clarín</span>
+      <span class="track" data-tip="Clarín: 4 hoy · promedio 8.7">
+        <span class="bar" style="width: 25.5%"></span><span class="v">4</span>
+<span class="tick" style="left: calc(55.3% - 1px)"></span>      </span>
+      <span class="lbl" title="Perfil">Perfil</span>
+      <span class="track" data-tip="Perfil: 4 hoy · promedio 11.5">
+        <span class="bar" style="width: 25.5%"></span><span class="v">4</span>
+<span class="tick" style="left: calc(73.4% - 1px)"></span>      </span>
+      <span class="lbl" title="Ámbito">Ámbito</span>
+      <span class="track" data-tip="Ámbito: 4 hoy · promedio 5.8">
+        <span class="bar" style="width: 25.5%"></span><span class="v">4</span>
+<span class="tick" style="left: calc(37.2% - 1px)"></span>      </span>
+      <span class="lbl" title="Parlamentario.com">Parlamentario.com</span>
+      <span class="track" data-tip="Parlamentario.com: 4 hoy · promedio 15.7">
+        <span class="bar" style="width: 25.5%"></span><span class="v">4</span>
+<span class="tick" style="left: calc(100.0% - 1px)"></span>      </span>
+      <span class="lbl" title="Página/12">Página/12</span>
+      <span class="track" data-tip="Página/12: 2 hoy · promedio 3.8">
+        <span class="bar" style="width: 12.8%"></span><span class="v">2</span>
+<span class="tick" style="left: calc(24.5% - 1px)"></span>      </span>
+      <span class="lbl" title="A24">A24</span>
+      <span class="track" data-tip="A24: 1 hoy · promedio 1.3">
+        <span class="bar" style="width: 6.4%"></span><span class="v">1</span>
+<span class="tick" style="left: calc(8.5% - 1px)"></span>      </span>
+      <span class="lbl" title="La Nación">La Nación</span>
+      <span class="track" data-tip="La Nación: 1 hoy · promedio 6.3">
+        <span class="bar" style="width: 6.4%"></span><span class="v">1</span>
+<span class="tick" style="left: calc(40.4% - 1px)"></span>      </span>
+      <span class="lbl" title="C5N">C5N</span>
+      <span class="track" data-tip="C5N: 1 hoy · promedio 2.3">
+        <span class="bar" style="width: 6.4%"></span><span class="v">1</span>
+<span class="tick" style="left: calc(14.9% - 1px)"></span>      </span>
+      <span class="lbl" title="LN+">LN+</span>
+      <span class="track" data-tip="LN+: 1 hoy · promedio 0.2">
+        <span class="bar" style="width: 6.4%"></span><span class="v">1</span>
+<span class="tick" style="left: calc(1.1% - 1px)"></span>      </span>
+      <span class="lbl" title="La Política Online">La Política Online</span>
+      <span class="track" data-tip="La Política Online: 1 hoy · promedio 1.0">
+        <span class="bar" style="width: 6.4%"></span><span class="v">1</span>
+<span class="tick" style="left: calc(6.4% - 1px)"></span>      </span>
+      <span class="lbl" title="TN">TN</span>
+      <span class="track" data-tip="TN: 1 hoy · promedio 5.3">
+        <span class="bar" style="width: 6.4%"></span><span class="v">1</span>
+<span class="tick" style="left: calc(34.0% - 1px)"></span>      </span>
+      <span class="lbl" title="elDiarioAR">elDiarioAR</span>
+      <span class="track" data-tip="elDiarioAR: 1 hoy · promedio 2.0">
+        <span class="bar" style="width: 6.4%"></span><span class="v">1</span>
+<span class="tick" style="left: calc(12.8% - 1px)"></span>      </span>
+    </div>
+  </div>
+
+  <div class="panel graf ancho">
+    <h3>Notas por tema</h3>
+    <div class="nota">Los 10 temas con más cobertura · el número entre paréntesis es la cantidad de medios</div>
+    <div class="barras">
+      <span class="lbl" title="Una funcionaria británica habla de &#34;fracaso&#34; por la apelación argentina al Tribunal del Mar y lanzó una velada advertencia sobre la ley Malvinas">1. Una funcionaria británica habla de &#34;fracaso&#34; por la apelación argentina al Tribunal del Mar y lanzó una velada advertencia sobre la ley Malvinas</span>
+      <span class="track" data-tip="Una funcionaria británica habla de &#34;fracaso&#34; por la apelación argentina al Tribunal del Mar y lanzó una velada advertencia sobre la ley Malvinas — 3 notas, 3 medios">
+        <span class="bar" style="width: 100.0%"></span><span class="v">3 (3)</span>
+      </span>
+      <span class="lbl" title="En silencio por el giro en Israel, el Gobierno apuesta a consolidar su agenda local con Presupuesto, PASO y Malvinas">2. En silencio por el giro en Israel, el Gobierno apuesta a consolidar su agenda local con Presupuesto, PASO y Malvinas</span>
+      <span class="track" data-tip="En silencio por el giro en Israel, el Gobierno apuesta a consolidar su agenda local con Presupuesto, PASO y Malvinas — 3 notas, 3 medios">
+        <span class="bar" style="width: 100.0%"></span><span class="v">3 (3)</span>
+      </span>
+      <span class="lbl" title="Polémica en Córdoba con Gabriel Bornoroni: 15 mil afiliados sin PAMI y allanamientos por lavado en Río Cuarto">3. Polémica en Córdoba con Gabriel Bornoroni: 15 mil afiliados sin PAMI y allanamientos por lavado en Río Cuarto</span>
+      <span class="track" data-tip="Polémica en Córdoba con Gabriel Bornoroni: 15 mil afiliados sin PAMI y allanamientos por lavado en Río Cuarto — 3 notas, 2 medios">
+        <span class="bar" style="width: 100.0%"></span><span class="v">3 (2)</span>
+      </span>
+      <span class="lbl" title="Senado: el acuerdo comercial con los Estados Unidos suma siete firmas y LLA busca tres restantes para dictaminar">4. Senado: el acuerdo comercial con los Estados Unidos suma siete firmas y LLA busca tres restantes para dictaminar</span>
+      <span class="track" data-tip="Senado: el acuerdo comercial con los Estados Unidos suma siete firmas y LLA busca tres restantes para dictaminar — 2 notas, 2 medios">
+        <span class="bar" style="width: 66.7%"></span><span class="v">2 (2)</span>
+      </span>
+      <span class="lbl" title="Lilia Lemoine minimizó la interna de LLA: &#34;Los arrepentidos de Milei eran infiltrados que nunca pensaron como nosotros&#34;">5. Lilia Lemoine minimizó la interna de LLA: &#34;Los arrepentidos de Milei eran infiltrados que nunca pensaron como nosotros&#34;</span>
+      <span class="track" data-tip="Lilia Lemoine minimizó la interna de LLA: &#34;Los arrepentidos de Milei eran infiltrados que nunca pensaron como nosotros&#34; — 2 notas, 2 medios">
+        <span class="bar" style="width: 66.7%"></span><span class="v">2 (2)</span>
+      </span>
+      <span class="lbl" title="Javier Milei lanzó su campaña en Rosario con promesas de reelección y ataques a la oposición">6. Javier Milei lanzó su campaña en Rosario con promesas de reelección y ataques a la oposición</span>
+      <span class="track" data-tip="Javier Milei lanzó su campaña en Rosario con promesas de reelección y ataques a la oposición — 1 nota, 1 medio">
+        <span class="bar" style="width: 33.3%"></span><span class="v">1 (1)</span>
+      </span>
+      <span class="lbl" title="Cococcioni le sugirió a un juez que renuncie">7. Cococcioni le sugirió a un juez que renuncie</span>
+      <span class="track" data-tip="Cococcioni le sugirió a un juez que renuncie — 1 nota, 1 medio">
+        <span class="bar" style="width: 33.3%"></span><span class="v">1 (1)</span>
+      </span>
+      <span class="lbl" title="Dietazo: en el Senado cobrarán el doble que en Diputados y Martín Menem no quiere aumentar">8. Dietazo: en el Senado cobrarán el doble que en Diputados y Martín Menem no quiere aumentar</span>
+      <span class="track" data-tip="Dietazo: en el Senado cobrarán el doble que en Diputados y Martín Menem no quiere aumentar — 1 nota, 1 medio">
+        <span class="bar" style="width: 33.3%"></span><span class="v">1 (1)</span>
+      </span>
+      <span class="lbl" title="Artemis II: las expectativas de Reid Wiseman para la próxima misión de la NASA y el legado piensa dejar">9. Artemis II: las expectativas de Reid Wiseman para la próxima misión de la NASA y el legado piensa dejar</span>
+      <span class="track" data-tip="Artemis II: las expectativas de Reid Wiseman para la próxima misión de la NASA y el legado piensa dejar — 1 nota, 1 medio">
+        <span class="bar" style="width: 33.3%"></span><span class="v">1 (1)</span>
+      </span>
+      <span class="lbl" title="Nvidia hace endurecer el tono del Congreso frente a China">10. Nvidia hace endurecer el tono del Congreso frente a China</span>
+      <span class="track" data-tip="Nvidia hace endurecer el tono del Congreso frente a China — 1 nota, 1 medio">
+        <span class="bar" style="width: 33.3%"></span><span class="v">1 (1)</span>
+      </span>
+    </div>
+  </div>
+</section>
+
+<h2>Todas las notas</h2>
+<section class="panel">
+  <div class="filtros">
+    <select id="f-camara" aria-label="Cámara"><option value="">Todas las cámaras</option><option>Diputados</option><option>Senado</option><option>Ambas</option><option>Sin determinar</option></select>
+    <select id="f-tipo" aria-label="Tipo"><option value="">Todos los tipos</option><option>Negociación política</option><option>Otro</option><option>Proyecto</option><option>Sesión</option></select>
+    <select id="f-medio" aria-label="Medio"><option value="">Todos los medios</option><option>A24</option><option>C5N</option><option>Clarín</option><option>Infobae</option><option>LN+</option><option>La Nación</option><option>La Política Online</option><option>Letra P</option><option>Parlamentario.com</option><option>Perfil</option><option>Página/12</option><option>TN</option><option>elDiarioAR</option><option>Ámbito</option></select>
+    <input id="f-texto" type="search" placeholder="Buscar en títulos…" aria-label="Buscar">
+    <span class="cuenta" id="cuenta"></span>
+  </div>
+  <div class="tabla-wrap">
+  <table id="tabla">
+    <thead><tr><th>Tema</th><th>Hora</th><th>Medio</th><th>Nota</th><th>Cámara</th><th>Tipo</th></tr></thead>
+    <tbody>
+      <tr class="" data-camara="Sin determinar" data-tipo="Proyecto" data-medio="Clarín" data-texto="una funcionaria británica habla de &#34;fracaso&#34; por la apelación argentina al tribunal del mar y lanzó una velada advertencia sobre la ley malvinas uma kumaran advirtió que londres responderá de forma firme si avanza la iniciativa legislativa impulsada por el gobierno de milei para sancionar la explotación no autorizada. la respuesta del canciller quirno a la postura británica. defensa de la soberanía nacional">
+        <td class="tema-col"><b>1</b> · 3 medios<br>Defensa de la soberanía nacional</td>
+        <td class="num">06:00</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/politica/funcionaria-britanica-habla-fracaso-apelacion-argentina-tribunal-mar-lanzo-velada-advertencia-ley-malvinas_0_GzDP1qTCRg.html" target="_blank" rel="noopener">Una funcionaria británica habla de &#34;fracaso&#34; por la apelación argentina al Tribunal del Mar y lanzó una velada advertencia sobre la ley Malvinas</a><div class="baj">Uma Kumaran advirtió que Londres responderá de forma firme si avanza la iniciativa legislativa impulsada por el gobierno de Milei para sancionar la explotación no autorizada. La respuesta del canciller Quirno a la postura británica.</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="" data-camara="Sin determinar" data-tipo="Proyecto" data-medio="Perfil" data-texto="una legisladora británica celebró el fallo del tribunal del mar y el canciller argentino quirno salió al cruce uma kumaran defendió la continuidad del proyecto petrolero sea lion y aseguró que londres protegerá las actividades comerciales en el archipiélago. pablo quirno rechazó esa interpretación y advirtió que el reclamo argentino sigue vigente. leer más defensa de la soberanía nacional">
+        <td class="tema-col"></td>
+        <td class="num">16:23</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/una-legisladora-britanica-celebro-el-fallo-del-tribunal-del-mar-y-quirno-salio-al-cruce-aEICw7c89F5A" target="_blank" rel="noopener">Una legisladora británica celebró el fallo del Tribunal del Mar y el canciller argentino Quirno salió al cruce</a><div class="baj">Uma Kumaran defendió la continuidad del proyecto petrolero Sea Lion y aseguró que Londres protegerá las actividades comerciales en el archipiélago. Pablo Quirno rechazó esa interpretación y advirtió que el reclamo argentino sigue vigente. Leer más</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="" data-camara="Sin determinar" data-tipo="Proyecto" data-medio="Ámbito" data-texto="malvinas: el reino unido advirtió al gobierno que responderá si avanza la ley de defensa de la soberanía nacional la ministra británica uma kumaran tildó de &#34;fracaso&#34; las acciones en el tribunal del mar y anticipó una respuesta &#34;firme y proporcionada&#34; si el congreso sanciona la iniciativa. el canciller pablo quirno cuestionó la lectura de londres. defensa de la soberanía nacional">
+        <td class="tema-col"></td>
+        <td class="num">14:26</td>
+        <td>Ámbito</td>
+        <td><a href="https://www.ambito.com/politica/malvinas-el-reino-unido-advirtio-al-gobierno-que-respondera-si-avanza-la-ley-soberania-nacional-n6353376" target="_blank" rel="noopener">Malvinas: el Reino Unido advirtió al Gobierno que responderá si avanza la ley de Defensa de la Soberanía Nacional</a><div class="baj">La ministra británica Uma Kumaran tildó de &#34;fracaso&#34; las acciones en el Tribunal del Mar y anticipó una respuesta &#34;firme y proporcionada&#34; si el Congreso sanciona la iniciativa. El canciller Pablo Quirno cuestionó la lectura de Londres.</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Sesión" data-medio="Perfil" data-texto="en silencio por el giro en israel, el gobierno apuesta a consolidar su agenda local con presupuesto, paso y malvinas milei evitó aún pronunciarse sobre la eventual salida del aliado netanyahu. el foco local está en acelerar las conversaciones con los aliados por las extraordinarias del congreso. el presupuesto 2027 concentra las mayores diferencias. leer más presupuesto 2027">
+        <td class="tema-col"><b>2</b> · 3 medios<br>Presupuesto 2027</td>
+        <td class="num">05:30</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/en-silencio-por-el-giro-en-israel-el-gobierno-apuesta-a-consolidar-su-agenda-local-con-presupuesto-paso-y-malvinas-amuSJ8c1QhMf" target="_blank" rel="noopener">En silencio por el giro en Israel, el Gobierno apuesta a consolidar su agenda local con Presupuesto, PASO y Malvinas</a><div class="baj">Milei evitó aún pronunciarse sobre la eventual salida del aliado Netanyahu. El foco local está en acelerar las conversaciones con los aliados por las extraordinarias del Congreso. El Presupuesto 2027 concentra las mayores diferencias. Leer más</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="" data-camara="Sin determinar" data-tipo="Sesión" data-medio="A24" data-texto="sesiones extraordinarias del congreso: las fechas clave y los proyectos que busca aprobar el gobierno  presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">12:19</td>
+        <td>A24</td>
+        <td><a href="https://www.a24.com/politica/sesiones-extraordinarias-del-congreso-las-fechas-clave-y-los-proyectos-que-busca-aprobar-el-gobierno-n1623436" target="_blank" rel="noopener">Sesiones extraordinarias del Congreso: las fechas clave y los proyectos que busca aprobar el Gobierno</a></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="" data-camara="Sin determinar" data-tipo="Sesión" data-medio="La Nación" data-texto="el congreso, sin tregua: tres leyes encaminadas y una agenda de milei que amenaza con desbordar diciembre el poder ejecutivo no descarta extender las sesiones extraordinarias; las dificultades para sancionar el presupuesto 2027 y la ley malvinas; los proyectos que podrían postergarse presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">09:28</td>
+        <td>La Nación</td>
+        <td><a href="https://www.lanacion.com.ar/politica/el-congreso-sin-tregua-tres-leyes-encaminadas-y-una-agenda-de-milei-que-amenaza-con-desbordar-nid06122026/" target="_blank" rel="noopener">El Congreso, sin tregua: tres leyes encaminadas y una agenda de Milei que amenaza con desbordar diciembre</a><div class="baj">El Poder Ejecutivo no descarta extender las sesiones extraordinarias; las dificultades para sancionar el presupuesto 2027 y la ley Malvinas; los proyectos que podrían postergarse</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Otro" data-medio="C5N" data-texto="polémica en córdoba con gabriel bornoroni: 15 mil afiliados sin pami y allanamientos por lavado en río cuarto  ">
+        <td class="tema-col"><b>3</b> · 2 medios</td>
+        <td class="num">10:30</td>
+        <td>C5N</td>
+        <td><a href="https://www.c5n.com/politica/polemica-cordoba-gabriel-bornoroni-15-mil-afiliados-pami-y-allanamientos-lavado-rio-cuarto-n256326" target="_blank" rel="noopener">Polémica en Córdoba con Gabriel Bornoroni: 15 mil afiliados sin PAMI y allanamientos por lavado en Río Cuarto</a></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Otro" data-medio="Letra P" data-texto="bornoroni acelera su plan en córdoba con karina milei y martín menem mientras enfría la unidad opositora  ">
+        <td class="tema-col"></td>
+        <td class="num">16:26</td>
+        <td>Letra P</td>
+        <td><a href="https://www.letrap.com.ar/politica/bornoroni-acelera-su-plan-cordoba-karina-milei-y-martin-menem-mientras-enfria-la-unidad-opositora-n5428814" target="_blank" rel="noopener">Bornoroni acelera su plan en Córdoba con Karina Milei y Martín Menem mientras enfría la unidad opositora</a></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Otro" data-medio="Letra P" data-texto="encuesta en córdoba: de loredo se apoya en tres números para pelearles la candidatura a bornoroni y a juez  ">
+        <td class="tema-col"></td>
+        <td class="num">12:38</td>
+        <td>Letra P</td>
+        <td><a href="https://www.letrap.com.ar/politica/encuesta-cordoba-loredo-se-apoya-tres-numeros-pelearles-la-candidatura-bornoroni-y-juez-n5428806" target="_blank" rel="noopener">Encuesta en Córdoba: De Loredo se apoya en tres números para pelearles la candidatura a Bornoroni y a Juez</a></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Negociación política" data-medio="Infobae" data-texto="senado: el acuerdo comercial con los estados unidos suma siete firmas y lla busca tres restantes para dictaminar una radical quiso apurarlo días atrás y su propio bloque pidió estirar unos días la definición. opositores creen que fue actuado para no exponer al oficialismo. el interés de la casa rosada y la participación de legisladores en un evento de amcham, tras la reunión de la comisión de relaciones… presupuesto 2027">
+        <td class="tema-col"><b>4</b> · 2 medios<br>Presupuesto 2027</td>
+        <td class="num">02:21</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/12/07/senado-el-acuerdo-comercial-con-los-estados-unidos-suma-siete-firmas-y-lla-busca-tres-restantes-para-dictaminar/" target="_blank" rel="noopener">Senado: el acuerdo comercial con los Estados Unidos suma siete firmas y LLA busca tres restantes para dictaminar</a><div class="baj">Una radical quiso apurarlo días atrás y su propio bloque pidió estirar unos días la definición. Opositores creen que fue actuado para no exponer al oficialismo. El interés de la Casa Rosada y la participación de legisladores en un evento de AmCham, tras la reunión de la comisión de Relaciones…</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Senado" data-tipo="Negociación política" data-medio="Ámbito" data-texto="presupuesto 2027: el gobierno busca llegar a un acuerdo con las universidades antes de fin de año el oficialismo quiere cerrar un acuerdo antes del 10 de diciembre para votarlo el 17 en el senado, pero todavía hay una diferencia grande con el reclamo de las casas de estudios. presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">13:53</td>
+        <td>Ámbito</td>
+        <td><a href="https://www.ambito.com/politica/presupuesto-2027-el-gobierno-busca-llegar-un-acuerdo-las-universidades-antes-del-ano-electoral-n6353353" target="_blank" rel="noopener">Presupuesto 2027: el Gobierno busca llegar a un acuerdo con las universidades antes de fin de año</a><div class="baj">El oficialismo quiere cerrar un acuerdo antes del 10 de diciembre para votarlo el 17 en el Senado, pero todavía hay una diferencia grande con el reclamo de las casas de estudios.</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Negociación política" data-medio="Infobae" data-texto="lilia lemoine minimizó la interna de lla: &#34;los arrepentidos de milei eran infiltrados que nunca pensaron como nosotros&#34; la diputada libertaria apuntó contra quienes rompieron con el oficialismo. a victoria villarruel la consideró &#34;una traidora&#34; que probablemente se postule en 2027. críticas a kicillof y el deseo de que milei cierre una &#34;fórmula ganadora&#34; con patricia bullrich para las próximas elecciones ">
+        <td class="tema-col"><b>5</b> · 2 medios</td>
+        <td class="num">11:09</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/12/07/lilia-lemoine-minimizo-la-interna-de-lla-los-arrepentidos-de-milei-eran-infiltrados-que-nunca-pensaron-como-nosotros/" target="_blank" rel="noopener">Lilia Lemoine minimizó la interna de LLA: &#34;Los arrepentidos de Milei eran infiltrados que nunca pensaron como nosotros&#34;</a><div class="baj">La diputada libertaria apuntó contra quienes rompieron con el oficialismo. A Victoria Villarruel la consideró &#34;una traidora&#34; que probablemente se postule en 2027. Críticas a Kicillof y el deseo de que Milei cierre una &#34;fórmula ganadora&#34; con Patricia Bullrich para las próximas elecciones</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Negociación política" data-medio="Perfil" data-texto="lemoine apuntó contra villarruel y apoyó una fórmula milei-bullrich la diputada sostuvo que los dirigentes que se alejaron del presidente &#34;nunca pensaron&#34; como el oficialismo. además, marcó diferencias con cambiemos, llamó &#34;traidora&#34; a la vicepresidenta y dijo que bullrich como compañera de fórmula sería &#34;ganadora&#34;. leer más ">
+        <td class="tema-col"></td>
+        <td class="num">13:48</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/lemoine-apunto-contra-villarruel-y-apoyo-una-formula-milei-bullrich-acOSW6z8MQYI" target="_blank" rel="noopener">Lemoine apuntó contra Villarruel y apoyó una fórmula Milei-Bullrich</a><div class="baj">La diputada sostuvo que los dirigentes que se alejaron del Presidente &#34;nunca pensaron&#34; como el oficialismo. Además, marcó diferencias con Cambiemos, llamó &#34;traidora&#34; a la vicepresidenta y dijo que Bullrich como compañera de fórmula sería &#34;ganadora&#34;. Leer más</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Negociación política" data-medio="Página/12" data-texto="javier milei lanzó su campaña en rosario con promesas de reelección y ataques a la oposición el oficialismo movilizó al gabinete para polarizar con el peronismo. entre cifras dudosas, busca evitar el balotaje mientras traba fondos para universidades públicas y congela partidas del sector de discapacidad. ">
+        <td class="tema-col"><b>6</b> · 1 medio</td>
+        <td class="num">18:31</td>
+        <td>Página/12</td>
+        <td><a href="https://www.pagina12.com.ar/2026/12/07/javier-milei-lanzo-su-campana-en-rosario-con-promesas-de-reeleccion-y-ataques-a-la-oposicion/" target="_blank" rel="noopener">Javier Milei lanzó su campaña en Rosario con promesas de reelección y ataques a la oposición</a><div class="baj">El oficialismo movilizó al gabinete para polarizar con el peronismo. Entre cifras dudosas, busca evitar el balotaje mientras traba fondos para universidades públicas y congela partidas del sector de discapacidad.</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Otro" data-medio="Página/12" data-texto="cococcioni le sugirió a un juez que renuncie el titular de la cartera de justicia y seguridad consideró que el magistrado de villa constitución gabriel fajardo se extralimitó en sus funciones al declarar la inconstitucionalidad del primer artículo del nuevo régimen penal juvenil. régimen penal juvenil">
+        <td class="tema-col"><b>7</b> · 1 medio<br>Régimen penal juvenil</td>
+        <td class="num">18:17</td>
+        <td>Página/12</td>
+        <td><a href="https://www.pagina12.com.ar/2026/12/07/cococcioni-le-sugirio-a-un-juez-que-renuncie/" target="_blank" rel="noopener">Cococcioni le sugirió a un juez que renuncie</a><div class="baj">El titular de la cartera de Justicia y Seguridad consideró que el magistrado de Villa Constitución Gabriel Fajardo se extralimitó en sus funciones al declarar la inconstitucionalidad del primer artículo del nuevo Régimen Penal Juvenil.</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Ambas" data-tipo="Otro" data-medio="Letra P" data-texto="dietazo: en el senado cobrarán el doble que en diputados y martín menem no quiere aumentar  ">
+        <td class="tema-col"><b>8</b> · 1 medio</td>
+        <td class="num">17:54</td>
+        <td>Letra P</td>
+        <td><a href="https://www.letrap.com.ar/congreso/dietazo-el-senado-cobraran-el-doble-que-diputados-y-martin-menem-rechazo-un-aumento-n5428817" target="_blank" rel="noopener">Dietazo: en el Senado cobrarán el doble que en Diputados y Martín Menem no quiere aumentar</a></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Otro" data-medio="LN+" data-texto="artemis ii: las expectativas de reid wiseman para la próxima misión de la nasa y el legado piensa dejar tras su regreso a la tierra, donald trump le entregó a cada tripulante una medalla medalla de honor espacial del congreso, durante una ceremonia en el centro espacial jonhson de houston ">
+        <td class="tema-col"><b>9</b> · 1 medio</td>
+        <td class="num">17:04</td>
+        <td>LN+</td>
+        <td><a href="https://www.lanacion.com.ar/el-mundo/artemis-ii-las-expectativas-de-reid-wiseman-para-la-proxima-mision-de-la-nasa-y-el-legado-piensa-nid07122026/" target="_blank" rel="noopener">Artemis II: las expectativas de Reid Wiseman para la próxima misión de la NASA y el legado piensa dejar</a><div class="baj">Tras su regreso a la Tierra, Donald Trump le entregó a cada tripulante una medalla Medalla de Honor Espacial del Congreso, durante una ceremonia en el Centro Espacial Jonhson de Houston</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Otro" data-medio="Clarín" data-texto="nvidia hace endurecer el tono del congreso frente a china  ">
+        <td class="tema-col"><b>10</b> · 1 medio</td>
+        <td class="num">15:50</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/estados-unidos/nvidia-hace-endurecer-el-tono-del-congreso-frente-a-china_0_CPlzrURxTp.html" target="_blank" rel="noopener">Nvidia hace endurecer el tono del Congreso frente a China</a></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Otro" data-medio="La Política Online" data-texto="el fiscal que pidió la detención de tapia y toviggino investiga a los libertarios santiagueños por facturas truchas un afiliado de lla denunció que el primo de tomás figueroa, ex secretario parlamentario de menem, falsificó gastos por 10 millones de pesos por dos micros en la campaña electoral de 2025. ">
+        <td class="tema-col"><b>11</b> · 1 medio</td>
+        <td class="num">14:14</td>
+        <td>La Política Online</td>
+        <td><a href="https://www.lapoliticaonline.com/politica/el-fiscal-que-pidio-la-detencion-de-tapia-y-toviggino-investiga-a-los-libertarios-en-santiago-del-estero-por-facturas-truchas/" target="_blank" rel="noopener">El fiscal que pidió la detención de Tapia y Toviggino investiga a los libertarios santiagueños por facturas truchas</a><div class="baj">Un afiliado de LLA denunció que el primo de Tomás Figueroa, ex secretario parlamentario de Menem, falsificó gastos por 10 millones de pesos por dos micros en la campaña electoral de 2025.</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Negociación política" data-medio="Infobae" data-texto="motosierra o bisturí: qué piensa bullrich cuando habla de “cambios quirúrgicos” y la posibilidad de una reunión con milei la jefa del bloque de la libertad avanza en el senado elaboró una serie de propuestas de cara al año electoral. busca retomar el diálogo mano a mano con el presidente antes de fin de año, tras sus últimas diferenciaciones públicas. y se prepara para dar la última batalla parlamentaria de 2026 ">
+        <td class="tema-col"><b>12</b> · 1 medio</td>
+        <td class="num">13:42</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/12/07/motosierra-o-bisturi-que-piensa-bullrich-cuando-habla-de-cambios-quirurgicos-y-la-posibilidad-de-una-reunion-con-milei/" target="_blank" rel="noopener">Motosierra o bisturí: qué piensa Bullrich cuando habla de “cambios quirúrgicos” y la posibilidad de una reunión con Milei</a><div class="baj">La jefa del bloque de La Libertad Avanza en el Senado elaboró una serie de propuestas de cara al año electoral. Busca retomar el diálogo mano a mano con el Presidente antes de fin de año, tras sus últimas diferenciaciones públicas. Y se prepara para dar la última batalla parlamentaria de 2026</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Otro" data-medio="Perfil" data-texto="las debilidades del nuevo gobierno de israel según ben tasgal gabriel ben-tasgal analizó los desafíos que enfrentaría el nuevo gobierno de israel, la debilidad de su mayoría parlamentaria, el futuro de netanyahu y el vínculo entre javier milei y el país. leer más ">
+        <td class="tema-col"><b>13</b> · 1 medio</td>
+        <td class="num">13:11</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/modo-fontevecchia/las-debilidades-del-nuevo-gobierno-de-israel-segun-ben-tasgal-aq7Kr6e9g8nT" target="_blank" rel="noopener">Las debilidades del nuevo gobierno de Israel según Ben Tasgal</a><div class="baj">Gabriel Ben-Tasgal analizó los desafíos que enfrentaría el nuevo gobierno de Israel, la debilidad de su mayoría parlamentaria, el futuro de Netanyahu y el vínculo entre Javier Milei y el país. Leer más</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Proyecto" data-medio="Parlamentario.com" data-texto="la opc advirtió que los cambios introducidos por diputados al presupuesto 2027 suman gastos por $3,7 billones un informe de la oficina de presupuesto del congreso analizó las modificaciones incorporadas durante el tratamiento del proyecto en la cámara baja. aunque se mantuvieron sin cambios los montos globales de gastos, recursos y resultado financiero, se añadieron mayores créditos para universidades… presupuesto 2027">
+        <td class="tema-col"><b>14</b> · 1 medio<br>Presupuesto 2027</td>
+        <td class="num">12:16</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/07/la-opc-advirtio-que-los-cambios-introducidos-por-diputados-al-presupuesto-2027-suman-gastos-por-37-billones/" target="_blank" rel="noopener">La OPC advirtió que los cambios introducidos por Diputados al Presupuesto 2027 suman gastos por $3,7 billones</a><div class="baj">Un informe de la Oficina de Presupuesto del Congreso analizó las modificaciones incorporadas durante el tratamiento del proyecto en la Cámara baja. Aunque se mantuvieron sin cambios los montos globales de gastos, recursos y resultado financiero, se añadieron mayores créditos para universidades…</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Otro" data-medio="Letra P" data-texto="el socialismo enfría las paso para integrar la fórmula de pullaro y busca la unidad para pelear en diputados  ">
+        <td class="tema-col"><b>15</b> · 1 medio</td>
+        <td class="num">09:03</td>
+        <td>Letra P</td>
+        <td><a href="https://www.letrap.com.ar/politica/el-socialismo-enfria-las-paso-integrar-la-formula-pullaro-y-busca-la-unidad-pelear-diputados-n5428779" target="_blank" rel="noopener">El socialismo enfría las PASO para integrar la fórmula de Pullaro y busca la unidad para pelear en Diputados</a></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Negociación política" data-medio="TN" data-texto="el gobierno se apoya en los acuerdos con los gobernadores para suspender las paso: “los votos van a estar”  ">
+        <td class="tema-col"><b>16</b> · 1 medio</td>
+        <td class="num">05:50</td>
+        <td>TN</td>
+        <td><a href="https://tn.com.ar/politica/2026/12/07/los-votos-van-a-estar-el-gobierno-se-apoya-en-los-acuerdos-con-los-gobernadores-para-suspender-las-paso/" target="_blank" rel="noopener">El Gobierno se apoya en los acuerdos con los gobernadores para suspender las PASO: “Los votos van a estar”</a></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Negociación política" data-medio="Infobae" data-texto="el gobierno prepara la propuesta formal para las universidades con el objetivo de evitar un veto presidencial y que el conflicto escale durante los feriados continuarán los contactos con los rectores y los senadores aliados, mientras el oficialismo decidió postergar el dictamen del presupuesto 2027 para ganar margen de negociación presupuesto 2027">
+        <td class="tema-col"><b>17</b> · 1 medio<br>Presupuesto 2027</td>
+        <td class="num">02:12</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/12/07/el-gobierno-prepara-la-propuesta-formal-para-las-universidades-con-el-objetivo-de-evitar-un-veto-presidencial-y-que-el-conflicto-escale/" target="_blank" rel="noopener">El Gobierno prepara la propuesta formal para las universidades con el objetivo de evitar un veto presidencial y que el conflicto escale</a><div class="baj">Durante los feriados continuarán los contactos con los rectores y los senadores aliados, mientras el oficialismo decidió postergar el dictamen del Presupuesto 2027 para ganar margen de negociación</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Otro" data-medio="Letra P" data-texto="puerto de ushuaia: la senadora lópez cruzó a melella y reavivó la interna del peronismo fueguino  ">
+        <td class="tema-col"><b>18</b> · 1 medio</td>
+        <td class="num">00:03</td>
+        <td>Letra P</td>
+        <td><a href="https://www.letrap.com.ar/politica/puerto-ushuaia-la-senadora-lopez-cruzo-melella-y-reavivo-la-interna-del-peronismo-fueguino-n5428799" target="_blank" rel="noopener">Puerto de Ushuaia: la senadora López cruzó a Melella y reavivó la interna del peronismo fueguino</a></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Otro" data-medio="elDiarioAR" data-texto="pareja se anota en la carrera bonaerense y abre interrogantes sobre la autonomía de santilli la versión de una eventual fórmula para 2027 despertó resistencias que exceden al sector de santiago caputo. el malestar en el entorno del jefe de gabinete y las especulaciones en la previa del congreso libertario de pilar. aunque javier milei todavía no oficializó la candidatura de diego santilli… ">
+        <td class="tema-col"><b>19</b> · 1 medio</td>
+        <td class="num">00:02</td>
+        <td>elDiarioAR</td>
+        <td><a href="https://www.eldiarioar.com/politica/pareja-anota-carrera-bonaerense-abre-interrogantes-autonomia-santilli_1_13718568.html" target="_blank" rel="noopener">Pareja se anota en la carrera bonaerense y abre interrogantes sobre la autonomía de Santilli</a><div class="baj">La versión de una eventual fórmula para 2027 despertó resistencias que exceden al sector de Santiago Caputo. El malestar en el entorno del jefe de Gabinete y las especulaciones en la previa del congreso libertario de Pilar. Aunque Javier Milei todavía no oficializó la candidatura de Diego Santilli…</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Proyecto" data-medio="Ámbito" data-texto="diputados: conflicto entre provincias y alerta en pymes por mercado de biocombustibles el proyecto que obtuvo dictamen en la cámara baja propone aumentar los cortes obligatorios de biodiesel pero abre una disputa por el reparto del mercado. ">
+        <td class="tema-col"><b>20</b> · 1 medio</td>
+        <td class="num">00:00</td>
+        <td>Ámbito</td>
+        <td><a href="https://www.ambito.com/politica/diputados-conflicto-provincias-y-alerta-pymes-mercado-biocombustibles-n6353044" target="_blank" rel="noopener">Diputados: conflicto entre provincias y alerta en pymes por mercado de biocombustibles</a><div class="baj">El proyecto que obtuvo dictamen en la Cámara baja propone aumentar los cortes obligatorios de biodiesel pero abre una disputa por el reparto del mercado.</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Proyecto" data-medio="Parlamentario.com" data-texto="impulsan en diputados un homenaje a las víctimas de los crímenes cometidos por el erp la iniciativa fue presentada por un grupo de legisladores de la libertad avanza. el proyecto propone que la cámara baja exprese su reconocimiento a quienes padecieron acciones atribuidas al ejército revolucionario del pueblo, organización guerrillera conducida por mario roberto santucho. la entrada… ">
+        <td class="tema-col"><b>21</b> · 1 medio</td>
+        <td class="num">22:14</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/06/impulsan-en-diputados-un-homenaje-a-las-victimas-de-los-crimenes-cometidos-por-el-erp/" target="_blank" rel="noopener">Impulsan en Diputados un homenaje a las víctimas de los crímenes cometidos por el ERP</a><div class="baj">La iniciativa fue presentada por un grupo de legisladores DE La Libertad Avanza. El proyecto propone que la Cámara baja exprese su reconocimiento a quienes padecieron acciones atribuidas al Ejército Revolucionario del Pueblo, organización guerrillera conducida por Mario Roberto Santucho. La entrada…</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Otro" data-medio="Clarín" data-texto="enojado, &#34;chiqui&#34; tapia presiona por una candidatura para tener fueros, pero el peronismo lo resiste acorralado por la justicia, el presidente de la afa piensa en refugiarse en una lista de legisladores nacionales o provinciales para garantizarse fueros. pero los jefes del pj bonaerense rechazan esa posibilidad: &#34;es un piantavotos&#34;. su enojo con kicillof porque trascendió una ddjj a la que debió… ">
+        <td class="tema-col"><b>22</b> · 1 medio</td>
+        <td class="num">20:39</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/politica/enojado-chiqui-tapia-presiona-candidatura-tener-fueros-peronismo-resiste_0_RWCNB5nsJc.html" target="_blank" rel="noopener">Enojado, &#34;Chiqui&#34; Tapia presiona por una candidatura para tener fueros, pero el peronismo lo resiste</a><div class="baj">Acorralado por la Justicia, el presidente de la AFA piensa en refugiarse en una lista de legisladores nacionales o provinciales para garantizarse fueros. Pero los jefes del PJ bonaerense rechazan esa posibilidad: &#34;es un piantavotos&#34;. Su enojo con Kicillof porque trascendió una DDJJ a la que debió…</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Negociación política" data-medio="Clarín" data-texto="la ucr de misiones abrió el juego para 2027 y estalló la interna por un posible pacto con el gobernador passalacqua con 46 votos favorables, la dirigencia quedó habilitada para entablar conversaciones políticas sin condicionamientos previos en la provincia. el escenario surge mientras el mandatario misionero busca sumar adhesiones tras distanciarse de carlos rovira y armar su propia fuerza. la diputada rosi… ">
+        <td class="tema-col"><b>23</b> · 1 medio</td>
+        <td class="num">20:15</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/politica/ucr-misiones-abrio-juego-2027-estallo-interna-posible-pacto-gobernador-passalacqua_0_3ArUPq3XOJ.html" target="_blank" rel="noopener">La UCR de Misiones abrió el juego para 2027 y estalló la interna por un posible pacto con el gobernador Passalacqua</a><div class="baj">Con 46 votos favorables, la dirigencia quedó habilitada para entablar conversaciones políticas sin condicionamientos previos en la provincia. El escenario surge mientras el mandatario misionero busca sumar adhesiones tras distanciarse de Carlos Rovira y armar su propia fuerza. La diputada Rosi…</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Ambas" data-tipo="Otro" data-medio="Parlamentario.com" data-texto="los senadores cobrarán cerca de $13 millones desde enero tras una nueva actualización de dietas el último tramo de la recomposición salarial acordada para el personal legislativo impactará nuevamente en las remuneraciones de la cámara alta. la medida ampliará aún más la diferencia con los diputados nacionales, cuyas dietas permanecen sin actualizaciones automáticas. la entrada los senadores… ">
+        <td class="tema-col"><b>24</b> · 1 medio</td>
+        <td class="num">19:33</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/06/los-senadores-cobraran-cerca-de-13-millones-desde-enero-tras-una-nueva-actualizacion-de-dietas/" target="_blank" rel="noopener">Los senadores cobrarán cerca de $13 millones desde enero tras una nueva actualización de dietas</a><div class="baj">El último tramo de la recomposición salarial acordada para el personal legislativo impactará nuevamente en las remuneraciones de la Cámara alta. La medida ampliará aún más la diferencia con los diputados nacionales, cuyas dietas permanecen sin actualizaciones automáticas. La entrada Los senadores…</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Otro" data-medio="Parlamentario.com" data-texto="ana marks cuestionó el modelo energético y reclamó que la riqueza de río negro “se quede en la provincia” la senadora nacional participó de la fiesta provincial del petróleo y la energía en catriel, donde destacó el rol histórico de la ciudad en el desarrollo hidrocarburífero. allí reclamó que las inversiones vinculadas al sector se traduzcan en empleo, infraestructura y mejores condiciones de vida… ">
+        <td class="tema-col"><b>25</b> · 1 medio</td>
+        <td class="num">19:19</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/06/ana-marks-cuestiono-el-modelo-energetico-y-reclamo-que-la-riqueza-de-rio-negro-se-quede-en-la-provincia/" target="_blank" rel="noopener">Ana Marks cuestionó el modelo energético y reclamó que la riqueza de Río Negro “se quede en la provincia”</a><div class="baj">La senadora nacional participó de la Fiesta Provincial del Petróleo y la Energía en Catriel, donde destacó el rol histórico de la ciudad en el desarrollo hidrocarburífero. Allí reclamó que las inversiones vinculadas al sector se traduzcan en empleo, infraestructura y mejores condiciones de vida…</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Negociación política" data-medio="Ámbito" data-texto="gadi eisenkot logró los apoyos parlamentarios y pone fin a la era de benjamín netanyahu en israel  ">
+        <td class="tema-col"><b>26</b> · 1 medio</td>
+        <td class="num">19:02</td>
+        <td>Ámbito</td>
+        <td><a href="https://www.ambito.com/mundo/israel-eisenkot-tiene-la-medianoche-intentar-desplazar-netanyahu-del-poder-n6353077" target="_blank" rel="noopener">Gadi Eisenkot logró los apoyos parlamentarios y pone fin a la era de Benjamín Netanyahu en Israel</a></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Negociación política" data-medio="Infobae" data-texto="las tres prioridades legislativas que fijó milei para cerrar el año y los desafíos que suponen pese al listado enviado a extraordinarias, la casa rosada tiene sus prioridades para finalizar el 2026 de manera ordenada. la centralidad de los aliados y la presión electoral en el congreso ">
+        <td class="tema-col"><b>27</b> · 1 medio</td>
+        <td class="num">18:46</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/12/06/las-tres-prioridades-legislativas-que-fijo-milei-para-cerrar-el-ano-y-los-desafios-que-suponen/" target="_blank" rel="noopener">Las tres prioridades legislativas que fijó Milei para cerrar el año y los desafíos que suponen</a><div class="baj">Pese al listado enviado a extraordinarias, la Casa Rosada tiene sus prioridades para finalizar el 2026 de manera ordenada. La centralidad de los aliados y la presión electoral en el Congreso</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Negociación política</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+
+<footer id="fuentes">
+  <div class="panel">
+    <b>Fuentes.</b> Corrida del 2026-12-07 a las 18:42 hs (hora argentina) ·
+    <span class="estado-ok">19 respondieron bien</span> · <span class="estado-mal">2 no respondieron</span>.
+    <ul>
+<li><span class="estado-mal">✕</span> <b>Diputados (agenda)</b>: https://www.hcdn.gob.ar/comisiones/agenda/: HTTPStatusError: Client error &#39;403 Forbidden&#39; for url &#39;https://www.hcdn.gob.ar/comisiones/agenda/&#39;
+For more information check:...</li><li><span class="estado-mal">✕</span> <b>Diputados (prensa)</b>: https://www.hcdn.gob.ar/prensa/: HTTPStatusError: Client error &#39;403 Forbidden&#39; for url &#39;https://www.hcdn.gob.ar/prensa/&#39;
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403</li>    </ul>
+<div class="meta" style="margin-top:6px">X/Twitter: no se consultó (desactivado en cuentas_x.yaml).</div>  </div>
+</footer>
+</div>
+<div id="tip" role="tooltip"></div>
+
+<script>
+(function () {
+  // Tooltip para barras y columnas
+  var tip = document.getElementById('tip');
+  document.addEventListener('mousemove', function (ev) {
+    var el = ev.target.closest('[data-tip]');
+    if (!el) { tip.style.opacity = 0; return; }
+    tip.textContent = el.getAttribute('data-tip');
+    var x = Math.min(ev.clientX + 12, window.innerWidth - tip.offsetWidth - 8);
+    tip.style.left = x + 'px';
+    tip.style.top = (ev.clientY + 14) + 'px';
+    tip.style.opacity = 1;
+  });
+
+  // Filtros de la tabla
+  var filas = Array.prototype.slice.call(document.querySelectorAll('#tabla tbody tr'));
+  var campos = { camara: document.getElementById('f-camara'), tipo: document.getElementById('f-tipo'),
+                 medio: document.getElementById('f-medio') };
+  var texto = document.getElementById('f-texto');
+  var cuenta = document.getElementById('cuenta');
+  function quitarTildes(s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+  function aplicar() {
+    var q = quitarTildes(texto.value.trim().toLowerCase());
+    var visibles = 0;
+    filas.forEach(function (tr) {
+      var ok = Object.keys(campos).every(function (k) { return !campos[k].value || tr.dataset[k] === campos[k].value; });
+      if (ok && q) ok = quitarTildes(tr.dataset.texto).indexOf(q) !== -1;
+      tr.hidden = !ok;
+      if (ok) visibles++;
+    });
+    cuenta.textContent = 'Mostrando ' + visibles + ' de ' + filas.length + ' notas';
+  }
+  Object.keys(campos).forEach(function (k) { campos[k].addEventListener('change', aplicar); });
+  texto.addEventListener('input', aplicar);
+  aplicar();
+})();
+</script>
+</body>
+</html>
