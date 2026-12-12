@@ -1,0 +1,1071 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Congreso · 2026-12-12</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e; --muted: #6d6b65;
+  --grid: #e1e0d9; --axis: #c3c2b7; --ring: rgba(11,11,11,.10); --wash: #f0efec;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --deemph: #aeaca4;
+  --link: #1c5cab; --good: #006300; --critical: #d03b3b; --warning-ink: #8a5a00;
+  --sesion-bg: #eef4fc;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --ink: #ffffff; --ink-2: #c3c2b7; --muted: #9a988f;
+    --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,.10); --wash: #262624;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --deemph: #4a4945;
+    --link: #86b6ef; --good: #0ca30c; --critical: #e66767; --warning-ink: #fab219;
+    --sesion-bg: #17263a;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d; --surface: #1a1a19; --ink: #ffffff; --ink-2: #c3c2b7; --muted: #9a988f;
+  --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,.10); --wash: #262624;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --deemph: #4a4945;
+  --link: #86b6ef; --good: #0ca30c; --critical: #e66767; --warning-ink: #fab219;
+  --sesion-bg: #17263a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 24px 16px 48px; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; margin-bottom: 20px; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+h1 { font-size: 26px; margin: 2px 0 0; font-weight: 650; }
+h2 { font-size: 13px; font-weight: 650; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); margin: 32px 0 12px; }
+.meta { color: var(--ink-2); font-size: 13px; }
+.panel { background: var(--surface); border-radius: 12px; box-shadow: 0 0 0 1px var(--ring); }
+
+/* KPIs */
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.kpi { padding: 14px 16px; }
+.kpi .lbl { font-size: 13px; color: var(--ink-2); }
+.kpi .val { font-size: 34px; font-weight: 650; line-height: 1.15; margin-top: 2px; }
+.kpi .sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.kpi .sub.up { color: var(--good); }
+.kpi.alerta .val { color: var(--critical); }
+.icono { display: inline-block; width: 1em; text-align: center; }
+
+/* Tarjetas top */
+.top { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+.card { padding: 14px 16px 12px; display: flex; flex-direction: column; gap: 8px; }
+.card.primero { grid-column: 1 / -1; }
+.card-head { display: flex; align-items: center; gap: 10px; }
+.puesto { width: 26px; height: 26px; border-radius: 50%; background: var(--wash); display: grid; place-items: center;
+  font-weight: 650; font-size: 13px; color: var(--ink-2); flex: none; }
+.cobertura { font-size: 13px; color: var(--ink-2); display: flex; align-items: center; gap: 8px; }
+.cobertura b { font-size: 20px; color: var(--ink); font-weight: 650; }
+.pips { display: inline-flex; gap: 2px; }
+.pips i { width: 8px; height: 8px; border-radius: 2px; background: var(--s1); display: block; }
+.card h3 { margin: 0; font-size: 17px; line-height: 1.3; font-weight: 600; }
+.card.primero h3 { font-size: 21px; }
+.card h3 a { color: var(--ink); }
+.card p.bajada { margin: 0; color: var(--ink-2); font-size: 14px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--wash); color: var(--ink-2);
+  display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.chip.proyecto { box-shadow: inset 0 0 0 1px var(--axis); background: transparent; color: var(--ink); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex: none; display: inline-block; }
+.dot.c1 { background: var(--s1); } .dot.c2 { background: var(--s2); } .dot.c3 { background: var(--s3); }
+.medios { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; margin-top: auto;
+  padding-top: 8px; border-top: 1px solid var(--grid); }
+
+/* Agenda */
+.agenda { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+.dia { padding: 12px 14px; }
+.dia h4 { margin: 0 0 8px; font-size: 14px; font-weight: 650; display: flex; gap: 8px; align-items: center; }
+.hoy-tag { font-size: 11px; font-weight: 650; text-transform: uppercase; letter-spacing: .05em; background: var(--s1); color: #fff;
+  padding: 1px 6px; border-radius: 4px; }
+.ev { display: grid; grid-template-columns: 44px 1fr; gap: 2px 8px; padding: 6px 0; border-top: 1px solid var(--grid); font-size: 13.5px; }
+.ev:first-of-type { border-top: 0; }
+.ev .hora { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.ev .tit { font-weight: 550; display: flex; gap: 6px; align-items: baseline; }
+.ev .tit .dot { transform: translateY(-1px); }
+.ev .det { grid-column: 2; color: var(--ink-2); font-size: 12.5px; }
+.ev.sesion { background: var(--sesion-bg); margin: 0 -8px; padding: 8px; border-radius: 8px; border-top: 0; }
+.ev.sesion .tit { font-weight: 700; }
+.ev.suspendida .tit span.t { text-decoration: line-through; color: var(--muted); }
+.tag { font-size: 11px; font-weight: 650; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2); }
+.tag.warn { color: var(--warning-ink); }
+details summary { cursor: pointer; color: var(--muted); font-size: 12px; list-style: none; }
+details summary::-webkit-details-marker { display: none; }
+details[open] summary { margin-bottom: 2px; }
+.vacio { color: var(--muted); font-size: 13.5px; padding: 12px 14px; }
+
+/* Gráficos */
+.graficos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.graf { padding: 14px 16px 16px; }
+.graf.ancho { grid-column: 1 / -1; }
+.graf h3 { margin: 0; font-size: 15px; font-weight: 600; }
+.graf .nota { font-size: 12.5px; color: var(--muted); margin: 2px 0 12px; }
+.leyenda { display: flex; gap: 14px; font-size: 12.5px; color: var(--ink-2); margin: -4px 0 10px; }
+.leyenda span { display: inline-flex; align-items: center; gap: 6px; }
+.key-bar { width: 14px; height: 8px; border-radius: 2px; background: var(--s1); }
+.key-tick { width: 2px; height: 14px; background: var(--ink); }
+.barras { display: grid; grid-template-columns: minmax(90px, 34%) 1fr; gap: 4px 10px; align-items: center; }
+.barras .lbl { font-size: 13px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.track { position: relative; height: 22px; display: flex; align-items: center; border-left: 1px solid var(--axis); }
+.bar { height: 16px; background: var(--s1); border-radius: 0 4px 4px 0; min-width: 2px; }
+.track .v { font-size: 12.5px; color: var(--ink-2); margin-left: 6px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tick { position: absolute; top: 1px; bottom: 1px; width: 2px; background: var(--ink); border-radius: 1px;
+  box-shadow: 0 0 0 2px var(--surface); }
+.columnas { display: flex; align-items: flex-end; gap: 2px; height: 150px; border-bottom: 1px solid var(--axis); padding: 18px 0 0; }
+.col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; position: relative; }
+.col .c { width: 100%; max-width: 24px; background: var(--deemph); border-radius: 4px 4px 0 0; min-height: 2px; }
+.col.hoy .c { background: var(--s1); }
+.col .cap { font-size: 12.5px; font-weight: 650; margin-bottom: 4px; }
+.col.sin-datos .c { background: transparent; box-shadow: inset 0 0 0 1px var(--grid); height: 100%; border-radius: 4px 4px 0 0; }
+.ejes { display: flex; gap: 2px; margin-top: 6px; }
+.ejes span { flex: 1; text-align: center; font-size: 11.5px; color: var(--muted); }
+.ejes span.hoy { color: var(--ink); font-weight: 650; }
+[data-tip] { cursor: default; }
+#tip { position: fixed; pointer-events: none; z-index: 10; background: var(--ink); color: var(--surface); font-size: 12.5px;
+  padding: 6px 9px; border-radius: 6px; max-width: 320px; opacity: 0; transition: opacity .08s; }
+
+/* Tabla */
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--grid); }
+.filtros select, .filtros input { font: inherit; font-size: 13.5px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--axis);
+  background: var(--surface); color: var(--ink); }
+.filtros input { flex: 1; min-width: 160px; }
+.filtros .cuenta { font-size: 12.5px; color: var(--muted); margin-left: auto; }
+.tabla-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th { text-align: left; font-size: 12px; font-weight: 600; color: var(--muted); padding: 8px 10px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+td { padding: 8px 10px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+td.num { font-variant-numeric: tabular-nums; color: var(--ink-2); white-space: nowrap; }
+td .baj { color: var(--ink-2); font-size: 12.5px; margin-top: 2px; }
+tr.inicio-tema td { border-top: 2px solid var(--axis); }
+td.tema-col { color: var(--ink-2); font-size: 12.5px; min-width: 150px; }
+tr[hidden] { display: none; }
+
+/* X y pie */
+.tuits { padding: 4px 14px; }
+.tuit { padding: 8px 0; border-top: 1px solid var(--grid); font-size: 13.5px; }
+.tuit:first-child { border-top: 0; }
+footer { margin-top: 32px; font-size: 13px; color: var(--ink-2); }
+footer .panel { padding: 12px 14px; }
+footer ul { margin: 6px 0 0; padding-left: 18px; }
+footer li { margin: 2px 0; overflow-wrap: anywhere; }
+.estado-ok { color: var(--good); font-weight: 600; }
+.estado-mal { color: var(--critical); font-weight: 600; }
+
+@media (max-width: 760px) {
+  .kpis { grid-template-columns: 1fr 1fr; }
+  .graficos { grid-template-columns: 1fr; }
+  .top, .agenda { grid-template-columns: 1fr; }
+  h1 { font-size: 22px; }
+  .kpi .val { font-size: 28px; }
+}
+@media print {
+  .filtros, #tip { display: none; }
+  body { background: #fff; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div>
+    <div class="eyebrow">Monitor del Congreso</div>
+    <h1>Sábado 12 de diciembre de 2026</h1>
+  </div>
+  <div class="meta"><a href="archivo.html">Días anteriores</a> · Corrida 00:25 hs · 21/21 fuentes respondieron</div>
+</header>
+
+<section class="kpis" aria-label="Resumen">
+  <div class="panel kpi">
+    <div class="lbl">Notas sobre el Congreso</div>
+    <div class="val">62</div>
+      <div class="sub ">▼ -9% vs. promedio de 7 días (68)</div>
+  </div>
+  <div class="panel kpi"><div class="lbl">Temas</div><div class="val">38</div>
+    <div class="sub">7 cubiertos por 2+ medios</div></div>
+  <div class="panel kpi"><div class="lbl">Medios con cobertura</div><div class="val">14</div>
+    <div class="sub">incluye fuentes oficiales</div></div>
+  <div class="panel kpi "><div class="lbl">Fuentes caídas</div>
+    <div class="val">0</div>
+    <div class="sub"><span class="estado-ok">✓</span> todas respondieron</div></div>
+</section>
+
+<h2>Lo más cubierto</h2>
+<section class="top">
+  <article class="panel card primero">
+    <div class="card-head">
+      <span class="puesto">1</span>
+      <span class="cobertura"><b>10</b> medios
+        <span class="pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+</span>
+    </div>
+    <h3><a href="https://tn.com.ar/politica/2026/12/11/la-camara-de-diputados-convoco-a-sesion-especial-para-el-miercoles-con-la-ley-de-soberania-y-biocombustibles-en-el-temario/" target="_blank" rel="noopener">Diputados convocó a sesión especial para el miércoles: se tratarán la reforma electoral, la Ley de Soberanía y Biocombustibles</a></h3>
+    <div class="chips">
+      <span class="chip"><span class="dot c1"></span>Diputados</span>
+      <span class="chip">Sesión</span>
+<span class="chip proyecto">Defensa de la soberanía nacional</span>    </div>
+    <div class="medios">
+<a href="https://tn.com.ar/politica/2026/12/11/la-camara-de-diputados-convoco-a-sesion-especial-para-el-miercoles-con-la-ley-de-soberania-y-biocombustibles-en-el-temario/" target="_blank" rel="noopener" title="Diputados convocó a sesión especial para el miércoles: se tratarán la reforma electoral, la Ley de Soberanía y Biocombustibles">TN ↗</a><a href="https://www.letrap.com.ar/congreso/martin-menem-pidio-sesion-debatir-reforma-politica-y-malvinas-pero-postergo-un-proyecto-sturzenegger-n5428935" target="_blank" rel="noopener" title="Martín Menem pidió sesión para debatir reforma política y Malvinas, pero postergó un proyecto de Sturzenegger">Letra P ↗</a><a href="https://www.cronista.com/economia-politica/el-oficialismo-convoca-a-una-megasesion-para-el-miercoles-suspension-de-las-paso-biocombustibles-y-ley-malvinas-en-el-temario/" target="_blank" rel="noopener" title="Milei va por una megasesión en Diputados: qué leyes podría conseguir y cuál enfrenta resistencias propias">El Cronista ↗</a><a href="https://www.ambito.com/politica/convocaron-una-nueva-sesion-diputados-eliminacion-las-paso-biocombustibles-y-malvinas-n6355014" target="_blank" rel="noopener" title="Convocaron a una nueva sesión en Diputados: eliminación de las PASO, biocombustibles y Malvinas">Ámbito ↗</a><a href="https://www.infobae.com/politica/2026/12/11/el-oficialismo-apura-la-suspension-de-las-paso-y-quiere-sesionar-el-miercoles/" target="_blank" rel="noopener" title="El oficialismo apura la suspensión de las PASO y quiere sesionar el miércoles">Infobae ↗</a><a href="https://www.lanacion.com.ar/politica/el-oficialismo-convoco-a-una-megasesion-el-miercoles-para-tratar-la-suspension-de-la-paso-e-incluyo-nid11122026/" target="_blank" rel="noopener" title="El oficialismo convocó a una megasesión el miércoles para tratar la suspensión de la PASO e incluyó la ley Malvinas">La Nación ↗</a><a href="https://www.a24.com/politica/diputados-sesionara-el-miercoles-debatir-la-reforma-electoral-la-ley-soberania-y-biocombustibles-n1625014" target="_blank" rel="noopener" title="Diputados sesionará el miércoles para debatir la reforma electoral, la ley de Soberanía y biocombustibles">A24 ↗</a><a href="https://www.parlamentario.com/2026/12/11/reforma-electoral-malvinas-y-biocombustibles-diputados-abre-el-recinto-la-proxima-semana/" target="_blank" rel="noopener" title="Reforma Electoral, Malvinas y Biocombustibles: Diputados abre el recinto la próxima semana">Parlamentario.com ↗</a><a href="https://www.perfil.com/politica/diputados-convoco-a-una-sesion-especial-para-tratar-la-reforma-electoral-biocombustibles-y-soberania-nacional-aiTH86E1Gl66" target="_blank" rel="noopener" title="Diputados convocó a una sesión especial para tratar la reforma electoral, biocombustibles y soberanía nacional">Perfil ↗</a><a href="https://www.clarin.com/politica/martin-menem-convoco-sesion-aprobar-suspension-paso-avanzar-ley-malvinas_0_den60FKQNk.html" target="_blank" rel="noopener" title="Martín Menem convocó a sesión especial para aprobar la suspensión de las PASO y avanzar con la Ley Malvinas">Clarín ↗</a>    </div>
+  </article>
+  <article class="panel card ">
+    <div class="card-head">
+      <span class="puesto">2</span>
+      <span class="cobertura"><b>3</b> medios
+        <span class="pips" aria-hidden="true"><i></i><i></i><i></i></span>
+· 4 notas</span>
+    </div>
+    <h3><a href="https://www.clarin.com/politica/feroz-interna-libertaria-diputado-jairo-guzman-apunto-santiago-caputo-muerte-funcionario-pami-santa-cruz_0_INrV0Lxnww.html" target="_blank" rel="noopener">Feroz interna libertaria: el diputado Jairo Guzmán apuntó contra Santiago Caputo tras la muerte de un funcionario del PAMI en Santa Cruz</a></h3>
+    <div class="chips">
+      <span class="chip"><span class="dot c1"></span>Diputados</span>
+      <span class="chip">Otro</span>
+    </div>
+    <div class="medios">
+<a href="https://www.clarin.com/politica/feroz-interna-libertaria-diputado-jairo-guzman-apunto-santiago-caputo-muerte-funcionario-pami-santa-cruz_0_INrV0Lxnww.html" target="_blank" rel="noopener" title="Feroz interna libertaria: el diputado Jairo Guzmán apuntó contra Santiago Caputo tras la muerte de un funcionario del PAMI en Santa Cruz">Clarín ↗</a><a href="https://www.clarin.com/videos/diputado-libertario-jairo-guzman-apunto-santiago-caputo-muerte-funcionario-pami_3_HcHP4ATP2P.html" target="_blank" rel="noopener" title="El diputado libertario Jairo Guzman apuntó contra Santiago Caputo tras la muerte de un funcionario de PAMI">Clarín ↗</a><a href="https://www.lanacion.com.ar/politica/pami-santa-cruz-una-denunciante-pidio-custodia-y-una-perimetral-contra-el-diputado-jairo-guzman-nid11122026/" target="_blank" rel="noopener" title="PAMI Santa Cruz: una denunciante pidió custodia y una perimetral contra el diputado Jairo Guzmán">La Nación ↗</a><a href="https://www.perfil.com/politica/quien-es-el-funcionario-libertario-que-aparecio-muerto-tras-caer-de-un-sexto-piso-aJE0j9G4MScP" target="_blank" rel="noopener" title="Quién es el funcionario libertario que apareció muerto tras caer de un sexto piso">Perfil ↗</a>    </div>
+  </article>
+  <article class="panel card ">
+    <div class="card-head">
+      <span class="puesto">3</span>
+      <span class="cobertura"><b>3</b> medios
+        <span class="pips" aria-hidden="true"><i></i><i></i><i></i></span>
+· 4 notas</span>
+    </div>
+    <h3><a href="https://www.parlamentario.com/2026/12/11/universidades-diputados-del-bloque-ucr-celebraron-el-acuerdo-alcanzado-en-el-senado/" target="_blank" rel="noopener">Universidades: diputados del bloque UCR celebraron el acuerdo alcanzado en el Senado</a></h3>
+<p class="bajada">La bancada que preside Pamela Verasay remarcó que la iniciativa que se consensuó en la Cámara alta fue la misma que ellos impulsaban durante el tratamiento del Presupuesto. La entrada Universidades: diputados del bloque UCR celebraron el acuerdo alcanzado en el Senado se publicó primero en…</p>    <div class="chips">
+      <span class="chip"><span class="dot c3"></span>Ambas</span>
+      <span class="chip">Negociación política</span>
+<span class="chip proyecto">Presupuesto 2027</span>    </div>
+    <div class="medios">
+<a href="https://www.parlamentario.com/2026/12/11/universidades-diputados-del-bloque-ucr-celebraron-el-acuerdo-alcanzado-en-el-senado/" target="_blank" rel="noopener" title="Universidades: diputados del bloque UCR celebraron el acuerdo alcanzado en el Senado">Parlamentario.com ↗</a><a href="https://www.pagina12.com.ar/2026/12/11/la-rosada-cedio-fondos-para-las-universidades-y-logro-el-dictamen/" target="_blank" rel="noopener" title="La Rosada cedió fondos para las universidades y logró el dictamen">Página/12 ↗</a><a href="https://www.parlamentario.com/2026/12/11/bullrich-y-aliados-tras-el-acuerdo-por-universidades-es-posible-dar-respuesta-sin-poner-en-riesgo-las-cuentas/" target="_blank" rel="noopener" title="Bullrich y aliados tras el acuerdo por universidades: &#34;Es posible dar respuesta sin poner en riesgo las cuentas&#34;">Parlamentario.com ↗</a><a href="https://www.lanacion.com.ar/politica/patricia-bullrich-convoco-a-los-rectores-antes-del-tratamiento-en-comision-del-presupuesto-nid10122026/" target="_blank" rel="noopener" title="El Gobierno logró dictaminar el presupuesto en el Senado tras llegar a un acuerdo con las universidades">La Nación ↗</a>    </div>
+  </article>
+  <article class="panel card ">
+    <div class="card-head">
+      <span class="puesto">4</span>
+      <span class="cobertura"><b>3</b> medios
+        <span class="pips" aria-hidden="true"><i></i><i></i><i></i></span>
+</span>
+    </div>
+    <h3><a href="https://www.pagina12.com.ar/2026/12/12/dalbon-denuncia-al-presidente-por-la-expulsion-del-diputado-espanol/" target="_blank" rel="noopener">Dalbón denuncia al presidente por la expulsión del diputado español</a></h3>
+<p class="bajada">A partir de que se conoció la decisión del gobierno de Javier Milei de impedir el ingreso al país del diputado de Izquierda Unida, Enrique Santiago, el abogado Gregorio Dalbón trabajó en la presentación de una denuncia penal contra el presidente y también contra el director nacional de Migraciones…</p>    <div class="chips">
+      <span class="chip"><span class="dot c1"></span>Diputados</span>
+      <span class="chip">Proyecto</span>
+    </div>
+    <div class="medios">
+<a href="https://www.pagina12.com.ar/2026/12/12/dalbon-denuncia-al-presidente-por-la-expulsion-del-diputado-espanol/" target="_blank" rel="noopener" title="Dalbón denuncia al presidente por la expulsión del diputado español">Página/12 ↗</a><a href="https://www.parlamentario.com/2026/12/11/di-tullio-pidio-interpelar-a-santilli-por-la-expulsion-de-un-diputado-espanol-es-un-gobierno-fascista/" target="_blank" rel="noopener" title="Di Tullio pidió interpelar a Santilli por la expulsión de un diputado español: “Es un gobierno fascista”">Parlamentario.com ↗</a><a href="https://www.clarin.com/politica/gobierno-milei-nego-ingreso-pais-lider-partido-comunista-espanol-viajaba-rioja-reunion-grupo-puebla_0_graGBIi0eN.html" target="_blank" rel="noopener" title="El gobierno de Milei le negó el ingreso al país al líder del Partido Comunista español: el diputado viajaba a La Rioja para una reunión del Grupo de Puebla">Clarín ↗</a>    </div>
+  </article>
+  <article class="panel card ">
+    <div class="card-head">
+      <span class="puesto">5</span>
+      <span class="cobertura"><b>2</b> medios
+        <span class="pips" aria-hidden="true"><i></i><i></i></span>
+· 3 notas</span>
+    </div>
+    <h3><a href="https://www.parlamentario.com/2026/12/11/el-paquete-fiscal-2027-logro-despacho-de-mayoria-de-la-comision-presupuesto-e-impuestos/" target="_blank" rel="noopener">El “Paquete fiscal 2027” logró despacho de mayoría de la Comisión Presupuesto e Impuestos</a></h3>
+<p class="bajada">La Comisión de Presupuesto e Impuesto de a Cámara de Diputados bonaerense obtuvo despacho de mayoría de los tres proyectos de ley que comprende el paquete fiscal 2027. La entrada El “Paquete fiscal 2027” logró despacho de mayoría de la Comisión Presupuesto e Impuestos se publicó primero en…</p>    <div class="chips">
+      <span class="chip"><span class="dot c1"></span>Diputados</span>
+      <span class="chip">Comisión</span>
+<span class="chip proyecto">Presupuesto 2027</span>    </div>
+    <div class="medios">
+<a href="https://www.parlamentario.com/2026/12/11/el-paquete-fiscal-2027-logro-despacho-de-mayoria-de-la-comision-presupuesto-e-impuestos/" target="_blank" rel="noopener" title="El “Paquete fiscal 2027” logró despacho de mayoría de la Comisión Presupuesto e Impuestos">Parlamentario.com ↗</a><a href="https://www.pagina12.com.ar/2026/12/11/el-peronismo-cierra-filas-y-se-encamina-a-aprobar-el-presupuesto-2027-de-kicillof/" target="_blank" rel="noopener" title="El peronismo cierra filas y se encamina a aprobar el Presupuesto 2027 de Kicillof">Página/12 ↗</a><a href="https://www.parlamentario.com/2026/12/11/diputados-inicia-el-debate-formal-en-la-comision-presupuesto-del-paquete-fiscal-2027/" target="_blank" rel="noopener" title="Diputados inicia el debate formal en la Comisión Presupuesto del &#34;Paquete fiscal 2027&#34;">Parlamentario.com ↗</a>    </div>
+  </article>
+</section>
+
+<h2>Agenda legislativa</h2>
+<section class="agenda">
+  <div class="panel dia">
+    <h4>Martes 15 de diciembre</h4>
+    <div class="ev comision ">
+      <span class="hora">13:00</span>
+      <span class="tit"><span class="dot c1" title="Diputados"></span>
+        <span class="t">Plenario: Comunicaciones e informatica, Finanzas, Legislacion penal</span>
+</span>
+      <div class="det">
+<details><summary>Diputados · Sala 1 - Anexo &#34;A&#34; REUNIÓN CONJUNTA · ver temario</summary>Proyecto de ley de combate contra el juego ilegal. Ver citación · <a href="https://www.hcdn.gob.ar/_ext/parlamentaria.hcdn.gob.ar/comisiones/reuniones/1427/archivo/HHYS908GBKEZV86X.pdf" target="_blank" rel="noopener">citación</a></details>
+      </div>
+    </div>
+    <div class="ev comision ">
+      <span class="hora">14:00</span>
+      <span class="tit"><span class="dot c1" title="Diputados"></span>
+        <span class="t">Plenario: Presupuesto y hacienda, Industria</span>
+</span>
+      <div class="det">
+<details><summary>Diputados · Anexo &#34;C&#34; - 2° piso REUNIÓN CONJUNTA · ver temario</summary>Proyecto de ley mediante el cual se crea el Régimen de Incentivo para Inversiones Relevantes –RIIR–. Ver citación · <a href="https://www.hcdn.gob.ar/_ext/parlamentaria.hcdn.gob.ar/comisiones/reuniones/1425/archivo/BETANZHHDCXTVYC9.pdf" target="_blank" rel="noopener">citación</a></details>
+      </div>
+    </div>
+    <div class="ev comision ">
+      <span class="hora">15:30</span>
+      <span class="tit"><span class="dot c1" title="Diputados"></span>
+        <span class="t">Plenario: Recursos naturales y conservacion del ambiente humano, Presupuesto y hacienda</span>
+</span>
+      <div class="det">
+<details><summary>Diputados · Anexo &#34;C&#34; - 2° piso REUNIÓN CONJUNTA · ver temario</summary>Proyecto de ley sobre Marco Regulatorio del Mercado de Carbono. Ver citación · <a href="https://www.hcdn.gob.ar/_ext/parlamentaria.hcdn.gob.ar/comisiones/reuniones/1424/archivo/63PSVEAM8EDP8VVS.pdf" target="_blank" rel="noopener">citación</a></details>
+      </div>
+    </div>
+    <div class="ev comision ">
+      <span class="hora">16:00</span>
+      <span class="tit"><span class="dot c1" title="Diputados"></span>
+        <span class="t">Bicameral permanente de tramite legislativo - Ley 26122</span>
+</span>
+      <div class="det">
+<details><summary>Diputados · Salón Arturo Illia - Palacio Legislativo · ver temario</summary>TEMAS VARIOS. Decretos de Necesidad y Urgencia N° 62, 366 y 575/2025 y 867/2026. Decretos de Facultades Delegadas relativos a Nomenclatura Común del Mercosur. Rendición de Cuentas Ejercicio período 2026. · <a href="https://www.hcdn.gob.ar/_ext/parlamentaria.hcdn.gob.ar/comisiones/reuniones/1428/archivo/1XV31453Y6Y6AQC1.pdf" target="_blank" rel="noopener">citación</a></details>
+      </div>
+    </div>
+    <div class="ev comision ">
+      <span class="hora">17:00</span>
+      <span class="tit"><span class="dot c1" title="Diputados"></span>
+        <span class="t">Plenario: Legislacion general, Finanzas, Presupuesto y hacienda</span>
+</span>
+      <div class="det">
+<details><summary>Diputados · Anexo &#34;C&#34; - 2° piso - Informativa REUNIÓN CONJUNTA · ver temario</summary>INVITADOS Fueron invitados especialistas a fin de considerar el Proyecto de ley de Competitividad Financiera. Ver citación · <a href="https://www.hcdn.gob.ar/_ext/parlamentaria.hcdn.gob.ar/comisiones/reuniones/1426/archivo/GE28NMFS41YBSGGS.pdf" target="_blank" rel="noopener">citación</a></details>
+      </div>
+    </div>
+  </div>
+  <div class="panel dia">
+    <h4>Miércoles 16 de diciembre</h4>
+    <div class="ev sesion ">
+      <span class="hora">12:00</span>
+      <span class="tit"><span class="dot c1" title="Diputados"></span>
+        <span class="t">Diputados · Sesión especial</span>
+</span>
+      <div class="det">
+A SOLICITUD DEL DIPUTADO GABRIEL BORNORONI Y OTROS DIPUTADOS A fin de considerar el siguiente temario: - Orden del día 698. Reforma Electoral Integral. - Orden del día 514. Ley de Defensa de la Soberanía Nacional…<details><summary>ver temario completo</summary>A SOLICITUD DEL DIPUTADO GABRIEL BORNORONI Y OTROS DIPUTADOS A fin de considerar el siguiente temario: - Orden del día 698. Reforma Electoral Integral. - Orden del día 514. Ley de Defensa de la Soberanía Nacional. Establecimiento. - Orden del día 699. Actividades de elaboración, almacenaje, comercialización, mezcla y autoconsumo de Biocombustibles en el territorio nacional. Regulación.</details>      </div>
+    </div>
+  </div>
+  <div class="panel dia">
+    <h4>Viernes 18 de diciembre</h4>
+    <div class="ev comision ">
+      <span class="hora">10:00</span>
+      <span class="tit"><span class="dot c2" title="Senado"></span>
+        <span class="t">Audiencia pública de la Comisión de Acuerdos</span>
+</span>
+      <div class="det">
+<details><summary>Senado · Salón Azul, Palacio Legislativo · ver temario</summary>Temario: Expte. PE-330/26, Mensaje N° 287/26 que solicita acuerdo para designar vocal de la Cámara Federal de Apelaciones de San Martín, provincia de Buenos Aires, Sala II, al Dr. Germán Manuel Moldes. Expte. PE-331/26, Mensaje N° 288/26 que solicita acuerdo para designar juez del Juzgado Federal de Primera Instancia de Clorinda, provincia de Formosa, al Dr. Ricardo Fabián Rojas. Expte. PE-332/26, Mensaje N° 289/26 que solicita acuerdo para designar vocal de la Cámara Nacional de Apelaciones en lo Criminal y Correccional de la Capital Federal, Vocalía N° 9, al Dr. Gabriel Gonzalo Rey. Expte. PE-333/26, Mensaje N° 290/26 que solicita acuerdo para designar vocal de la Cámara Nacional de Apelaciones del Trabajo de la Capital Federal, Sala X, a la Dra. María Gabriela Alcolumbre. Expte…</details>
+      </div>
+    </div>
+  </div>
+</section>
+<p class="meta" style="margin-top:8px"><span class="dot c1"></span> Diputados &nbsp; <span class="dot c2"></span> Senado &nbsp; <span class="dot c3"></span> Ambas / bicameral</p>
+
+<h2>Volumen</h2>
+<section class="graficos">
+  <div class="panel graf">
+    <h3>Notas sobre el Congreso por día</h3>
+    <div class="nota">Hoy contra los 7 días anteriores · promedio 68</div>
+    <div class="columnas" role="img" aria-label="Notas por día, últimos 8 días">
+      <div class="col  "
+           data-tip="Sá 5: 54 notas">
+        <div class="c" style="height: 51.9%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Do 6: 45 notas">
+        <div class="c" style="height: 43.3%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Lu 7: 35 notas">
+        <div class="c" style="height: 33.7%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Ma 8: 51 notas">
+        <div class="c" style="height: 49.0%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Mi 9: 91 notas">
+        <div class="c" style="height: 87.5%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Ju 10: 99 notas">
+        <div class="c" style="height: 95.2%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Vi 11: 104 notas">
+        <div class="c" style="height: 100.0%"></div>
+      </div>
+      <div class="col hoy "
+           data-tip="Sá 12: 62 notas">
+<span class="cap">62</span>        <div class="c" style="height: 59.6%"></div>
+      </div>
+    </div>
+    <div class="ejes"><span class="">Sá 5</span><span class="">Do 6</span><span class="">Lu 7</span><span class="">Ma 8</span><span class="">Mi 9</span><span class="">Ju 10</span><span class="">Vi 11</span><span class="hoy">Hoy</span></div>
+  </div>
+
+  <div class="panel graf">
+    <h3>Notas por medio</h3>
+    <div class="nota">Hoy, con el promedio diario de los 7 días anteriores</div>
+<div class="leyenda"><span><i class="key-bar"></i>Hoy</span><span><i class="key-tick"></i>Promedio 7 días</span></div>    <div class="barras">
+      <span class="lbl" title="Parlamentario.com">Parlamentario.com</span>
+      <span class="track" data-tip="Parlamentario.com: 15 hoy · promedio 8.6">
+        <span class="bar" style="width: 100.0%"></span><span class="v">15</span>
+<span class="tick" style="left: calc(57.1% - 1px)"></span>      </span>
+      <span class="lbl" title="Clarín">Clarín</span>
+      <span class="track" data-tip="Clarín: 9 hoy · promedio 5.9">
+        <span class="bar" style="width: 60.0%"></span><span class="v">9</span>
+<span class="tick" style="left: calc(39.0% - 1px)"></span>      </span>
+      <span class="lbl" title="Infobae">Infobae</span>
+      <span class="track" data-tip="Infobae: 8 hoy · promedio 5.6">
+        <span class="bar" style="width: 53.3%"></span><span class="v">8</span>
+<span class="tick" style="left: calc(37.1% - 1px)"></span>      </span>
+      <span class="lbl" title="Perfil">Perfil</span>
+      <span class="track" data-tip="Perfil: 7 hoy · promedio 7.6">
+        <span class="bar" style="width: 46.7%"></span><span class="v">7</span>
+<span class="tick" style="left: calc(50.5% - 1px)"></span>      </span>
+      <span class="lbl" title="La Nación">La Nación</span>
+      <span class="track" data-tip="La Nación: 5 hoy · promedio 4.4">
+        <span class="bar" style="width: 33.3%"></span><span class="v">5</span>
+<span class="tick" style="left: calc(29.5% - 1px)"></span>      </span>
+      <span class="lbl" title="Página/12">Página/12</span>
+      <span class="track" data-tip="Página/12: 5 hoy · promedio 2.7">
+        <span class="bar" style="width: 33.3%"></span><span class="v">5</span>
+<span class="tick" style="left: calc(18.1% - 1px)"></span>      </span>
+      <span class="lbl" title="El Cronista">El Cronista</span>
+      <span class="track" data-tip="El Cronista: 2 hoy · promedio 3.3">
+        <span class="bar" style="width: 13.3%"></span><span class="v">2</span>
+<span class="tick" style="left: calc(21.9% - 1px)"></span>      </span>
+      <span class="lbl" title="Ámbito">Ámbito</span>
+      <span class="track" data-tip="Ámbito: 2 hoy · promedio 4.1">
+        <span class="bar" style="width: 13.3%"></span><span class="v">2</span>
+<span class="tick" style="left: calc(27.6% - 1px)"></span>      </span>
+      <span class="lbl" title="A24">A24</span>
+      <span class="track" data-tip="A24: 2 hoy · promedio 1.0">
+        <span class="bar" style="width: 13.3%"></span><span class="v">2</span>
+<span class="tick" style="left: calc(6.7% - 1px)"></span>      </span>
+      <span class="lbl" title="La Política Online">La Política Online</span>
+      <span class="track" data-tip="La Política Online: 2 hoy · promedio 0.9">
+        <span class="bar" style="width: 13.3%"></span><span class="v">2</span>
+<span class="tick" style="left: calc(5.7% - 1px)"></span>      </span>
+      <span class="lbl" title="elDiarioAR">elDiarioAR</span>
+      <span class="track" data-tip="elDiarioAR: 2 hoy · promedio 1.1">
+        <span class="bar" style="width: 13.3%"></span><span class="v">2</span>
+<span class="tick" style="left: calc(7.6% - 1px)"></span>      </span>
+      <span class="lbl" title="TN">TN</span>
+      <span class="track" data-tip="TN: 1 hoy · promedio 3.6">
+        <span class="bar" style="width: 6.7%"></span><span class="v">1</span>
+<span class="tick" style="left: calc(23.8% - 1px)"></span>      </span>
+      <span class="lbl" title="Letra P">Letra P</span>
+      <span class="track" data-tip="Letra P: 1 hoy · promedio 2.1">
+        <span class="bar" style="width: 6.7%"></span><span class="v">1</span>
+<span class="tick" style="left: calc(14.3% - 1px)"></span>      </span>
+      <span class="lbl" title="Senado (prensa)">Senado (prensa)</span>
+      <span class="track" data-tip="Senado (prensa): 1 hoy · promedio 0.4">
+        <span class="bar" style="width: 6.7%"></span><span class="v">1</span>
+<span class="tick" style="left: calc(2.9% - 1px)"></span>      </span>
+    </div>
+  </div>
+
+  <div class="panel graf ancho">
+    <h3>Notas por tema</h3>
+    <div class="nota">Los 10 temas con más cobertura · el número entre paréntesis es la cantidad de medios</div>
+    <div class="barras">
+      <span class="lbl" title="Diputados convocó a sesión especial para el miércoles: se tratarán la reforma electoral, la Ley de Soberanía y Biocombustibles">1. Diputados convocó a sesión especial para el miércoles: se tratarán la reforma electoral, la Ley de Soberanía y Biocombustibles</span>
+      <span class="track" data-tip="Diputados convocó a sesión especial para el miércoles: se tratarán la reforma electoral, la Ley de Soberanía y Biocombustibles — 10 notas, 10 medios">
+        <span class="bar" style="width: 100.0%"></span><span class="v">10 (10)</span>
+      </span>
+      <span class="lbl" title="Feroz interna libertaria: el diputado Jairo Guzmán apuntó contra Santiago Caputo tras la muerte de un funcionario del PAMI en Santa Cruz">2. Feroz interna libertaria: el diputado Jairo Guzmán apuntó contra Santiago Caputo tras la muerte de un funcionario del PAMI en Santa Cruz</span>
+      <span class="track" data-tip="Feroz interna libertaria: el diputado Jairo Guzmán apuntó contra Santiago Caputo tras la muerte de un funcionario del PAMI en Santa Cruz — 4 notas, 3 medios">
+        <span class="bar" style="width: 40.0%"></span><span class="v">4 (3)</span>
+      </span>
+      <span class="lbl" title="Universidades: diputados del bloque UCR celebraron el acuerdo alcanzado en el Senado">3. Universidades: diputados del bloque UCR celebraron el acuerdo alcanzado en el Senado</span>
+      <span class="track" data-tip="Universidades: diputados del bloque UCR celebraron el acuerdo alcanzado en el Senado — 4 notas, 3 medios">
+        <span class="bar" style="width: 40.0%"></span><span class="v">4 (3)</span>
+      </span>
+      <span class="lbl" title="Dalbón denuncia al presidente por la expulsión del diputado español">4. Dalbón denuncia al presidente por la expulsión del diputado español</span>
+      <span class="track" data-tip="Dalbón denuncia al presidente por la expulsión del diputado español — 3 notas, 3 medios">
+        <span class="bar" style="width: 30.0%"></span><span class="v">3 (3)</span>
+      </span>
+      <span class="lbl" title="El “Paquete fiscal 2027” logró despacho de mayoría de la Comisión Presupuesto e Impuestos">5. El “Paquete fiscal 2027” logró despacho de mayoría de la Comisión Presupuesto e Impuestos</span>
+      <span class="track" data-tip="El “Paquete fiscal 2027” logró despacho de mayoría de la Comisión Presupuesto e Impuestos — 3 notas, 2 medios">
+        <span class="bar" style="width: 30.0%"></span><span class="v">3 (2)</span>
+      </span>
+      <span class="lbl" title="Convocaron a tratar el RIIR, Carbono y Competitividad Financiera en Diputados">6. Convocaron a tratar el RIIR, Carbono y Competitividad Financiera en Diputados</span>
+      <span class="track" data-tip="Convocaron a tratar el RIIR, Carbono y Competitividad Financiera en Diputados — 2 notas, 2 medios">
+        <span class="bar" style="width: 20.0%"></span><span class="v">2 (2)</span>
+      </span>
+      <span class="lbl" title="Advierten que la Ley de Cabotaje dejaría sin efecto el permiso que Argentina le exige a buques con destino a Malvinas">7. Advierten que la Ley de Cabotaje dejaría sin efecto el permiso que Argentina le exige a buques con destino a Malvinas</span>
+      <span class="track" data-tip="Advierten que la Ley de Cabotaje dejaría sin efecto el permiso que Argentina le exige a buques con destino a Malvinas — 2 notas, 2 medios">
+        <span class="bar" style="width: 20.0%"></span><span class="v">2 (2)</span>
+      </span>
+      <span class="lbl" title="El Senado vota &#34;in extremis&#34; un proyecto de financiación para evitar cierre de Gobierno">8. El Senado vota &#34;in extremis&#34; un proyecto de financiación para evitar cierre de Gobierno</span>
+      <span class="track" data-tip="El Senado vota &#34;in extremis&#34; un proyecto de financiación para evitar cierre de Gobierno — 3 notas, 1 medio">
+        <span class="bar" style="width: 30.0%"></span><span class="v">3 (1)</span>
+      </span>
+      <span class="lbl" title="Repudian los dichos de un militante libertario y la difusión de una campaña en redes que banaliza la violencia sexual">9. Repudian los dichos de un militante libertario y la difusión de una campaña en redes que banaliza la violencia sexual</span>
+      <span class="track" data-tip="Repudian los dichos de un militante libertario y la difusión de una campaña en redes que banaliza la violencia sexual — 2 notas, 1 medio">
+        <span class="bar" style="width: 20.0%"></span><span class="v">2 (1)</span>
+      </span>
+      <span class="lbl" title="“No hay seguridad posible con un Estado que tortura”">10. “No hay seguridad posible con un Estado que tortura”</span>
+      <span class="track" data-tip="“No hay seguridad posible con un Estado que tortura” — 1 nota, 1 medio">
+        <span class="bar" style="width: 10.0%"></span><span class="v">1 (1)</span>
+      </span>
+    </div>
+  </div>
+</section>
+
+<h2>Todas las notas</h2>
+<section class="panel">
+  <div class="filtros">
+    <select id="f-camara" aria-label="Cámara"><option value="">Todas las cámaras</option><option>Diputados</option><option>Senado</option><option>Ambas</option><option>Sin determinar</option></select>
+    <select id="f-tipo" aria-label="Tipo"><option value="">Todos los tipos</option><option>Comisión</option><option>Negociación política</option><option>Otro</option><option>Proyecto</option><option>Sesión</option></select>
+    <select id="f-medio" aria-label="Medio"><option value="">Todos los medios</option><option>A24</option><option>Clarín</option><option>El Cronista</option><option>Infobae</option><option>La Nación</option><option>La Política Online</option><option>Letra P</option><option>Parlamentario.com</option><option>Perfil</option><option>Página/12</option><option>Senado (prensa)</option><option>TN</option><option>elDiarioAR</option><option>Ámbito</option></select>
+    <input id="f-texto" type="search" placeholder="Buscar en títulos…" aria-label="Buscar">
+    <span class="cuenta" id="cuenta"></span>
+  </div>
+  <div class="tabla-wrap">
+  <table id="tabla">
+    <thead><tr><th>Tema</th><th>Hora</th><th>Medio</th><th>Nota</th><th>Cámara</th><th>Tipo</th></tr></thead>
+    <tbody>
+      <tr class="" data-camara="Diputados" data-tipo="Sesión" data-medio="TN" data-texto="diputados convocó a sesión especial para el miércoles: se tratarán la reforma electoral, la ley de soberanía y biocombustibles  defensa de la soberanía nacional">
+        <td class="tema-col"><b>1</b> · 10 medios<br>Defensa de la soberanía nacional</td>
+        <td class="num">16:36</td>
+        <td>TN</td>
+        <td><a href="https://tn.com.ar/politica/2026/12/11/la-camara-de-diputados-convoco-a-sesion-especial-para-el-miercoles-con-la-ley-de-soberania-y-biocombustibles-en-el-temario/" target="_blank" rel="noopener">Diputados convocó a sesión especial para el miércoles: se tratarán la reforma electoral, la Ley de Soberanía y Biocombustibles</a></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Sesión" data-medio="Letra P" data-texto="martín menem pidió sesión para debatir reforma política y malvinas, pero postergó un proyecto de sturzenegger  defensa de la soberanía nacional">
+        <td class="tema-col"></td>
+        <td class="num">19:42</td>
+        <td>Letra P</td>
+        <td><a href="https://www.letrap.com.ar/congreso/martin-menem-pidio-sesion-debatir-reforma-politica-y-malvinas-pero-postergo-un-proyecto-sturzenegger-n5428935" target="_blank" rel="noopener">Martín Menem pidió sesión para debatir reforma política y Malvinas, pero postergó un proyecto de Sturzenegger</a></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Sesión" data-medio="El Cronista" data-texto="milei va por una megasesión en diputados: qué leyes podría conseguir y cuál enfrenta resistencias propias el bloque libertario convocó para el 16 a una sesión especial en diputados con los tres proyectos en agenda. defensa de la soberanía nacional">
+        <td class="tema-col"></td>
+        <td class="num">17:14</td>
+        <td>El Cronista</td>
+        <td><a href="https://www.cronista.com/economia-politica/el-oficialismo-convoca-a-una-megasesion-para-el-miercoles-suspension-de-las-paso-biocombustibles-y-ley-malvinas-en-el-temario/" target="_blank" rel="noopener">Milei va por una megasesión en Diputados: qué leyes podría conseguir y cuál enfrenta resistencias propias</a><div class="baj">El bloque libertario convocó para el 16 a una sesión especial en Diputados con los tres proyectos en agenda.</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Sesión" data-medio="Ámbito" data-texto="convocaron a una nueva sesión en diputados: eliminación de las paso, biocombustibles y malvinas el oficialismo busca consolidar su mayoría en diputados para aprobar la suspensión de las paso y avanzar con los cambios en biocombustibles antes de navidad. defensa de la soberanía nacional">
+        <td class="tema-col"></td>
+        <td class="num">16:59</td>
+        <td>Ámbito</td>
+        <td><a href="https://www.ambito.com/politica/convocaron-una-nueva-sesion-diputados-eliminacion-las-paso-biocombustibles-y-malvinas-n6355014" target="_blank" rel="noopener">Convocaron a una nueva sesión en Diputados: eliminación de las PASO, biocombustibles y Malvinas</a><div class="baj">El oficialismo busca consolidar su mayoría en Diputados para aprobar la suspensión de las PASO y avanzar con los cambios en biocombustibles antes de Navidad.</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Sesión" data-medio="Infobae" data-texto="el oficialismo apura la suspensión de las paso y quiere sesionar el miércoles la libertad avanza pidió sesión para sancionar la reforma electoral y un aumento de corte en el biocombustible. la ley malvinas podría tener media sanción, pero con modificaciones defensa de la soberanía nacional">
+        <td class="tema-col"></td>
+        <td class="num">16:36</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/12/11/el-oficialismo-apura-la-suspension-de-las-paso-y-quiere-sesionar-el-miercoles/" target="_blank" rel="noopener">El oficialismo apura la suspensión de las PASO y quiere sesionar el miércoles</a><div class="baj">La Libertad Avanza pidió sesión para sancionar la reforma electoral y un aumento de corte en el biocombustible. La Ley Malvinas podría tener media sanción, pero con modificaciones</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Sesión" data-medio="La Nación" data-texto="el oficialismo convocó a una megasesión el miércoles para tratar la suspensión de la paso e incluyó la ley malvinas el temario contempla el nuevo régimen de biocombustibles; al igual que la reforma electoral ya cuenta con media sanción en el senado; el panorama más complejo se presenta con el proyecto de defensa de la soberanía nacional defensa de la soberanía nacional">
+        <td class="tema-col"></td>
+        <td class="num">16:31</td>
+        <td>La Nación</td>
+        <td><a href="https://www.lanacion.com.ar/politica/el-oficialismo-convoco-a-una-megasesion-el-miercoles-para-tratar-la-suspension-de-la-paso-e-incluyo-nid11122026/" target="_blank" rel="noopener">El oficialismo convocó a una megasesión el miércoles para tratar la suspensión de la PASO e incluyó la ley Malvinas</a><div class="baj">El temario contempla el nuevo régimen de biocombustibles; al igual que la reforma electoral ya cuenta con media sanción en el Senado; el panorama más complejo se presenta con el proyecto de Defensa de la Soberanía Nacional</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Sesión" data-medio="A24" data-texto="diputados sesionará el miércoles para debatir la reforma electoral, la ley de soberanía y biocombustibles  defensa de la soberanía nacional">
+        <td class="tema-col"></td>
+        <td class="num">15:44</td>
+        <td>A24</td>
+        <td><a href="https://www.a24.com/politica/diputados-sesionara-el-miercoles-debatir-la-reforma-electoral-la-ley-soberania-y-biocombustibles-n1625014" target="_blank" rel="noopener">Diputados sesionará el miércoles para debatir la reforma electoral, la ley de Soberanía y biocombustibles</a></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Sesión" data-medio="Parlamentario.com" data-texto="reforma electoral, malvinas y biocombustibles: diputados abre el recinto la próxima semana el oficialismo cuenta con los avales para la sanción del proyecto que suspende las paso para 2027. será la primera sesión de dos previstas para diciembre. la ley de biocombustibles también busca la sanción. la entrada reforma electoral, malvinas y biocombustibles: diputados abre el recinto la… defensa de la soberanía nacional">
+        <td class="tema-col"></td>
+        <td class="num">15:40</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/11/reforma-electoral-malvinas-y-biocombustibles-diputados-abre-el-recinto-la-proxima-semana/" target="_blank" rel="noopener">Reforma Electoral, Malvinas y Biocombustibles: Diputados abre el recinto la próxima semana</a><div class="baj">El oficialismo cuenta con los avales para la sanción del proyecto que suspende las PASO para 2027. Será la primera sesión de dos previstas para diciembre. La Ley de Biocombustibles también busca la sanción. La entrada Reforma Electoral, Malvinas y Biocombustibles: Diputados abre el recinto la…</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Sesión" data-medio="Perfil" data-texto="diputados convocó a una sesión especial para tratar la reforma electoral, biocombustibles y soberanía nacional la sesión fue solicitada por el diputado de la libertad avanza gabriel bornoroni y otros legisladores. también se debatirá el establecimiento de una ley de defensa de la soberanía nacional. leer más defensa de la soberanía nacional">
+        <td class="tema-col"></td>
+        <td class="num">15:34</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/diputados-convoco-a-una-sesion-especial-para-tratar-la-reforma-electoral-biocombustibles-y-soberania-nacional-aiTH86E1Gl66" target="_blank" rel="noopener">Diputados convocó a una sesión especial para tratar la reforma electoral, biocombustibles y soberanía nacional</a><div class="baj">La sesión fue solicitada por el diputado de La Libertad Avanza Gabriel Bornoroni y otros legisladores. También se debatirá el establecimiento de una Ley de Defensa de la Soberanía Nacional. Leer más</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Sesión" data-medio="Clarín" data-texto="martín menem convocó a sesión especial para aprobar la suspensión de las paso y avanzar con la ley malvinas  defensa de la soberanía nacional">
+        <td class="tema-col"></td>
+        <td class="num">14:53</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/politica/martin-menem-convoco-sesion-aprobar-suspension-paso-avanzar-ley-malvinas_0_den60FKQNk.html" target="_blank" rel="noopener">Martín Menem convocó a sesión especial para aprobar la suspensión de las PASO y avanzar con la Ley Malvinas</a></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Otro" data-medio="Clarín" data-texto="feroz interna libertaria: el diputado jairo guzmán apuntó contra santiago caputo tras la muerte de un funcionario del pami en santa cruz  ">
+        <td class="tema-col"><b>2</b> · 3 medios</td>
+        <td class="num">23:01</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/politica/feroz-interna-libertaria-diputado-jairo-guzman-apunto-santiago-caputo-muerte-funcionario-pami-santa-cruz_0_INrV0Lxnww.html" target="_blank" rel="noopener">Feroz interna libertaria: el diputado Jairo Guzmán apuntó contra Santiago Caputo tras la muerte de un funcionario del PAMI en Santa Cruz</a></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Otro" data-medio="Clarín" data-texto="el diputado libertario jairo guzman apuntó contra santiago caputo tras la muerte de un funcionario de pami  ">
+        <td class="tema-col"></td>
+        <td class="num">22:51</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/videos/diputado-libertario-jairo-guzman-apunto-santiago-caputo-muerte-funcionario-pami_3_HcHP4ATP2P.html" target="_blank" rel="noopener">El diputado libertario Jairo Guzman apuntó contra Santiago Caputo tras la muerte de un funcionario de PAMI</a></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Otro" data-medio="La Nación" data-texto="pami santa cruz: una denunciante pidió custodia y una perimetral contra el diputado jairo guzmán el jueves murió uno de los responsables de la delegación provincial ">
+        <td class="tema-col"></td>
+        <td class="num">18:46</td>
+        <td>La Nación</td>
+        <td><a href="https://www.lanacion.com.ar/politica/pami-santa-cruz-una-denunciante-pidio-custodia-y-una-perimetral-contra-el-diputado-jairo-guzman-nid11122026/" target="_blank" rel="noopener">PAMI Santa Cruz: una denunciante pidió custodia y una perimetral contra el diputado Jairo Guzmán</a><div class="baj">El jueves murió uno de los responsables de la delegación provincial</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Otro" data-medio="Perfil" data-texto="quién es el funcionario libertario que apareció muerto tras caer de un sexto piso maximiliano adrián velázquez kruger estaba al frente de la administración del pami en santa cruz. el vinculo con el diputado jairo guzmán de la libertad avanza. leer más ">
+        <td class="tema-col"></td>
+        <td class="num">11:03</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/quien-es-el-funcionario-libertario-que-aparecio-muerto-tras-caer-de-un-sexto-piso-aJE0j9G4MScP" target="_blank" rel="noopener">Quién es el funcionario libertario que apareció muerto tras caer de un sexto piso</a><div class="baj">Maximiliano Adrián Velázquez Kruger estaba al frente de la Administración del PAMI en Santa Cruz. El vinculo con el diputado Jairo Guzmán de La Libertad Avanza. Leer más</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Ambas" data-tipo="Negociación política" data-medio="Parlamentario.com" data-texto="universidades: diputados del bloque ucr celebraron el acuerdo alcanzado en el senado la bancada que preside pamela verasay remarcó que la iniciativa que se consensuó en la cámara alta fue la misma que ellos impulsaban durante el tratamiento del presupuesto. la entrada universidades: diputados del bloque ucr celebraron el acuerdo alcanzado en el senado se publicó primero en… presupuesto 2027">
+        <td class="tema-col"><b>3</b> · 3 medios<br>Presupuesto 2027</td>
+        <td class="num">12:23</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/11/universidades-diputados-del-bloque-ucr-celebraron-el-acuerdo-alcanzado-en-el-senado/" target="_blank" rel="noopener">Universidades: diputados del bloque UCR celebraron el acuerdo alcanzado en el Senado</a><div class="baj">La bancada que preside Pamela Verasay remarcó que la iniciativa que se consensuó en la Cámara alta fue la misma que ellos impulsaban durante el tratamiento del Presupuesto. La entrada Universidades: diputados del bloque UCR celebraron el acuerdo alcanzado en el Senado se publicó primero en…</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Negociación política" data-medio="Página/12" data-texto="la rosada cedió fondos para las universidades y logró el dictamen  presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">14:34</td>
+        <td>Página/12</td>
+        <td><a href="https://www.pagina12.com.ar/2026/12/11/la-rosada-cedio-fondos-para-las-universidades-y-logro-el-dictamen/" target="_blank" rel="noopener">La Rosada cedió fondos para las universidades y logró el dictamen</a></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Negociación política" data-medio="Parlamentario.com" data-texto="bullrich y aliados tras el acuerdo por universidades: &#34;es posible dar respuesta sin poner en riesgo las cuentas&#34; a través de un comunicado, la jefa del oficialismo y bloques dialoguistas resaltaron el consenso alcanzado con los rectores en torno a las partidas en el presupuesto 2027. la entrada bullrich y aliados tras el acuerdo por universidades: &#34;es posible dar respuesta sin poner en riesgo las cuentas&#34; se… presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">11:54</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/11/bullrich-y-aliados-tras-el-acuerdo-por-universidades-es-posible-dar-respuesta-sin-poner-en-riesgo-las-cuentas/" target="_blank" rel="noopener">Bullrich y aliados tras el acuerdo por universidades: &#34;Es posible dar respuesta sin poner en riesgo las cuentas&#34;</a><div class="baj">A través de un comunicado, la jefa del oficialismo y bloques dialoguistas resaltaron el consenso alcanzado con los rectores en torno a las partidas en el Presupuesto 2027. La entrada Bullrich y aliados tras el acuerdo por universidades: &#34;Es posible dar respuesta sin poner en riesgo las cuentas&#34; se…</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Negociación política" data-medio="La Nación" data-texto="el gobierno logró dictaminar el presupuesto en el senado tras llegar a un acuerdo con las universidades con 10 firmas de senadores libertarios y de la ucr el gobierno se aseguró un despacho que modifica la media sanción en diputados para llevar el presupuesto a la cámara alta el próximo jueves 17 de diciembre presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">03:23</td>
+        <td>La Nación</td>
+        <td><a href="https://www.lanacion.com.ar/politica/patricia-bullrich-convoco-a-los-rectores-antes-del-tratamiento-en-comision-del-presupuesto-nid10122026/" target="_blank" rel="noopener">El Gobierno logró dictaminar el presupuesto en el Senado tras llegar a un acuerdo con las universidades</a><div class="baj">Con 10 firmas de senadores libertarios y de la UCR el Gobierno se aseguró un despacho que modifica la media sanción en Diputados para llevar el Presupuesto a la Cámara alta el próximo jueves 17 de diciembre</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Proyecto" data-medio="Página/12" data-texto="dalbón denuncia al presidente por la expulsión del diputado español a partir de que se conoció la decisión del gobierno de javier milei de impedir el ingreso al país del diputado de izquierda unida, enrique santiago, el abogado gregorio dalbón trabajó en la presentación de una denuncia penal contra el presidente y también contra el director nacional de migraciones… ">
+        <td class="tema-col"><b>4</b> · 3 medios</td>
+        <td class="num">00:01</td>
+        <td>Página/12</td>
+        <td><a href="https://www.pagina12.com.ar/2026/12/12/dalbon-denuncia-al-presidente-por-la-expulsion-del-diputado-espanol/" target="_blank" rel="noopener">Dalbón denuncia al presidente por la expulsión del diputado español</a><div class="baj">A partir de que se conoció la decisión del gobierno de Javier Milei de impedir el ingreso al país del diputado de Izquierda Unida, Enrique Santiago, el abogado Gregorio Dalbón trabajó en la presentación de una denuncia penal contra el presidente y también contra el director nacional de Migraciones…</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Proyecto" data-medio="Parlamentario.com" data-texto="di tullio pidió interpelar a santilli por la expulsión de un diputado español: “es un gobierno fascista” la senadora del bloque justicialista presentó un proyecto para que el jefe de gabinete explique por qué se impidió el ingreso al país de enrique santiago romero, quien había viajado para participar de un encuentro internacional en la rioja. reclama conocer si hubo instrucciones políticas detrás de… ">
+        <td class="tema-col"></td>
+        <td class="num">21:19</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/11/di-tullio-pidio-interpelar-a-santilli-por-la-expulsion-de-un-diputado-espanol-es-un-gobierno-fascista/" target="_blank" rel="noopener">Di Tullio pidió interpelar a Santilli por la expulsión de un diputado español: “Es un gobierno fascista”</a><div class="baj">La senadora del bloque Justicialista presentó un proyecto para que el jefe de Gabinete explique por qué se impidió el ingreso al país de Enrique Santiago Romero, quien había viajado para participar de un encuentro internacional en La Rioja. Reclama conocer si hubo instrucciones políticas detrás de…</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Proyecto" data-medio="Clarín" data-texto="el gobierno de milei le negó el ingreso al país al líder del partido comunista español: el diputado viajaba a la rioja para una reunión del grupo de puebla  ">
+        <td class="tema-col"></td>
+        <td class="num">08:46</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/politica/gobierno-milei-nego-ingreso-pais-lider-partido-comunista-espanol-viajaba-rioja-reunion-grupo-puebla_0_graGBIi0eN.html" target="_blank" rel="noopener">El gobierno de Milei le negó el ingreso al país al líder del Partido Comunista español: el diputado viajaba a La Rioja para una reunión del Grupo de Puebla</a></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Comisión" data-medio="Parlamentario.com" data-texto="el “paquete fiscal 2027” logró despacho de mayoría de la comisión presupuesto e impuestos la comisión de presupuesto e impuesto de a cámara de diputados bonaerense obtuvo despacho de mayoría de los tres proyectos de ley que comprende el paquete fiscal 2027. la entrada el “paquete fiscal 2027” logró despacho de mayoría de la comisión presupuesto e impuestos se publicó primero en… presupuesto 2027">
+        <td class="tema-col"><b>5</b> · 2 medios<br>Presupuesto 2027</td>
+        <td class="num">17:13</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/11/el-paquete-fiscal-2027-logro-despacho-de-mayoria-de-la-comision-presupuesto-e-impuestos/" target="_blank" rel="noopener">El “Paquete fiscal 2027” logró despacho de mayoría de la Comisión Presupuesto e Impuestos</a><div class="baj">La Comisión de Presupuesto e Impuesto de a Cámara de Diputados bonaerense obtuvo despacho de mayoría de los tres proyectos de ley que comprende el paquete fiscal 2027. La entrada El “Paquete fiscal 2027” logró despacho de mayoría de la Comisión Presupuesto e Impuestos se publicó primero en…</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Comisión</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Comisión" data-medio="Página/12" data-texto="el peronismo cierra filas y se encamina a aprobar el presupuesto 2027 de kicillof  presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">20:34</td>
+        <td>Página/12</td>
+        <td><a href="https://www.pagina12.com.ar/2026/12/11/el-peronismo-cierra-filas-y-se-encamina-a-aprobar-el-presupuesto-2027-de-kicillof/" target="_blank" rel="noopener">El peronismo cierra filas y se encamina a aprobar el Presupuesto 2027 de Kicillof</a></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Comisión</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Comisión" data-medio="Parlamentario.com" data-texto="diputados inicia el debate formal en la comisión presupuesto del &#34;paquete fiscal 2027&#34; la cámara de diputados bonaerense iniciará viernes el debate en comisión de los tres proyectos de ley que comprende el paquete fiscal 2027, que intentarían sancionar la próxima semana. la entrada diputados inicia el debate formal en la comisión presupuesto del &#34;paquete fiscal 2027&#34; se publicó… presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">12:50</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/11/diputados-inicia-el-debate-formal-en-la-comision-presupuesto-del-paquete-fiscal-2027/" target="_blank" rel="noopener">Diputados inicia el debate formal en la Comisión Presupuesto del &#34;Paquete fiscal 2027&#34;</a><div class="baj">La Cámara de Diputados bonaerense iniciará viernes el debate en comisión de los tres proyectos de ley que comprende el Paquete Fiscal 2027, que intentarían sancionar la próxima semana. La entrada Diputados inicia el debate formal en la Comisión Presupuesto del &#34;Paquete fiscal 2027&#34; se publicó…</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Comisión</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Proyecto" data-medio="Parlamentario.com" data-texto="convocaron a tratar el riir, carbono y competitividad financiera en diputados se trata de dos iniciativas pedidas por los aliadas que fueron incorporados en el temario de extraordinarias y un proyecto del poder ejecutivo. en principio, irán al recinto el 22 de diciembre. la entrada convocaron a tratar el riir, carbono y competitividad financiera en diputados se publicó… ">
+        <td class="tema-col"><b>6</b> · 2 medios</td>
+        <td class="num">14:43</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/11/convocaron-a-tratar-el-riir-carbono-y-competitividad-financiera-en-diputados/" target="_blank" rel="noopener">Convocaron a tratar el RIIR, Carbono y Competitividad Financiera en Diputados</a><div class="baj">Se trata de dos iniciativas pedidas por los aliadas que fueron incorporados en el temario de extraordinarias y un proyecto del Poder Ejecutivo. En principio, irán al recinto el 22 de diciembre. La entrada Convocaron a tratar el RIIR, Carbono y Competitividad Financiera en Diputados se publicó…</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Proyecto" data-medio="Ámbito" data-texto="ley de competitividad financiera: qué dicen los especialistas sobre el proyecto que ingresó a diputados la reforma, que comenzará a debatirse en diputados, tuvo una recepción positiva entre consultores y financistas, aunque estos condicionaron su impacto a la evolución de las variables macroeconómicas. ">
+        <td class="tema-col"></td>
+        <td class="num">00:00</td>
+        <td>Ámbito</td>
+        <td><a href="https://www.ambito.com/politica/ley-competitividad-financiera-que-dicen-los-especialistas-el-proyecto-que-ingreso-diputados-n6355087" target="_blank" rel="noopener">Ley de Competitividad Financiera: qué dicen los especialistas sobre el proyecto que ingresó a Diputados</a><div class="baj">La reforma, que comenzará a debatirse en Diputados, tuvo una recepción positiva entre consultores y financistas, aunque estos condicionaron su impacto a la evolución de las variables macroeconómicas.</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Proyecto" data-medio="Infobae" data-texto="advierten que la ley de cabotaje dejaría sin efecto el permiso que argentina le exige a buques con destino a malvinas mientras la casa rosada insiste en que la naviera chilena dueña del danstar debe cumplir ese requisito burocrático cuando reabra la ruta desde punta arenas, la reforma que impulsa lla -que tiene media sanción del senado- habilitaría a embarcaciones de cualquier bandera a abastecer las islas desde… ">
+        <td class="tema-col"><b>7</b> · 2 medios</td>
+        <td class="num">11:47</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/12/11/advierten-que-la-ley-de-cabotaje-dejaria-sin-efecto-el-permiso-que-argentina-le-exige-a-buques-con-destino-a-malvinas/" target="_blank" rel="noopener">Advierten que la Ley de Cabotaje dejaría sin efecto el permiso que Argentina le exige a buques con destino a Malvinas</a><div class="baj">Mientras la Casa Rosada insiste en que la naviera chilena dueña del Danstar debe cumplir ese requisito burocrático cuando reabra la ruta desde Punta Arenas, la reforma que impulsa LLA -que tiene media sanción del Senado- habilitaría a embarcaciones de cualquier bandera a abastecer las Islas desde…</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="" data-camara="Senado" data-tipo="Proyecto" data-medio="La Nación" data-texto="el gobierno evita comentarios sobre la publicación de the telegraph y caputo exige que se apruebe la ley malvinas el medio británico afirmó que downing street prepara penalidades para la argentina; en la casa rosada y la cancillería evitan opinar si no se confirma; la casa rosada quiere avanzar con el proyecto en el congreso ">
+        <td class="tema-col"></td>
+        <td class="num">17:49</td>
+        <td>La Nación</td>
+        <td><a href="https://www.lanacion.com.ar/politica/el-gobierno-evita-comentarios-sobre-la-publicacion-de-the-telegraph-y-caputo-exige-que-se-apruebe-la-nid11122026/" target="_blank" rel="noopener">El Gobierno evita comentarios sobre la publicación de The Telegraph y Caputo exige que se apruebe la ley Malvinas</a><div class="baj">El medio británico afirmó que Downing Street prepara penalidades para la Argentina; en la Casa Rosada y la Cancillería evitan opinar si no se confirma; la Casa Rosada quiere avanzar con el proyecto en el Congreso</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Proyecto" data-medio="Clarín" data-texto="el senado vota &#34;in extremis&#34; un proyecto de financiación para evitar cierre de gobierno  ">
+        <td class="tema-col"><b>8</b> · 1 medio</td>
+        <td class="num">12:40</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/estados-unidos/el-senado-vota-in-extremis-un-proyecto-de-financiacion-para-evitar-cierre-de-gobierno_0_xVJbeTykeH.html" target="_blank" rel="noopener">El Senado vota &#34;in extremis&#34; un proyecto de financiación para evitar cierre de Gobierno</a></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="" data-camara="Senado" data-tipo="Proyecto" data-medio="Clarín" data-texto="senado de eeuu aprueba un proyecto de ley provisional para mantener el gobierno abierto  ">
+        <td class="tema-col"></td>
+        <td class="num">23:40</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/estados-unidos/senado-de-eeuu-aprueba-un-proyecto-de-ley-provisional-para-mantener-el-gobierno-abierto_0_xDA6dh0fj6.html" target="_blank" rel="noopener">Senado de EEUU aprueba un proyecto de ley provisional para mantener el gobierno abierto</a></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="" data-camara="Senado" data-tipo="Proyecto" data-medio="Clarín" data-texto="senadores de eeuu trabajan contrarreloj para evitar un posible cierre del gobierno  ">
+        <td class="tema-col"></td>
+        <td class="num">16:20</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/estados-unidos/senadores-de-eeuu-trabajan-contrarreloj-para-evitar-un-posible-cierre-del-gobierno_0_iGQ6AqzBpn.html" target="_blank" rel="noopener">Senadores de EEUU trabajan contrarreloj para evitar un posible cierre del gobierno</a></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Ambas" data-tipo="Proyecto" data-medio="Parlamentario.com" data-texto="repudian los dichos de un militante libertario y la difusión de una campaña en redes que banaliza la violencia sexual el diputado nacional pablo juliano expresó su &#34;profunda preocupación&#34; por &#34;la difusión de mensajes de contenido violento y discriminatorio por parte de integrantes de agrupaciones políticas vinculadas al oficialismo nacional&#34;. la entrada repudian los dichos de un militante libertario y la difusión… ">
+        <td class="tema-col"><b>9</b> · 1 medio</td>
+        <td class="num">13:02</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/11/repudian-los-dichos-de-un-militante-libertario-y-la-difusion-de-una-campana-en-redes-que-banaliza-la-violencia-sexual/" target="_blank" rel="noopener">Repudian los dichos de un militante libertario y la difusión de una campaña en redes que banaliza la violencia sexual</a><div class="baj">El diputado nacional Pablo Juliano expresó su &#34;profunda preocupación&#34; por &#34;la difusión de mensajes de contenido violento y discriminatorio por parte de integrantes de agrupaciones políticas vinculadas al oficialismo nacional&#34;. La entrada Repudian los dichos de un militante libertario y la difusión…</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Proyecto" data-medio="Parlamentario.com" data-texto="bullrich presentó un proyecto para castigar los deepfakes sexuales y la difusión de contenido íntimo sin consentimiento la senadora oficialista propone modificar el código penal para sancionar nuevas modalidades de violencia digital, incluidas las imágenes manipuladas con inteligencia artificial y la suplantación de identidad. la iniciativa también contempla agravantes y procedimientos judiciales urgentes para… ">
+        <td class="tema-col"></td>
+        <td class="num">22:09</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/11/bullrich-presento-un-proyecto-para-castigar-los-deepfakes-sexuales-y-la-difusion-de-contenido-intimo-sin-consentimiento/" target="_blank" rel="noopener">Bullrich presentó un proyecto para castigar los deepfakes sexuales y la difusión de contenido íntimo sin consentimiento</a><div class="baj">La senadora oficialista propone modificar el Código Penal para sancionar nuevas modalidades de violencia digital, incluidas las imágenes manipuladas con inteligencia artificial y la suplantación de identidad. La iniciativa también contempla agravantes y procedimientos judiciales urgentes para…</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Sesión" data-medio="Página/12" data-texto="“no hay seguridad posible con un estado que tortura” la cámara de diputados de la nación aprobó en su última sesión ordinaria los pliegos de los seis integrantes del comité nacional para la prevención de la tortura (cnpt) que debían ser propuestos por los bloques parlamentarios. uno de ellos, impulsado por el bloque de unión por la patria en la… ">
+        <td class="tema-col"><b>10</b> · 1 medio</td>
+        <td class="num">00:02</td>
+        <td>Página/12</td>
+        <td><a href="https://www.pagina12.com.ar/2026/12/12/no-hay-seguridad-posible-con-un-estado-que-tortura/" target="_blank" rel="noopener">“No hay seguridad posible con un Estado que tortura”</a><div class="baj">La Cámara de Diputados de la Nación aprobó en su última sesión ordinaria los pliegos de los seis integrantes del Comité Nacional para la Prevención de la Tortura (CNPT) que debían ser propuestos por los bloques parlamentarios. Uno de ellos, impulsado por el bloque de Unión por la Patria en la…</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Otro" data-medio="Página/12" data-texto="la reforma del bcra: independencia para endeudar la reforma de la carta orgánica del banco central, sancionada por el congreso mediante la ley 27.833 y promulgada por el poder ejecutivo, fue presentada como un paso decisivo hacia la independencia de la autoridad monetaria. sin embargo, detrás de esa consigna se esconden modificaciones que serán… ley 27.833">
+        <td class="tema-col"><b>11</b> · 1 medio<br>Ley 27.833</td>
+        <td class="num">00:01</td>
+        <td>Página/12</td>
+        <td><a href="https://www.pagina12.com.ar/2026/12/11/la-reforma-del-bcra-independencia-para-endeudar/" target="_blank" rel="noopener">La reforma del BCRA: independencia para endeudar</a><div class="baj">La reforma de la Carta Orgánica del Banco Central, sancionada por el Congreso mediante la Ley 27.833 y promulgada por el Poder Ejecutivo, fue presentada como un paso decisivo hacia la independencia de la autoridad monetaria. Sin embargo, detrás de esa consigna se esconden modificaciones que serán…</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Negociación política" data-medio="Perfil" data-texto="con karina milei y martín menem, la libertad avanza cierra el año en córdoba y busca ordenar la tropa para la pelea provincial el acto será este sábado a las 12 en el estadio atenas bajo la consigna &#34;córdoba se levanta&#34;. el oficialismo intenta consolidar su alianza con luis juez y sectores del pro en medio de la disputa con martín llaryora por la marca electoral. leer más ">
+        <td class="tema-col"><b>12</b> · 1 medio</td>
+        <td class="num">22:10</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/la-libertad-avanza-cierra-el-ano-en-cordoba-y-busca-ordenar-la-tropa-para-la-pelea-provincial-aaR8Q4n3Y2cR" target="_blank" rel="noopener">Con Karina Milei y Martín Menem, La Libertad Avanza cierra el año en Córdoba y busca ordenar la tropa para la pelea provincial</a><div class="baj">El acto será este sábado a las 12 en el Estadio Atenas bajo la consigna &#34;Córdoba se levanta&#34;. El oficialismo intenta consolidar su alianza con Luis Juez y sectores del PRO en medio de la disputa con Martín Llaryora por la marca electoral. Leer más</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Negociación política" data-medio="Infobae" data-texto="la uba eligió a emiliano yacobitti como nuevo rector: “defendemos la universidad pública y no le tenemos miedo a nada” el actual vicerrector de la institución fue uno de los voceros del reclamo por el presupuesto universitario. la definición coincide en medio de la negociación del presupuesto 2027 presupuesto 2027">
+        <td class="tema-col"><b>13</b> · 1 medio<br>Presupuesto 2027</td>
+        <td class="num">21:00</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/12/11/la-uba-elegira-hoy-al-nuevo-rector-emiliano-yacobitti-llega-como-el-principal-candidato/" target="_blank" rel="noopener">La UBA eligió a Emiliano Yacobitti como nuevo rector: “Defendemos la universidad pública y no le tenemos miedo a nada”</a><div class="baj">El actual vicerrector de la institución fue uno de los voceros del reclamo por el presupuesto universitario. La definición coincide en medio de la negociación del Presupuesto 2027</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Otro" data-medio="A24" data-texto="financiamiento universitario: yacobitti respaldó el preacuerdo con el senado y explicó por qué el cin aceptó la oferta  ">
+        <td class="tema-col"><b>14</b> · 1 medio</td>
+        <td class="num">20:53</td>
+        <td>A24</td>
+        <td><a href="https://www.a24.com/politica/financiamiento-universitario-yacobitti-respaldo-el-preacuerdo-el-senado-y-explico-que-el-cin-acepto-la-oferta-n1625099" target="_blank" rel="noopener">Financiamiento universitario: Yacobitti respaldó el preacuerdo con el Senado y explicó por qué el CIN aceptó la oferta</a></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Proyecto" data-medio="Infobae" data-texto="jorge capitanich habló de la interna del pj y evitó respaldar a kicillof o massa: “prefiero al que salga por consenso” el senador de fuerza patria presentó junto a raúl bittel distintas alternativas para reorganizar el partido y definir las candidaturas de 2027. en diálogo con infobae al regreso, también expuso sus diferencias con milei en materia económica ">
+        <td class="tema-col"><b>15</b> · 1 medio</td>
+        <td class="num">20:41</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/12/11/jorge-capitanich-hablo-de-la-interna-del-pj-y-evito-respaldar-a-kicillof-o-massa-prefiero-al-que-salga-por-consenso/" target="_blank" rel="noopener">Jorge Capitanich habló de la interna del PJ y evitó respaldar a Kicillof o Massa: “Prefiero al que salga por consenso”</a><div class="baj">El senador de Fuerza Patria presentó junto a Raúl Bittel distintas alternativas para reorganizar el partido y definir las candidaturas de 2027. En diálogo con Infobae al Regreso, también expuso sus diferencias con Milei en materia económica</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Otro" data-medio="Clarín" data-texto="envuelto en la polémica y tras el freno del gobierno, se realizó el homenaje a santucho luego del suspendido acto en la uba, el hijo del guerrillero del erp y militantes de izquierda reivindicaron al también líder del prt. estuvieron bregman, castillo, zamora y tocó peteco carabajal. ">
+        <td class="tema-col"><b>16</b> · 1 medio</td>
+        <td class="num">20:34</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/politica/envuelto-polemica-freno-gobierno-realizo-homenaje-santucho_0_qJbKPXpQ8X.html" target="_blank" rel="noopener">Envuelto en la polémica y tras el freno del Gobierno, se realizó el homenaje a Santucho</a><div class="baj">Luego del suspendido acto en la UBA, el hijo del guerrillero del ERP y militantes de izquierda reivindicaron al también líder del PRT. Estuvieron Bregman, Castillo, Zamora y tocó Peteco Carabajal.</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Otro" data-medio="Perfil" data-texto="trump quiere replicar el &#34;modelo venezuela&#34; en cuba, pero enfrenta límites militares y políticos para una invasión washington ofreció a raúl castro y a miguel díaz-canel marcharse a turquía bajo amenaza de repetir el operativo que capturó a nicolás maduro, según reveló the new york times. sin embargo, la guerra contra irán, la nueva mayoría demócrata en el congreso y la falta de una figura para la transición… ">
+        <td class="tema-col"><b>17</b> · 1 medio</td>
+        <td class="num">19:49</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/trump-quiere-replicar-el-modelo-venezuela-en-cuba-pero-encuentra-limites-concretos-aNEux7Z80RZn" target="_blank" rel="noopener">Trump quiere replicar el &#34;modelo Venezuela&#34; en Cuba, pero enfrenta límites militares y políticos para una invasión</a><div class="baj">Washington ofreció a Raúl Castro y a Miguel Díaz-Canel marcharse a Turquía bajo amenaza de repetir el operativo que capturó a Nicolás Maduro, según reveló The New York Times. Sin embargo, la guerra contra Irán, la nueva mayoría demócrata en el Congreso y la falta de una figura para la transición…</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Otro" data-medio="La Política Online" data-texto="tensión en el pj de jujuy, el kirchnerismo le bajó la lista a la senadora moisés el pj inició un proceso de normalización con internas. el kirchnerismo acordó con fellner y enfrenta a moisés y sáenz. ">
+        <td class="tema-col"><b>18</b> · 1 medio</td>
+        <td class="num">18:27</td>
+        <td>La Política Online</td>
+        <td><a href="https://www.lapoliticaonline.com/politica/tension-en-el-pj-de-jujuy-el-kirchnerismo-le-bajo-la-lista-a-la-senadora-moises/" target="_blank" rel="noopener">Tensión en el PJ de Jujuy, el kirchnerismo le bajó la lista a la senadora Moisés</a><div class="baj">El PJ inició un proceso de normalización con internas. El kirchnerismo acordó con Fellner y enfrenta a Moisés y Sáenz.</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Negociación política" data-medio="Parlamentario.com" data-texto="guerrera regresa a la presidencia de diputados y cascallares quedó al frente de las negociaciones por el presupuesto el diputado de unión por la patria alexis guerrera anunció que retomó la presidencia de la cámara de diputados bonaerense, en el marco de un enroque de autoridades dentro del oficialismo. la entrada guerrera regresa a la presidencia de diputados y cascallares quedó al frente de las negociaciones… ">
+        <td class="tema-col"><b>19</b> · 1 medio</td>
+        <td class="num">18:07</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/11/guerrera-regresa-a-la-presidencia-de-diputados-y-cascallares-quedo-al-frente-de-las-negociaciones-por-el-presupuesto/" target="_blank" rel="noopener">Guerrera regresa a la presidencia de Diputados y Cascallares quedó al frente de las negociaciones por el Presupuesto</a><div class="baj">El diputado de Unión por la Patria Alexis Guerrera anunció que retomó la presidencia de la Cámara de Diputados bonaerense, en el marco de un enroque de autoridades dentro del oficialismo. La entrada Guerrera regresa a la presidencia de Diputados y Cascallares quedó al frente de las negociaciones…</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Ambas" data-tipo="Otro" data-medio="La Nación" data-texto="villarruel publicó un fuerte mensaje contra lemoine tras una acusación por el aumento de sueldos en el senado la vicepresidenta apuntó contra la diputada libertaria luego de que se conociera que los legisladores de la cámara alta tendrán un incremento en sus ingresos del 1,5% ">
+        <td class="tema-col"><b>20</b> · 1 medio</td>
+        <td class="num">18:00</td>
+        <td>La Nación</td>
+        <td><a href="https://www.lanacion.com.ar/politica/villarruel-publico-un-fuerte-mensaje-contra-lemoine-tras-una-acusacion-por-el-aumento-de-sueldos-en-nid11122026/" target="_blank" rel="noopener">Villarruel publicó un fuerte mensaje contra Lemoine tras una acusación por el aumento de sueldos en el Senado</a><div class="baj">La vicepresidenta apuntó contra la diputada libertaria luego de que se conociera que los legisladores de la Cámara alta tendrán un incremento en sus ingresos del 1,5%</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Ambas" data-tipo="Negociación política" data-medio="Parlamentario.com" data-texto="tras la sanción de la prevención de la ludopatía, diputados abre el debate por el juego ilegal el proyecto de ley fue aprobado sobre tablas en el senado en el marco de un acuerdo para sancionar la regulación de apuestas online. entre varios puntos, permite al enacom el bloqueo de sitios no autorizados. la entrada tras la sanción de la prevención de la ludopatía, diputados abre el debate por… ">
+        <td class="tema-col"><b>21</b> · 1 medio</td>
+        <td class="num">17:14</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/11/tras-la-sancion-de-la-prevencion-de-la-ludopatia-diputados-abre-el-debate-por-el-juego-ilegal/" target="_blank" rel="noopener">Tras la sanción de la Prevención de la Ludopatía, Diputados abre el debate por el Juego Ilegal</a><div class="baj">El proyecto de ley fue aprobado sobre tablas en el Senado en el marco de un acuerdo para sancionar la Regulación de Apuestas Online. Entre varios puntos, permite al ENACOM el bloqueo de sitios no autorizados. La entrada Tras la sanción de la Prevención de la Ludopatía, Diputados abre el debate por…</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Proyecto" data-medio="Parlamentario.com" data-texto="pampa apuesta a la ia desde vaca muerta la compañía energética de marcelo mindlin creó pampa ai, una empresa orientada al desarrollo de centros de datos e inteligencia artificial. el proyecto busca aprovechar la capacidad energética disponible en vaca muerta para impulsar una nueva industria tecnológica con potencial exportador. la… ">
+        <td class="tema-col"><b>22</b> · 1 medio</td>
+        <td class="num">16:24</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/11/pampa-apuesta-a-la-ia-desde-vaca-muerta/" target="_blank" rel="noopener">Pampa apuesta a la IA desde Vaca Muerta</a><div class="baj">La compañía energética de Marcelo Mindlin creó Pampa AI, una empresa orientada al desarrollo de centros de datos e inteligencia artificial. El proyecto busca aprovechar la capacidad energética disponible en Vaca Muerta para impulsar una nueva industria tecnológica con potencial exportador. La…</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Negociación política" data-medio="Perfil" data-texto="rdi: javier milei logró que el 55% de las leyes aprobadas en su tercer año de gobierno fueran impulsadas por el ejecutivo el oficialismo consiguió aumentar su representación parlamentaria después de las elecciones de 2025 y se convirtió en la primera minoría de la cámara de diputados. en ronda de investigación (rdi), leandro bravo analizó cómo cambió la relación de fuerzas en el congreso y qué impacto tuvo en la… ">
+        <td class="tema-col"><b>23</b> · 1 medio</td>
+        <td class="num">16:01</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/mas-perfil/rdi-javier-milei-logro-que-el-55-de-las-leyes-aprobadas-en-su-tercer-ano-de-gobierno-fueran-impulsadas-por-el-ejecutivo-aKzAL6T4xEt0" target="_blank" rel="noopener">RDI: Javier Milei logró que el 55% de las leyes aprobadas en su tercer año de gobierno fueran impulsadas por el Ejecutivo</a><div class="baj">El oficialismo consiguió aumentar su representación parlamentaria después de las elecciones de 2025 y se convirtió en la primera minoría de la Cámara de Diputados. En Ronda de Investigación (RDI), Leandro Bravo analizó cómo cambió la relación de fuerzas en el Congreso y qué impacto tuvo en la…</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Otro" data-medio="El Cronista" data-texto="la junta electoral rechaza los recursos de pp y vox por las elecciones del 29n y armengol advierte de sus “tintes antidemocráticos” la presidenta del congreso cuestionó las impugnaciones presentadas por ambas formaciones y advirtió de que poner en duda los resultados electorales puede provocar inestabilidad política en españa. ">
+        <td class="tema-col"><b>24</b> · 1 medio</td>
+        <td class="num">15:22</td>
+        <td>El Cronista</td>
+        <td><a href="https://www.cronista.com/espana/actualidad-es/la-junta-electoral-rechaza-los-recursos-de-pp-y-vox-por-las-elecciones-del-29n-y-armengol-advierte-de-sus-tintes-antidemocraticos/" target="_blank" rel="noopener">La Junta Electoral rechaza los recursos de PP y Vox por las elecciones del 29N y Armengol advierte de sus “tintes antidemocráticos”</a><div class="baj">La presidenta del Congreso cuestionó las impugnaciones presentadas por ambas formaciones y advirtió de que poner en duda los resultados electorales puede provocar inestabilidad política en España.</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Sesión" data-medio="elDiarioAR" data-texto="el reino unido evalúa embargar activos argentinos por el conflicto en malvinas con la explotación de petróleo el medio the telegraph informó que las autoridades británicas analizan tomar medidas para responder a las acciones legales de la argentina por la explotación petrolera en las islas malvinas que no tienen autorización. en la cámara de diputados, el oficialismo convocó a la sesión que busca darle… ">
+        <td class="tema-col"><b>25</b> · 1 medio</td>
+        <td class="num">15:15</td>
+        <td>elDiarioAR</td>
+        <td><a href="https://www.eldiarioar.com/politica/reino-unido-evalua-embargar-activos-argentinos-conflicto-malvinas-explotacion-petroleo_1_13731158.html" target="_blank" rel="noopener">El Reino Unido evalúa embargar activos argentinos por el conflicto en Malvinas con la explotación de petróleo</a><div class="baj">El medio The Telegraph informó que las autoridades británicas analizan tomar medidas para responder a las acciones legales de la Argentina por la explotación petrolera en las islas Malvinas que no tienen autorización. En la Cámara de diputados, el oficialismo convocó a la sesión que busca darle…</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Negociación política" data-medio="Infobae" data-texto="el gobierno encarará una semana con varias victorias al alcance de la mano javier milei viajará a la cumbre de líderes del g20 que organiza donald trump, mientras el oficialismo buscará en el congreso aprobar el presupuesto 2027, suspender las paso y avanzar con el súper rigi y el acuerdo con los eeuu presupuesto 2027">
+        <td class="tema-col"><b>26</b> · 1 medio<br>Presupuesto 2027</td>
+        <td class="num">14:33</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/12/11/el-gobierno-encarara-una-semana-con-varias-victorias-al-alcance-de-la-mano/" target="_blank" rel="noopener">El Gobierno encarará una semana con varias victorias al alcance de la mano</a><div class="baj">Javier Milei viajará a la cumbre de líderes del G20 que organiza Donald Trump, mientras el oficialismo buscará en el Congreso aprobar el Presupuesto 2027, suspender las PASO y avanzar con el Súper RIGI y el acuerdo con los EEUU</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Sesión" data-medio="Perfil" data-texto="sin paso en el horizonte, bullrich sigue aventajando a milei en las encuestas giacobbe evaluó la imagen de ocho dirigentes. la senadora supera al presidente por siete décimas en las opiniones favorables y registra menos rechazo. leer más ">
+        <td class="tema-col"><b>27</b> · 1 medio</td>
+        <td class="num">14:29</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/sin-paso-en-el-horizonte-bullrich-sigue-aventajando-a-milei-en-las-encuestas-aDP7u0O2Wf50" target="_blank" rel="noopener">Sin PASO en el horizonte, Bullrich sigue aventajando a Milei en las encuestas</a><div class="baj">Giacobbe evaluó la imagen de ocho dirigentes. La senadora supera al Presidente por siete décimas en las opiniones favorables y registra menos rechazo. Leer más</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Comisión" data-medio="Parlamentario.com" data-texto="el gpa de vietnam recibió a una delegación de la comisión de economía y finanzas de la asamblea nacional de ese país durante el encuentro diplomático, encabezado por el diputado santiago pauli, destacaron la importancia de construir canales de trabajo y fortalecer el intercambio de experiencias. la entrada el gpa de vietnam recibió a una delegación de la comisión de economía y finanzas de la asamblea nacional de… ">
+        <td class="tema-col"><b>28</b> · 1 medio</td>
+        <td class="num">13:03</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/11/el-gpa-de-vietnam-recibio-a-una-delegacion-de-la-comision-de-economia-y-finanzas-de-la-asamblea-nacional-de-ese-pais/" target="_blank" rel="noopener">El GPA de Vietnam recibió a una delegación de la Comisión de Economía y Finanzas de la Asamblea Nacional de ese país</a><div class="baj">Durante el encuentro diplomático, encabezado por el diputado Santiago Pauli, destacaron la importancia de construir canales de trabajo y fortalecer el intercambio de experiencias. La entrada El GPA de Vietnam recibió a una delegación de la Comisión de Economía y Finanzas de la Asamblea Nacional de…</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Comisión</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Ambas" data-tipo="Otro" data-medio="Parlamentario.com" data-texto="facundo tignanelli: “buscamos que no se le haga daño a la gente” el diputado y presidente de la bancada oficialista se refirió a la sanción del senado de la ley para regular las apuestas en línea y prevenir la ludopatía. la entrada facundo tignanelli: “buscamos que no se le haga daño a la gente” se publicó primero en parlamentario . ">
+        <td class="tema-col"><b>29</b> · 1 medio</td>
+        <td class="num">12:46</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/11/facundo-tignanelli-buscamos-que-no-se-le-haga-dano-a-la-gente/" target="_blank" rel="noopener">Facundo Tignanelli: “Buscamos que no se le haga daño a la gente”</a><div class="baj">El diputado y presidente de la bancada oficialista se refirió a la sanción del Senado de la ley para regular las apuestas en línea y prevenir la ludopatía. La entrada Facundo Tignanelli: “Buscamos que no se le haga daño a la gente” se publicó primero en Parlamentario .</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Negociación política" data-medio="Infobae" data-texto="“el dinero está”: un senador de lla explicó de dónde saldrán los $1,9 billones adicionales para las universidades bruno olivera lucero sostuvo que el acuerdo por $9,3 billones permitirá atender el reclamo de los rectores sin comprometer el superávit fiscal ">
+        <td class="tema-col"><b>30</b> · 1 medio</td>
+        <td class="num">12:24</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/12/11/el-dinero-esta-un-senador-de-lla-explico-de-donde-saldran-los-19-billones-adicionales-para-las-universidades/" target="_blank" rel="noopener">“El dinero está”: un senador de LLA explicó de dónde saldrán los $1,9 billones adicionales para las universidades</a><div class="baj">Bruno Olivera Lucero sostuvo que el acuerdo por $9,3 billones permitirá atender el reclamo de los rectores sin comprometer el superávit fiscal</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Otro" data-medio="Parlamentario.com" data-texto="régimen penal juvenil: la ciudad bajó la edad de imputabilidad a los 14 la medida fue sancionada casi por unanimidad -dado a que solo se opusieron las legisladoras del fit- y prevé cambios en la forma de juzgar a los adolescentes de entre 14 y 17 años. la entrada régimen penal juvenil: la ciudad bajó la edad de imputabilidad a los 14 se publicó primero en parlamentario… régimen penal juvenil">
+        <td class="tema-col"><b>31</b> · 1 medio<br>Régimen penal juvenil</td>
+        <td class="num">11:33</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/11/regimen-penal-juvenil-la-ciudad-bajo-la-edad-de-imputabilidad-a-los-14/" target="_blank" rel="noopener">Régimen Penal Juvenil: La Ciudad bajó la edad de imputabilidad a los 14</a><div class="baj">La medida fue sancionada casi por unanimidad -dado a que solo se opusieron las legisladoras del FIT- y prevé cambios en la forma de juzgar a los adolescentes de entre 14 y 17 años. La entrada Régimen Penal Juvenil: La Ciudad bajó la edad de imputabilidad a los 14 se publicó primero en Parlamentario…</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Otro" data-medio="Perfil" data-texto="de la carta de sarney a la furia libertaria: el encargado de negocios de brasil defendió al mercosur en un acto con opositores a milei en medio de la disputa del gobierno con lula, el máximo representante diplomático brasileño se mostró en un evento organizado por la diputada pagano. fuerte réplica oficialista. leer más ">
+        <td class="tema-col"><b>32</b> · 1 medio</td>
+        <td class="num">11:26</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/el-encargado-de-negocios-de-brasil-defendio-al-mercosur-en-un-acto-con-opositores-a-milei-aoksI0C6wMDy" target="_blank" rel="noopener">De la carta de Sarney a la furia libertaria: el encargado de negocios de Brasil defendió al Mercosur en un acto con opositores a Milei</a><div class="baj">En medio de la disputa del Gobierno con Lula, el máximo representante diplomático brasileño se mostró en un evento organizado por la diputada Pagano. Fuerte réplica oficialista. Leer más</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Comisión" data-medio="La Política Online" data-texto="la corte pasa a febrero el fallo sobre la reelección de jaldo y resolvería en los próximos días la de insfrán el máximo tribunal le dio cinco días al procurador para que dictamine sobre el caso formosa y fallaría antes de fin de año. ">
+        <td class="tema-col"><b>33</b> · 1 medio</td>
+        <td class="num">09:49</td>
+        <td>La Política Online</td>
+        <td><a href="https://www.lapoliticaonline.com/politica/la-corte-pasaria-a-febrero-la-decision-sobre-la-reeleccion-de-jaldo-y-resolveria-en-los-proximos-dias-la-de-insfran/" target="_blank" rel="noopener">La Corte pasa a febrero el fallo sobre la reelección de Jaldo y resolvería en los próximos días la de Insfrán</a><div class="baj">El máximo tribunal le dio cinco días al Procurador para que dictamine sobre el caso Formosa y fallaría antes de fin de año.</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Comisión</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Otro" data-medio="Infobae" data-texto="patricia bullrich cuestionó la condena al argentino giuliani en venezuela y aseguró que es un “rehén político” la senadora aseguró que la liberación del abogado debe ser “una causa permanente”. “vamos a seguir trabajando por él y su familia”, aseguró ">
+        <td class="tema-col"><b>34</b> · 1 medio</td>
+        <td class="num">09:37</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/12/11/patricia-bullrich-cuestiono-la-condena-al-argentino-giuliani-en-venezuela-y-aseguro-que-es-un-rehen-politico/" target="_blank" rel="noopener">Patricia Bullrich cuestionó la condena al argentino Giuliani en Venezuela y aseguró que es un “rehén político”</a><div class="baj">La senadora aseguró que la liberación del abogado debe ser “una causa permanente”. “Vamos a seguir trabajando por él y su familia”, aseguró</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Proyecto" data-medio="elDiarioAR" data-texto="menos empleo formal tras una reforma laboral que le mete presión a las cgt a un año de la presentación de la reforma laboral en el congreso hay protestas, coordinación entre organizaciones, críticas a la cgt y proyectos para anular toda la ley laboral de la era milei. hace un año el presidente javier milei ingresó al congreso la “ley de modernización laboral”. finalmente… ">
+        <td class="tema-col"><b>35</b> · 1 medio</td>
+        <td class="num">06:31</td>
+        <td>elDiarioAR</td>
+        <td><a href="https://www.eldiarioar.com/politica/consecuencias-reforma-laboral-generan-rechazo-sindicalismo-reclama-medidas-cgt_1_13728843.html" target="_blank" rel="noopener">Menos empleo formal tras una reforma laboral que le mete presión a las CGT</a><div class="baj">A un año de la presentación de la reforma laboral en el Congreso hay protestas, coordinación entre organizaciones, críticas a la CGT y proyectos para anular toda la ley laboral de la era Milei. Hace un año el presidente Javier Milei ingresó al Congreso la “ley de modernización laboral”. Finalmente…</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Sesión" data-medio="Clarín" data-texto="media sanción de la legislatura porteña para que los edificios instalen cargadores para autos eléctricos: a quiénes alcanzará la nueva medida  ">
+        <td class="tema-col"><b>36</b> · 1 medio</td>
+        <td class="num">03:44</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/ciudades/media-sancion-legislatura-portena-edificios-instalen-cargadores-autos-electricos-alcanzara-nueva-medida_0_LcmauneYjg.html" target="_blank" rel="noopener">Media sanción de la legislatura porteña para que los edificios instalen cargadores para autos eléctricos: a quiénes alcanzará la nueva medida</a></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Negociación política" data-medio="Infobae" data-texto="ley de biocombustibles: el peronismo negocia cambios y no descarta votar dividido los diputados del norte impulsan el aumento de los cortes de bioetanol, pero hay diferencias respecto al biodiesel entre las provincias con grandes empresas productoras y las que tienen pymes no integradas ">
+        <td class="tema-col"><b>37</b> · 1 medio</td>
+        <td class="num">02:23</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/12/11/ley-de-biocombustibles-el-peronismo-negocia-cambios-y-no-descarta-votar-dividido/" target="_blank" rel="noopener">Ley de biocombustibles: el peronismo negocia cambios y no descarta votar dividido</a><div class="baj">Los diputados del norte impulsan el aumento de los cortes de bioetanol, pero hay diferencias respecto al biodiesel entre las provincias con grandes empresas productoras y las que tienen pymes no integradas</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Otro" data-medio="Senado (prensa)" data-texto="el senado entregó los premios “derechos humanos 2026” el observatorio de derechos humanos distinguió a organizaciones por su compromiso con la promoción y defensa de los mismos. ">
+        <td class="tema-col"><b>38</b> · 1 medio</td>
+        <td class="num">00:00</td>
+        <td>Senado (prensa)</td>
+        <td><a href="https://www.senado.gob.ar/prensa/24716/noticias" target="_blank" rel="noopener">EL SENADO ENTREGÓ LOS PREMIOS “DERECHOS HUMANOS 2026”</a><div class="baj">El Observatorio de Derechos Humanos distinguió a organizaciones por su compromiso con la promoción y defensa de los mismos.</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Otro</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+
+<footer id="fuentes">
+  <div class="panel">
+    <b>Fuentes.</b> Corrida del 2026-12-12 a las 00:25 hs (hora argentina) ·
+    <span class="estado-ok">21 respondieron bien</span>.
+<div class="meta" style="margin-top:6px">X/Twitter: no se consultó (desactivado en cuentas_x.yaml).</div>  </div>
+</footer>
+</div>
+<div id="tip" role="tooltip"></div>
+
+<script>
+(function () {
+  // Tooltip para barras y columnas
+  var tip = document.getElementById('tip');
+  document.addEventListener('mousemove', function (ev) {
+    var el = ev.target.closest('[data-tip]');
+    if (!el) { tip.style.opacity = 0; return; }
+    tip.textContent = el.getAttribute('data-tip');
+    var x = Math.min(ev.clientX + 12, window.innerWidth - tip.offsetWidth - 8);
+    tip.style.left = x + 'px';
+    tip.style.top = (ev.clientY + 14) + 'px';
+    tip.style.opacity = 1;
+  });
+
+  // Filtros de la tabla
+  var filas = Array.prototype.slice.call(document.querySelectorAll('#tabla tbody tr'));
+  var campos = { camara: document.getElementById('f-camara'), tipo: document.getElementById('f-tipo'),
+                 medio: document.getElementById('f-medio') };
+  var texto = document.getElementById('f-texto');
+  var cuenta = document.getElementById('cuenta');
+  function quitarTildes(s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+  function aplicar() {
+    var q = quitarTildes(texto.value.trim().toLowerCase());
+    var visibles = 0;
+    filas.forEach(function (tr) {
+      var ok = Object.keys(campos).every(function (k) { return !campos[k].value || tr.dataset[k] === campos[k].value; });
+      if (ok && q) ok = quitarTildes(tr.dataset.texto).indexOf(q) !== -1;
+      tr.hidden = !ok;
+      if (ok) visibles++;
+    });
+    cuenta.textContent = 'Mostrando ' + visibles + ' de ' + filas.length + ' notas';
+  }
+  Object.keys(campos).forEach(function (k) { campos[k].addEventListener('change', aplicar); });
+  texto.addEventListener('input', aplicar);
+  aplicar();
+})();
+</script>
+</body>
+</html>
