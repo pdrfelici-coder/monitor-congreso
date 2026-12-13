@@ -1,0 +1,939 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Congreso · 2026-12-13</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e; --muted: #6d6b65;
+  --grid: #e1e0d9; --axis: #c3c2b7; --ring: rgba(11,11,11,.10); --wash: #f0efec;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --deemph: #aeaca4;
+  --link: #1c5cab; --good: #006300; --critical: #d03b3b; --warning-ink: #8a5a00;
+  --sesion-bg: #eef4fc;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --ink: #ffffff; --ink-2: #c3c2b7; --muted: #9a988f;
+    --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,.10); --wash: #262624;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --deemph: #4a4945;
+    --link: #86b6ef; --good: #0ca30c; --critical: #e66767; --warning-ink: #fab219;
+    --sesion-bg: #17263a;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d; --surface: #1a1a19; --ink: #ffffff; --ink-2: #c3c2b7; --muted: #9a988f;
+  --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,.10); --wash: #262624;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --deemph: #4a4945;
+  --link: #86b6ef; --good: #0ca30c; --critical: #e66767; --warning-ink: #fab219;
+  --sesion-bg: #17263a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 24px 16px 48px; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; margin-bottom: 20px; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+h1 { font-size: 26px; margin: 2px 0 0; font-weight: 650; }
+h2 { font-size: 13px; font-weight: 650; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); margin: 32px 0 12px; }
+.meta { color: var(--ink-2); font-size: 13px; }
+.panel { background: var(--surface); border-radius: 12px; box-shadow: 0 0 0 1px var(--ring); }
+
+/* KPIs */
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.kpi { padding: 14px 16px; }
+.kpi .lbl { font-size: 13px; color: var(--ink-2); }
+.kpi .val { font-size: 34px; font-weight: 650; line-height: 1.15; margin-top: 2px; }
+.kpi .sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.kpi .sub.up { color: var(--good); }
+.kpi.alerta .val { color: var(--critical); }
+.icono { display: inline-block; width: 1em; text-align: center; }
+
+/* Tarjetas top */
+.top { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+.card { padding: 14px 16px 12px; display: flex; flex-direction: column; gap: 8px; }
+.card.primero { grid-column: 1 / -1; }
+.card-head { display: flex; align-items: center; gap: 10px; }
+.puesto { width: 26px; height: 26px; border-radius: 50%; background: var(--wash); display: grid; place-items: center;
+  font-weight: 650; font-size: 13px; color: var(--ink-2); flex: none; }
+.cobertura { font-size: 13px; color: var(--ink-2); display: flex; align-items: center; gap: 8px; }
+.cobertura b { font-size: 20px; color: var(--ink); font-weight: 650; }
+.pips { display: inline-flex; gap: 2px; }
+.pips i { width: 8px; height: 8px; border-radius: 2px; background: var(--s1); display: block; }
+.card h3 { margin: 0; font-size: 17px; line-height: 1.3; font-weight: 600; }
+.card.primero h3 { font-size: 21px; }
+.card h3 a { color: var(--ink); }
+.card p.bajada { margin: 0; color: var(--ink-2); font-size: 14px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--wash); color: var(--ink-2);
+  display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.chip.proyecto { box-shadow: inset 0 0 0 1px var(--axis); background: transparent; color: var(--ink); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex: none; display: inline-block; }
+.dot.c1 { background: var(--s1); } .dot.c2 { background: var(--s2); } .dot.c3 { background: var(--s3); }
+.medios { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; margin-top: auto;
+  padding-top: 8px; border-top: 1px solid var(--grid); }
+
+/* Agenda */
+.agenda { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+.dia { padding: 12px 14px; }
+.dia h4 { margin: 0 0 8px; font-size: 14px; font-weight: 650; display: flex; gap: 8px; align-items: center; }
+.hoy-tag { font-size: 11px; font-weight: 650; text-transform: uppercase; letter-spacing: .05em; background: var(--s1); color: #fff;
+  padding: 1px 6px; border-radius: 4px; }
+.ev { display: grid; grid-template-columns: 44px 1fr; gap: 2px 8px; padding: 6px 0; border-top: 1px solid var(--grid); font-size: 13.5px; }
+.ev:first-of-type { border-top: 0; }
+.ev .hora { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.ev .tit { font-weight: 550; display: flex; gap: 6px; align-items: baseline; }
+.ev .tit .dot { transform: translateY(-1px); }
+.ev .det { grid-column: 2; color: var(--ink-2); font-size: 12.5px; }
+.ev.sesion { background: var(--sesion-bg); margin: 0 -8px; padding: 8px; border-radius: 8px; border-top: 0; }
+.ev.sesion .tit { font-weight: 700; }
+.ev.suspendida .tit span.t { text-decoration: line-through; color: var(--muted); }
+.tag { font-size: 11px; font-weight: 650; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2); }
+.tag.warn { color: var(--warning-ink); }
+details summary { cursor: pointer; color: var(--muted); font-size: 12px; list-style: none; }
+details summary::-webkit-details-marker { display: none; }
+details[open] summary { margin-bottom: 2px; }
+.vacio { color: var(--muted); font-size: 13.5px; padding: 12px 14px; }
+
+/* Gráficos */
+.graficos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.graf { padding: 14px 16px 16px; }
+.graf.ancho { grid-column: 1 / -1; }
+.graf h3 { margin: 0; font-size: 15px; font-weight: 600; }
+.graf .nota { font-size: 12.5px; color: var(--muted); margin: 2px 0 12px; }
+.leyenda { display: flex; gap: 14px; font-size: 12.5px; color: var(--ink-2); margin: -4px 0 10px; }
+.leyenda span { display: inline-flex; align-items: center; gap: 6px; }
+.key-bar { width: 14px; height: 8px; border-radius: 2px; background: var(--s1); }
+.key-tick { width: 2px; height: 14px; background: var(--ink); }
+.barras { display: grid; grid-template-columns: minmax(90px, 34%) 1fr; gap: 4px 10px; align-items: center; }
+.barras .lbl { font-size: 13px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.track { position: relative; height: 22px; display: flex; align-items: center; border-left: 1px solid var(--axis); }
+.bar { height: 16px; background: var(--s1); border-radius: 0 4px 4px 0; min-width: 2px; }
+.track .v { font-size: 12.5px; color: var(--ink-2); margin-left: 6px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tick { position: absolute; top: 1px; bottom: 1px; width: 2px; background: var(--ink); border-radius: 1px;
+  box-shadow: 0 0 0 2px var(--surface); }
+.columnas { display: flex; align-items: flex-end; gap: 2px; height: 150px; border-bottom: 1px solid var(--axis); padding: 18px 0 0; }
+.col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; position: relative; }
+.col .c { width: 100%; max-width: 24px; background: var(--deemph); border-radius: 4px 4px 0 0; min-height: 2px; }
+.col.hoy .c { background: var(--s1); }
+.col .cap { font-size: 12.5px; font-weight: 650; margin-bottom: 4px; }
+.col.sin-datos .c { background: transparent; box-shadow: inset 0 0 0 1px var(--grid); height: 100%; border-radius: 4px 4px 0 0; }
+.ejes { display: flex; gap: 2px; margin-top: 6px; }
+.ejes span { flex: 1; text-align: center; font-size: 11.5px; color: var(--muted); }
+.ejes span.hoy { color: var(--ink); font-weight: 650; }
+[data-tip] { cursor: default; }
+#tip { position: fixed; pointer-events: none; z-index: 10; background: var(--ink); color: var(--surface); font-size: 12.5px;
+  padding: 6px 9px; border-radius: 6px; max-width: 320px; opacity: 0; transition: opacity .08s; }
+
+/* Tabla */
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--grid); }
+.filtros select, .filtros input { font: inherit; font-size: 13.5px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--axis);
+  background: var(--surface); color: var(--ink); }
+.filtros input { flex: 1; min-width: 160px; }
+.filtros .cuenta { font-size: 12.5px; color: var(--muted); margin-left: auto; }
+.tabla-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th { text-align: left; font-size: 12px; font-weight: 600; color: var(--muted); padding: 8px 10px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+td { padding: 8px 10px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+td.num { font-variant-numeric: tabular-nums; color: var(--ink-2); white-space: nowrap; }
+td .baj { color: var(--ink-2); font-size: 12.5px; margin-top: 2px; }
+tr.inicio-tema td { border-top: 2px solid var(--axis); }
+td.tema-col { color: var(--ink-2); font-size: 12.5px; min-width: 150px; }
+tr[hidden] { display: none; }
+
+/* X y pie */
+.tuits { padding: 4px 14px; }
+.tuit { padding: 8px 0; border-top: 1px solid var(--grid); font-size: 13.5px; }
+.tuit:first-child { border-top: 0; }
+footer { margin-top: 32px; font-size: 13px; color: var(--ink-2); }
+footer .panel { padding: 12px 14px; }
+footer ul { margin: 6px 0 0; padding-left: 18px; }
+footer li { margin: 2px 0; overflow-wrap: anywhere; }
+.estado-ok { color: var(--good); font-weight: 600; }
+.estado-mal { color: var(--critical); font-weight: 600; }
+
+@media (max-width: 760px) {
+  .kpis { grid-template-columns: 1fr 1fr; }
+  .graficos { grid-template-columns: 1fr; }
+  .top, .agenda { grid-template-columns: 1fr; }
+  h1 { font-size: 22px; }
+  .kpi .val { font-size: 28px; }
+}
+@media print {
+  .filtros, #tip { display: none; }
+  body { background: #fff; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div>
+    <div class="eyebrow">Monitor del Congreso</div>
+    <h1>Domingo 13 de diciembre de 2026</h1>
+  </div>
+  <div class="meta"><a href="archivo.html">Días anteriores</a> · Corrida 01:22 hs · 21/21 fuentes respondieron</div>
+</header>
+
+<section class="kpis" aria-label="Resumen">
+  <div class="panel kpi">
+    <div class="lbl">Notas sobre el Congreso</div>
+    <div class="val">46</div>
+      <div class="sub ">▼ -34% vs. promedio de 7 días (70)</div>
+  </div>
+  <div class="panel kpi"><div class="lbl">Temas</div><div class="val">19</div>
+    <div class="sub">7 cubiertos por 2+ medios</div></div>
+  <div class="panel kpi"><div class="lbl">Medios con cobertura</div><div class="val">13</div>
+    <div class="sub">incluye fuentes oficiales</div></div>
+  <div class="panel kpi "><div class="lbl">Fuentes caídas</div>
+    <div class="val">0</div>
+    <div class="sub"><span class="estado-ok">✓</span> todas respondieron</div></div>
+</section>
+
+<h2>Lo más cubierto</h2>
+<section class="top">
+  <article class="panel card primero">
+    <div class="card-head">
+      <span class="puesto">1</span>
+      <span class="cobertura"><b>10</b> medios
+        <span class="pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+· 13 notas</span>
+    </div>
+    <h3><a href="https://www.c5n.com/politica/karina-milei-lanzo-gabriel-bornoroni-como-candidato-gobernador-la-libertad-avanza-cordoba-n256885" target="_blank" rel="noopener">Karina Milei lanzó a Gabriel Bornoroni como candidato a gobernador de La Libertad Avanza en Córdoba</a></h3>
+    <div class="chips">
+      <span class="chip"><span class="dot c1"></span>Diputados</span>
+      <span class="chip">Negociación política</span>
+    </div>
+    <div class="medios">
+<a href="https://www.c5n.com/politica/karina-milei-lanzo-gabriel-bornoroni-como-candidato-gobernador-la-libertad-avanza-cordoba-n256885" target="_blank" rel="noopener" title="Karina Milei lanzó a Gabriel Bornoroni como candidato a gobernador de La Libertad Avanza en Córdoba">C5N ↗</a><a href="https://www.ambito.com/politica/gabriel-bornoroni-se-lanzo-gobernador-cordoba-la-libertad-avanza-n6355229" target="_blank" rel="noopener" title="Gabriel Bornoroni se lanzó para gobernador de Córdoba por La Libertad Avanza">Ámbito ↗</a><a href="https://tn.com.ar/politica/2026/12/12/karina-milei-anuncio-la-candidatura-de-bornoroni-a-gobernador-de-cordoba-tenemos-que-estar-unidos-para-sacar-al-kirchnerismo/" target="_blank" rel="noopener" title="Karina Milei anunció la candidatura de Gabriel Bornoroni a gobernador de Córdoba: “Tenemos que estar unidos para sacar al kirchnerismo del país”">TN ↗</a><a href="https://www.letrap.com.ar/gabriel-bornoroni-ya-tiene-el-aval-karina-milei-y-empieza-construir-el-proyecto-violeta-cordoba-n5428957" target="_blank" rel="noopener" title="Gabriel Bornoroni ya tiene el aval de Karina Milei y empieza a construir el proyecto violeta para Córdoba">Letra P ↗</a><a href="https://www.lanacion.com.ar/politica/elecciones-2027-karina-milei-lanzo-a-gabriel-bornoroni-como-candidato-a-gobernador-de-la-libertad-nid12122026/" target="_blank" rel="noopener" title="Elecciones 2027: Karina Milei lanzó a Gabriel Bornoroni como candidato a gobernador de La Libertad Avanza en Córdoba">La Nación ↗</a><a href="https://www.cronista.com/economia-politica/karina-milei-lanzo-la-candidatura-de-bornoroni-en-cordoba-y-abrio-la-pelea-por-la-gobernacion-con-llaryora/" target="_blank" rel="noopener" title="Karina Milei lanzó la candidatura de Bornoroni en Córdoba y abrió la pelea por la gobernación con Llaryora">El Cronista ↗</a><a href="https://www.a24.com/politica/karina-milei-confirmo-gabriel-bornoroni-como-candidato-gobernador-cordoba-la-libertad-avanza-n1625238" target="_blank" rel="noopener" title="Karina Milei confirmó a Gabriel Bornoroni como candidato a gobernador de Córdoba por La Libertad Avanza">A24 ↗</a><a href="https://www.clarin.com/politica/karina-milei-lanzo-candidatura-gabriel-bornoroni-cordoba-define-seguir-trabajo-volver-decadencia-kirchnerismo_0_nni9C8M8jm.html" target="_blank" rel="noopener" title="Karina Milei lanzó la candidatura de Bornoroni en Córdoba: &#34;Se define seguir teniendo trabajo o volver a la decadencia del kirchnerismo&#34;">Clarín ↗</a><a href="https://www.infobae.com/politica/2026/12/12/karina-milei-lanzo-a-gabriel-bornoroni-como-candidato-a-gobernador-de-cordoba/" target="_blank" rel="noopener" title="Karina Milei lanzó a Gabriel Bornoroni como candidato a gobernador de Córdoba">Infobae ↗</a><a href="https://www.perfil.com/politica/bornoroni-candidato-de-lla-a-gobernador-de-cordoba-aVzTX5E7H2B5" target="_blank" rel="noopener" title="Karina Milei anunció que Gabriel Bornoroni será el candidato de La Libertad Avanza a gobernador de Córdoba">Perfil ↗</a><a href="https://www.letrap.com.ar/politica/el-minuto-minuto-la-era-javier-milei-n5427597" target="_blank" rel="noopener" title="Karina Milei: &#34;Vamos por la candidatura a gobernador de Córdoba de Gabriel Bornoroni&#34;">Letra P ↗</a><a href="https://www.perfil.com/politica/karina-milei-respalda-a-bornoroni-en-una-cordoba-con-internas-aAPCl9X3VnAc" target="_blank" rel="noopener" title="Karina Milei viaja a una Córdoba con internas para respaldar a su candidato propio rumbo a 2027">Perfil ↗</a><a href="https://www.infobae.com/politica/2026/12/12/karina-milei-desembarca-en-cordoba-para-respaldar-a-bornoroni-en-medio-de-la-disputa-por-la-candidatura-a-gobernador/" target="_blank" rel="noopener" title="Karina Milei desembarca en Córdoba para respaldar a Bornoroni en medio de la disputa por la candidatura a gobernador">Infobae ↗</a>    </div>
+  </article>
+  <article class="panel card ">
+    <div class="card-head">
+      <span class="puesto">2</span>
+      <span class="cobertura"><b>5</b> medios
+        <span class="pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+</span>
+    </div>
+    <h3><a href="https://www.infobae.com/politica/2026/12/12/los-articulos-clave-de-la-ley-malvinas-que-siguen-en-duda-y-podrian-volver-a-encender-la-interna-libertaria/" target="_blank" rel="noopener">Los artículos clave de la Ley Malvinas que siguen en duda y podrían volver a encender la interna libertaria</a></h3>
+<p class="bajada">El proyecto impulsado por Santiago Caputo quedó relegado a las extraordinarias tras una sesión que fracasó por falta de quórum y despertó suspicacias contra Martín Menem. Se debatirá este miércoles junto con la reforma política y la ley de biocombustibles</p>    <div class="chips">
+      <span class="chip"><span class="dot c3"></span>Ambas</span>
+      <span class="chip">Sesión</span>
+<span class="chip proyecto">Defensa de la soberanía nacional</span>    </div>
+    <div class="medios">
+<a href="https://www.infobae.com/politica/2026/12/12/los-articulos-clave-de-la-ley-malvinas-que-siguen-en-duda-y-podrian-volver-a-encender-la-interna-libertaria/" target="_blank" rel="noopener" title="Los artículos clave de la Ley Malvinas que siguen en duda y podrían volver a encender la interna libertaria">Infobae ↗</a><a href="https://www.ambito.com/politica/con-el-presupuesto-reforma-y-malvinas-como-protagonistas-se-viene-una-semana-doble-sesion-n6354873" target="_blank" rel="noopener" title="Con el Presupuesto, Reforma Política y Malvinas como protagonistas, se viene una semana de doble sesión">Ámbito ↗</a><a href="https://www.clarin.com/politica/martin-menem-quiere-asegurar-suspension-paso-siguen-dudas-articulos-clave-ley-malvinas_0_RxKS3VgxE3.html" target="_blank" rel="noopener" title="Martín Menem quiere asegurar la suspensión de las PASO y siguen las dudas sobre artículos clave de la Ley Malvinas">Clarín ↗</a><a href="https://www.lanacion.com.ar/politica/el-oficialismo-convoco-a-una-megasesion-el-miercoles-para-tratar-la-suspension-de-la-paso-e-incluyo-nid11122026/" target="_blank" rel="noopener" title="El oficialismo convocó a una megasesión el miércoles para tratar la suspensión de la PASO e incluyó la ley Malvinas">La Nación ↗</a><a href="https://www.perfil.com/politica/biocombustibles-en-diputados-una-ley-que-divide-a-todos-los-bloques-a7iZB7l2n5R9" target="_blank" rel="noopener" title="Biocombustibles en Diputados: una ley que divide a todos los bloques">Perfil ↗</a>    </div>
+  </article>
+  <article class="panel card ">
+    <div class="card-head">
+      <span class="puesto">3</span>
+      <span class="cobertura"><b>4</b> medios
+        <span class="pips" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+· 5 notas</span>
+    </div>
+    <h3><a href="https://www.perfil.com/politica/diputado-apunto-contra-santiago-caputo-por-la-muerte-de-funcionario-de-pami-en-santa-cruz-aohyN4u9IpsX" target="_blank" rel="noopener">Un diputado apuntó contra Santiago Caputo por la muerte de un funcionario de PAMI en Santa Cruz</a></h3>
+<p class="bajada">Jairo Guzmán pidió que el asesor presidencial brinde explicaciones tras la muerte de Maximiliano Adrián Velázquez Kruger. El funcionario del PAMI de Santa Cruz murió el jueves después de un allanamiento en las oficinas del organismo, tras acusaciones de corrupción. Leer más</p>    <div class="chips">
+      <span class="chip"><span class="dot c1"></span>Diputados</span>
+      <span class="chip">Otro</span>
+    </div>
+    <div class="medios">
+<a href="https://www.perfil.com/politica/diputado-apunto-contra-santiago-caputo-por-la-muerte-de-funcionario-de-pami-en-santa-cruz-aohyN4u9IpsX" target="_blank" rel="noopener" title="Un diputado apuntó contra Santiago Caputo por la muerte de un funcionario de PAMI en Santa Cruz">Perfil ↗</a><a href="https://www.clarin.com/politica/coimas-allanamiento-muerte-dudosa-escandalo-santa-cruz-sacude-gobierno-milei_0_SIwxIgHDds.html" target="_blank" rel="noopener" title="Coimas, un allanamiento y una muerte dudosa: el escándalo en Santa Cruz que sacude al Gobierno de Milei">Clarín ↗</a><a href="https://www.perfil.com/politica/la-interna-libertaria-escala-y-expone-la-pelea-entre-sectores-del-gobierno-en-el-comienzo-del-ano-electoral-aPSwN1I6X9a5" target="_blank" rel="noopener" title="La interna libertaria escala y expone la pelea entre sectores del Gobierno en el comienzo del año electoral">Perfil ↗</a><a href="https://www.lapoliticaonline.com/politica/conmocion-en-la-casa-rosada-un-diputado-de-los-menem-acuso-a-santiago-caputo-por-la-muerte-del-funcionario-del-pami/" target="_blank" rel="noopener" title="Conmoción en la Casa Rosada: Un diputado de los Menem acusó a Santiago Caputo por la muerte del funcionario del Pami">La Política Online ↗</a><a href="https://www.lanacion.com.ar/politica/duro-comunicado-de-la-libertad-avanza-de-santa-cruz-por-la-muerte-de-maximiliano-kruger-nid11122026/" target="_blank" rel="noopener" title="Duro comunicado contra Santiago Caputo de LLA de Santa Cruz por la muerte de Maximiliano Kruger, el funcionario del PAMI">La Nación ↗</a>    </div>
+  </article>
+  <article class="panel card ">
+    <div class="card-head">
+      <span class="puesto">4</span>
+      <span class="cobertura"><b>4</b> medios
+        <span class="pips" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+</span>
+    </div>
+    <h3><a href="https://www.infobae.com/politica/2026/12/12/el-congreso-enfrenta-una-semana-decisiva-los-proyectos-que-ponen-a-prueba-la-fortaleza-del-gobierno/" target="_blank" rel="noopener">El Congreso enfrenta una semana decisiva: los proyectos que ponen a prueba la fortaleza del Gobierno</a></h3>
+<p class="bajada">Con sesiones programadas en ambas Cámaras, el oficialismo enfrenta su examen legislativo más exigente del período extraordinario ya que la unidad no está garantizada en todos los frentes</p>    <div class="chips">
+      <span class="chip"><span class="dot c1"></span>Diputados</span>
+      <span class="chip">Proyecto</span>
+    </div>
+    <div class="medios">
+<a href="https://www.infobae.com/politica/2026/12/12/el-congreso-enfrenta-una-semana-decisiva-los-proyectos-que-ponen-a-prueba-la-fortaleza-del-gobierno/" target="_blank" rel="noopener" title="El Congreso enfrenta una semana decisiva: los proyectos que ponen a prueba la fortaleza del Gobierno">Infobae ↗</a><a href="https://www.pagina12.com.ar/2026/12/13/milei-lleva-al-congreso-los-proyectos-que-seran-pilares-para-pelear-su-reeleccion/" target="_blank" rel="noopener" title="Milei lleva al Congreso los proyectos que serán pilares para pelear su reelección">Página/12 ↗</a><a href="https://www.clarin.com/videos/martin-menem-destaco-reformas-gobierno-congreso-escenario-transformaciones-profundas_3_F3gSZeDPDS.html" target="_blank" rel="noopener" title="Martín Menem destacó las reformas del Gobierno en el Congreso: “Fue escenario de las transformaciones más profundas”">Clarín ↗</a><a href="https://www.a24.com/politica/el-gobierno-acelera-su-agenda-el-congreso-los-proyectos-que-busca-tratar-antes-fin-ano-n1625192" target="_blank" rel="noopener" title="El Gobierno acelera su agenda en el Congreso: los proyectos que busca tratar antes de fin de año">A24 ↗</a>    </div>
+  </article>
+  <article class="panel card ">
+    <div class="card-head">
+      <span class="puesto">5</span>
+      <span class="cobertura"><b>2</b> medios
+        <span class="pips" aria-hidden="true"><i></i><i></i></span>
+· 3 notas</span>
+    </div>
+    <h3><a href="https://www.clarin.com/sociedad/hecho-extrano-sofisticado-escalofriante-jorge-fernandez-diaz-dio-detalles-extrano-episodio-casa-revelo-hackearon-celular_0_AGDMRiObOT.html" target="_blank" rel="noopener">“Un hecho sofisticado y escalofriante”: Jorge Fernández Díaz dio detalles sobre el extraño episodio en su casa y reveló que hackearon su celular</a></h3>
+    <div class="chips">
+      <span class="chip"><span class="dot "></span>Sin determinar</span>
+      <span class="chip">Otro</span>
+    </div>
+    <div class="medios">
+<a href="https://www.clarin.com/sociedad/hecho-extrano-sofisticado-escalofriante-jorge-fernandez-diaz-dio-detalles-extrano-episodio-casa-revelo-hackearon-celular_0_AGDMRiObOT.html" target="_blank" rel="noopener" title="“Un hecho sofisticado y escalofriante”: Jorge Fernández Díaz dio detalles sobre el extraño episodio en su casa y reveló que hackearon su celular">Clarín ↗</a><a href="https://www.perfil.com/politica/jorge-fernandez-diaz-rompio-el-silencio-tras-la-intrusion-en-su-casa-y-denuncio-que-le-hackearon-el-celular-aQ8oR7c9NDfu" target="_blank" rel="noopener" title="Jorge Fernández Díaz rompió el silencio tras la intrusión en su casa y denunció que le hackearon el celular">Perfil ↗</a><a href="https://www.clarin.com/videos/hecho-extrano-sofisticado-escalofriante-jorge-fernandez-diaz-dio-detalles-extrano-episodio-casa-revelo-hackearon-celular_3_PZxoLYe2Ag.html" target="_blank" rel="noopener" title="&#34;Un hecho extraño, sofisticado y escalofriante”: Jorge Fernández Díaz dio detalles sobre el extraño episodio en su casa y reveló que hackearon su celular">Clarín ↗</a>    </div>
+  </article>
+</section>
+
+<h2>Agenda legislativa</h2>
+<section class="agenda">
+  <div class="panel dia">
+    <h4>Martes 15 de diciembre</h4>
+    <div class="ev comision ">
+      <span class="hora">13:00</span>
+      <span class="tit"><span class="dot c1" title="Diputados"></span>
+        <span class="t">Plenario: Comunicaciones e informatica, Finanzas, Legislacion penal</span>
+</span>
+      <div class="det">
+<details><summary>Diputados · Sala 1 - Anexo &#34;A&#34; REUNIÓN CONJUNTA · ver temario</summary>Proyecto de ley de combate contra el juego ilegal. Ver citación · <a href="https://www.hcdn.gob.ar/_ext/parlamentaria.hcdn.gob.ar/comisiones/reuniones/1427/archivo/HHYS908GBKEZV86X.pdf" target="_blank" rel="noopener">citación</a></details>
+      </div>
+    </div>
+    <div class="ev comision ">
+      <span class="hora">14:00</span>
+      <span class="tit"><span class="dot c1" title="Diputados"></span>
+        <span class="t">Plenario: Presupuesto y hacienda, Industria</span>
+</span>
+      <div class="det">
+<details><summary>Diputados · Anexo &#34;C&#34; - 2° piso REUNIÓN CONJUNTA · ver temario</summary>Proyecto de ley mediante el cual se crea el Régimen de Incentivo para Inversiones Relevantes –RIIR–. Ver citación · <a href="https://www.hcdn.gob.ar/_ext/parlamentaria.hcdn.gob.ar/comisiones/reuniones/1425/archivo/BETANZHHDCXTVYC9.pdf" target="_blank" rel="noopener">citación</a></details>
+      </div>
+    </div>
+    <div class="ev comision ">
+      <span class="hora">15:30</span>
+      <span class="tit"><span class="dot c1" title="Diputados"></span>
+        <span class="t">Plenario: Recursos naturales y conservacion del ambiente humano, Presupuesto y hacienda</span>
+</span>
+      <div class="det">
+<details><summary>Diputados · Anexo &#34;C&#34; - 2° piso REUNIÓN CONJUNTA · ver temario</summary>Proyecto de ley sobre Marco Regulatorio del Mercado de Carbono. Ver citación · <a href="https://www.hcdn.gob.ar/_ext/parlamentaria.hcdn.gob.ar/comisiones/reuniones/1424/archivo/63PSVEAM8EDP8VVS.pdf" target="_blank" rel="noopener">citación</a></details>
+      </div>
+    </div>
+    <div class="ev comision ">
+      <span class="hora">16:00</span>
+      <span class="tit"><span class="dot c1" title="Diputados"></span>
+        <span class="t">Bicameral permanente de tramite legislativo - Ley 26122</span>
+</span>
+      <div class="det">
+<details><summary>Diputados · Salón Arturo Illia - Palacio Legislativo · ver temario</summary>TEMAS VARIOS. Decretos de Necesidad y Urgencia N° 62, 366 y 575/2025 y 867/2026. Decretos de Facultades Delegadas relativos a Nomenclatura Común del Mercosur. Rendición de Cuentas Ejercicio período 2026. · <a href="https://www.hcdn.gob.ar/_ext/parlamentaria.hcdn.gob.ar/comisiones/reuniones/1428/archivo/1XV31453Y6Y6AQC1.pdf" target="_blank" rel="noopener">citación</a></details>
+      </div>
+    </div>
+    <div class="ev comision ">
+      <span class="hora">17:00</span>
+      <span class="tit"><span class="dot c1" title="Diputados"></span>
+        <span class="t">Plenario: Legislacion general, Finanzas, Presupuesto y hacienda</span>
+</span>
+      <div class="det">
+<details><summary>Diputados · Anexo &#34;C&#34; - 2° piso - Informativa REUNIÓN CONJUNTA · ver temario</summary>INVITADOS Fueron invitados especialistas a fin de considerar el Proyecto de ley de Competitividad Financiera. Ver citación · <a href="https://www.hcdn.gob.ar/_ext/parlamentaria.hcdn.gob.ar/comisiones/reuniones/1426/archivo/GE28NMFS41YBSGGS.pdf" target="_blank" rel="noopener">citación</a></details>
+      </div>
+    </div>
+  </div>
+  <div class="panel dia">
+    <h4>Miércoles 16 de diciembre</h4>
+    <div class="ev sesion ">
+      <span class="hora">12:00</span>
+      <span class="tit"><span class="dot c1" title="Diputados"></span>
+        <span class="t">Diputados · Sesión especial</span>
+</span>
+      <div class="det">
+A SOLICITUD DEL DIPUTADO GABRIEL BORNORONI Y OTROS DIPUTADOS A fin de considerar el siguiente temario: - Orden del día 698. Reforma Electoral Integral. - Orden del día 514. Ley de Defensa de la Soberanía Nacional…<details><summary>ver temario completo</summary>A SOLICITUD DEL DIPUTADO GABRIEL BORNORONI Y OTROS DIPUTADOS A fin de considerar el siguiente temario: - Orden del día 698. Reforma Electoral Integral. - Orden del día 514. Ley de Defensa de la Soberanía Nacional. Establecimiento. - Orden del día 699. Actividades de elaboración, almacenaje, comercialización, mezcla y autoconsumo de Biocombustibles en el territorio nacional. Regulación.</details>      </div>
+    </div>
+  </div>
+  <div class="panel dia">
+    <h4>Viernes 18 de diciembre</h4>
+    <div class="ev comision ">
+      <span class="hora">10:00</span>
+      <span class="tit"><span class="dot c2" title="Senado"></span>
+        <span class="t">Audiencia pública de la Comisión de Acuerdos</span>
+</span>
+      <div class="det">
+<details><summary>Senado · Salón Azul, Palacio Legislativo · ver temario</summary>Temario: Expte. PE-330/26, Mensaje N° 287/26 que solicita acuerdo para designar vocal de la Cámara Federal de Apelaciones de San Martín, provincia de Buenos Aires, Sala II, al Dr. Germán Manuel Moldes. Expte. PE-331/26, Mensaje N° 288/26 que solicita acuerdo para designar juez del Juzgado Federal de Primera Instancia de Clorinda, provincia de Formosa, al Dr. Ricardo Fabián Rojas. Expte. PE-332/26, Mensaje N° 289/26 que solicita acuerdo para designar vocal de la Cámara Nacional de Apelaciones en lo Criminal y Correccional de la Capital Federal, Vocalía N° 9, al Dr. Gabriel Gonzalo Rey. Expte. PE-333/26, Mensaje N° 290/26 que solicita acuerdo para designar vocal de la Cámara Nacional de Apelaciones del Trabajo de la Capital Federal, Sala X, a la Dra. María Gabriela Alcolumbre. Expte…</details>
+      </div>
+    </div>
+  </div>
+</section>
+<p class="meta" style="margin-top:8px"><span class="dot c1"></span> Diputados &nbsp; <span class="dot c2"></span> Senado &nbsp; <span class="dot c3"></span> Ambas / bicameral</p>
+
+<h2>Volumen</h2>
+<section class="graficos">
+  <div class="panel graf">
+    <h3>Notas sobre el Congreso por día</h3>
+    <div class="nota">Hoy contra los 7 días anteriores · promedio 70</div>
+    <div class="columnas" role="img" aria-label="Notas por día, últimos 8 días">
+      <div class="col  "
+           data-tip="Do 6: 45 notas">
+        <div class="c" style="height: 43.3%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Lu 7: 35 notas">
+        <div class="c" style="height: 33.7%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Ma 8: 51 notas">
+        <div class="c" style="height: 49.0%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Mi 9: 91 notas">
+        <div class="c" style="height: 87.5%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Ju 10: 99 notas">
+        <div class="c" style="height: 95.2%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Vi 11: 104 notas">
+        <div class="c" style="height: 100.0%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Sá 12: 62 notas">
+        <div class="c" style="height: 59.6%"></div>
+      </div>
+      <div class="col hoy "
+           data-tip="Do 13: 46 notas">
+<span class="cap">46</span>        <div class="c" style="height: 44.2%"></div>
+      </div>
+    </div>
+    <div class="ejes"><span class="">Do 6</span><span class="">Lu 7</span><span class="">Ma 8</span><span class="">Mi 9</span><span class="">Ju 10</span><span class="">Vi 11</span><span class="">Sá 12</span><span class="hoy">Hoy</span></div>
+  </div>
+
+  <div class="panel graf">
+    <h3>Notas por medio</h3>
+    <div class="nota">Hoy, con el promedio diario de los 7 días anteriores</div>
+<div class="leyenda"><span><i class="key-bar"></i>Hoy</span><span><i class="key-tick"></i>Promedio 7 días</span></div>    <div class="barras">
+      <span class="lbl" title="Clarín">Clarín</span>
+      <span class="track" data-tip="Clarín: 10 hoy · promedio 6.3">
+        <span class="bar" style="width: 100.0%"></span><span class="v">10</span>
+<span class="tick" style="left: calc(62.9% - 1px)"></span>      </span>
+      <span class="lbl" title="Infobae">Infobae</span>
+      <span class="track" data-tip="Infobae: 7 hoy · promedio 5.6">
+        <span class="bar" style="width: 70.0%"></span><span class="v">7</span>
+<span class="tick" style="left: calc(55.7% - 1px)"></span>      </span>
+      <span class="lbl" title="Perfil">Perfil</span>
+      <span class="track" data-tip="Perfil: 7 hoy · promedio 7.4">
+        <span class="bar" style="width: 70.0%"></span><span class="v">7</span>
+<span class="tick" style="left: calc(74.3% - 1px)"></span>      </span>
+      <span class="lbl" title="La Nación">La Nación</span>
+      <span class="track" data-tip="La Nación: 4 hoy · promedio 4.6">
+        <span class="bar" style="width: 40.0%"></span><span class="v">4</span>
+<span class="tick" style="left: calc(45.7% - 1px)"></span>      </span>
+      <span class="lbl" title="El Cronista">El Cronista</span>
+      <span class="track" data-tip="El Cronista: 4 hoy · promedio 3.4">
+        <span class="bar" style="width: 40.0%"></span><span class="v">4</span>
+<span class="tick" style="left: calc(34.3% - 1px)"></span>      </span>
+      <span class="lbl" title="Ámbito">Ámbito</span>
+      <span class="track" data-tip="Ámbito: 3 hoy · promedio 4.0">
+        <span class="bar" style="width: 30.0%"></span><span class="v">3</span>
+<span class="tick" style="left: calc(40.0% - 1px)"></span>      </span>
+      <span class="lbl" title="Letra P">Letra P</span>
+      <span class="track" data-tip="Letra P: 3 hoy · promedio 2.3">
+        <span class="bar" style="width: 30.0%"></span><span class="v">3</span>
+<span class="tick" style="left: calc(22.9% - 1px)"></span>      </span>
+      <span class="lbl" title="A24">A24</span>
+      <span class="track" data-tip="A24: 2 hoy · promedio 1.3">
+        <span class="bar" style="width: 20.0%"></span><span class="v">2</span>
+<span class="tick" style="left: calc(12.9% - 1px)"></span>      </span>
+      <span class="lbl" title="elDiarioAR">elDiarioAR</span>
+      <span class="track" data-tip="elDiarioAR: 2 hoy · promedio 1.1">
+        <span class="bar" style="width: 20.0%"></span><span class="v">2</span>
+<span class="tick" style="left: calc(11.4% - 1px)"></span>      </span>
+      <span class="lbl" title="C5N">C5N</span>
+      <span class="track" data-tip="C5N: 1 hoy · promedio 1.9">
+        <span class="bar" style="width: 10.0%"></span><span class="v">1</span>
+<span class="tick" style="left: calc(18.6% - 1px)"></span>      </span>
+      <span class="lbl" title="TN">TN</span>
+      <span class="track" data-tip="TN: 1 hoy · promedio 2.7">
+        <span class="bar" style="width: 10.0%"></span><span class="v">1</span>
+<span class="tick" style="left: calc(27.1% - 1px)"></span>      </span>
+      <span class="lbl" title="La Política Online">La Política Online</span>
+      <span class="track" data-tip="La Política Online: 1 hoy · promedio 0.6">
+        <span class="bar" style="width: 10.0%"></span><span class="v">1</span>
+<span class="tick" style="left: calc(5.7% - 1px)"></span>      </span>
+      <span class="lbl" title="Página/12">Página/12</span>
+      <span class="track" data-tip="Página/12: 1 hoy · promedio 3.3">
+        <span class="bar" style="width: 10.0%"></span><span class="v">1</span>
+<span class="tick" style="left: calc(32.9% - 1px)"></span>      </span>
+    </div>
+  </div>
+
+  <div class="panel graf ancho">
+    <h3>Notas por tema</h3>
+    <div class="nota">Los 10 temas con más cobertura · el número entre paréntesis es la cantidad de medios</div>
+    <div class="barras">
+      <span class="lbl" title="Karina Milei lanzó a Gabriel Bornoroni como candidato a gobernador de La Libertad Avanza en Córdoba">1. Karina Milei lanzó a Gabriel Bornoroni como candidato a gobernador de La Libertad Avanza en Córdoba</span>
+      <span class="track" data-tip="Karina Milei lanzó a Gabriel Bornoroni como candidato a gobernador de La Libertad Avanza en Córdoba — 13 notas, 10 medios">
+        <span class="bar" style="width: 100.0%"></span><span class="v">13 (10)</span>
+      </span>
+      <span class="lbl" title="Los artículos clave de la Ley Malvinas que siguen en duda y podrían volver a encender la interna libertaria">2. Los artículos clave de la Ley Malvinas que siguen en duda y podrían volver a encender la interna libertaria</span>
+      <span class="track" data-tip="Los artículos clave de la Ley Malvinas que siguen en duda y podrían volver a encender la interna libertaria — 5 notas, 5 medios">
+        <span class="bar" style="width: 38.5%"></span><span class="v">5 (5)</span>
+      </span>
+      <span class="lbl" title="Un diputado apuntó contra Santiago Caputo por la muerte de un funcionario de PAMI en Santa Cruz">3. Un diputado apuntó contra Santiago Caputo por la muerte de un funcionario de PAMI en Santa Cruz</span>
+      <span class="track" data-tip="Un diputado apuntó contra Santiago Caputo por la muerte de un funcionario de PAMI en Santa Cruz — 5 notas, 4 medios">
+        <span class="bar" style="width: 38.5%"></span><span class="v">5 (4)</span>
+      </span>
+      <span class="lbl" title="El Congreso enfrenta una semana decisiva: los proyectos que ponen a prueba la fortaleza del Gobierno">4. El Congreso enfrenta una semana decisiva: los proyectos que ponen a prueba la fortaleza del Gobierno</span>
+      <span class="track" data-tip="El Congreso enfrenta una semana decisiva: los proyectos que ponen a prueba la fortaleza del Gobierno — 4 notas, 4 medios">
+        <span class="bar" style="width: 30.8%"></span><span class="v">4 (4)</span>
+      </span>
+      <span class="lbl" title="“Un hecho sofisticado y escalofriante”: Jorge Fernández Díaz dio detalles sobre el extraño episodio en su casa y reveló que hackearon su celular">5. “Un hecho sofisticado y escalofriante”: Jorge Fernández Díaz dio detalles sobre el extraño episodio en su casa y reveló que hackearon su celular</span>
+      <span class="track" data-tip="“Un hecho sofisticado y escalofriante”: Jorge Fernández Díaz dio detalles sobre el extraño episodio en su casa y reveló que hackearon su celular — 3 notas, 2 medios">
+        <span class="bar" style="width: 23.1%"></span><span class="v">3 (2)</span>
+      </span>
+      <span class="lbl" title="Bornoroni se sumó a los cánticos contra Llaryora: “Claro que tiene miedo”">6. Bornoroni se sumó a los cánticos contra Llaryora: “Claro que tiene miedo”</span>
+      <span class="track" data-tip="Bornoroni se sumó a los cánticos contra Llaryora: “Claro que tiene miedo” — 2 notas, 2 medios">
+        <span class="bar" style="width: 15.4%"></span><span class="v">2 (2)</span>
+      </span>
+      <span class="lbl" title="Lo que dejó el cierre de listas en Neuquén: un jefe de Gabinete llegaría al Senado, las once colectoras y un viejo conocido">7. Lo que dejó el cierre de listas en Neuquén: un jefe de Gabinete llegaría al Senado, las once colectoras y un viejo conocido</span>
+      <span class="track" data-tip="Lo que dejó el cierre de listas en Neuquén: un jefe de Gabinete llegaría al Senado, las once colectoras y un viejo conocido — 2 notas, 2 medios">
+        <span class="bar" style="width: 15.4%"></span><span class="v">2 (2)</span>
+      </span>
+      <span class="lbl" title="Un doble pliego de condiciones se cierne sobre un proyecto opositor a Milei">8. Un doble pliego de condiciones se cierne sobre un proyecto opositor a Milei</span>
+      <span class="track" data-tip="Un doble pliego de condiciones se cierne sobre un proyecto opositor a Milei — 1 nota, 1 medio">
+        <span class="bar" style="width: 7.7%"></span><span class="v">1 (1)</span>
+      </span>
+      <span class="lbl" title="Operativo primera vuelta: el fantasma del balotaje acelera la interna libertaria y les sube el precio a los aliados">9. Operativo primera vuelta: el fantasma del balotaje acelera la interna libertaria y les sube el precio a los aliados</span>
+      <span class="track" data-tip="Operativo primera vuelta: el fantasma del balotaje acelera la interna libertaria y les sube el precio a los aliados — 1 nota, 1 medio">
+        <span class="bar" style="width: 7.7%"></span><span class="v">1 (1)</span>
+      </span>
+      <span class="lbl" title="Hicieron el homenaje a Mario Roberto Santucho: críticas al Gobierno y a la teoría de los dos demonios">10. Hicieron el homenaje a Mario Roberto Santucho: críticas al Gobierno y a la teoría de los dos demonios</span>
+      <span class="track" data-tip="Hicieron el homenaje a Mario Roberto Santucho: críticas al Gobierno y a la teoría de los dos demonios — 1 nota, 1 medio">
+        <span class="bar" style="width: 7.7%"></span><span class="v">1 (1)</span>
+      </span>
+    </div>
+  </div>
+</section>
+
+<h2>Todas las notas</h2>
+<section class="panel">
+  <div class="filtros">
+    <select id="f-camara" aria-label="Cámara"><option value="">Todas las cámaras</option><option>Diputados</option><option>Senado</option><option>Ambas</option><option>Sin determinar</option></select>
+    <select id="f-tipo" aria-label="Tipo"><option value="">Todos los tipos</option><option>Negociación política</option><option>Otro</option><option>Proyecto</option><option>Sesión</option><option>Veto / DNU</option></select>
+    <select id="f-medio" aria-label="Medio"><option value="">Todos los medios</option><option>A24</option><option>C5N</option><option>Clarín</option><option>El Cronista</option><option>Infobae</option><option>La Nación</option><option>La Política Online</option><option>Letra P</option><option>Perfil</option><option>Página/12</option><option>TN</option><option>elDiarioAR</option><option>Ámbito</option></select>
+    <input id="f-texto" type="search" placeholder="Buscar en títulos…" aria-label="Buscar">
+    <span class="cuenta" id="cuenta"></span>
+  </div>
+  <div class="tabla-wrap">
+  <table id="tabla">
+    <thead><tr><th>Tema</th><th>Hora</th><th>Medio</th><th>Nota</th><th>Cámara</th><th>Tipo</th></tr></thead>
+    <tbody>
+      <tr class="" data-camara="Diputados" data-tipo="Negociación política" data-medio="C5N" data-texto="karina milei lanzó a gabriel bornoroni como candidato a gobernador de la libertad avanza en córdoba  ">
+        <td class="tema-col"><b>1</b> · 10 medios</td>
+        <td class="num">17:23</td>
+        <td>C5N</td>
+        <td><a href="https://www.c5n.com/politica/karina-milei-lanzo-gabriel-bornoroni-como-candidato-gobernador-la-libertad-avanza-cordoba-n256885" target="_blank" rel="noopener">Karina Milei lanzó a Gabriel Bornoroni como candidato a gobernador de La Libertad Avanza en Córdoba</a></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Negociación política" data-medio="Ámbito" data-texto="gabriel bornoroni se lanzó para gobernador de córdoba por la libertad avanza en un acto en el club atenas, el diputado tuvo el respaldo de karina milei y de luis juez. aguardan por una decisión de rodrigo de loredo para armar un frente opositor. ">
+        <td class="tema-col"></td>
+        <td class="num">17:10</td>
+        <td>Ámbito</td>
+        <td><a href="https://www.ambito.com/politica/gabriel-bornoroni-se-lanzo-gobernador-cordoba-la-libertad-avanza-n6355229" target="_blank" rel="noopener">Gabriel Bornoroni se lanzó para gobernador de Córdoba por La Libertad Avanza</a><div class="baj">En un acto en el club Atenas, el diputado tuvo el respaldo de Karina Milei y de Luis Juez. Aguardan por una decisión de Rodrigo de Loredo para armar un frente opositor.</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Negociación política" data-medio="TN" data-texto="karina milei anunció la candidatura de gabriel bornoroni a gobernador de córdoba: “tenemos que estar unidos para sacar al kirchnerismo del país”  ">
+        <td class="tema-col"></td>
+        <td class="num">17:02</td>
+        <td>TN</td>
+        <td><a href="https://tn.com.ar/politica/2026/12/12/karina-milei-anuncio-la-candidatura-de-bornoroni-a-gobernador-de-cordoba-tenemos-que-estar-unidos-para-sacar-al-kirchnerismo/" target="_blank" rel="noopener">Karina Milei anunció la candidatura de Gabriel Bornoroni a gobernador de Córdoba: “Tenemos que estar unidos para sacar al kirchnerismo del país”</a></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Negociación política" data-medio="Letra P" data-texto="gabriel bornoroni ya tiene el aval de karina milei y empieza a construir el proyecto violeta para córdoba  ">
+        <td class="tema-col"></td>
+        <td class="num">16:34</td>
+        <td>Letra P</td>
+        <td><a href="https://www.letrap.com.ar/gabriel-bornoroni-ya-tiene-el-aval-karina-milei-y-empieza-construir-el-proyecto-violeta-cordoba-n5428957" target="_blank" rel="noopener">Gabriel Bornoroni ya tiene el aval de Karina Milei y empieza a construir el proyecto violeta para Córdoba</a></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Negociación política" data-medio="La Nación" data-texto="elecciones 2027: karina milei lanzó a gabriel bornoroni como candidato a gobernador de la libertad avanza en córdoba la hermana del presidente encabezó un acto partidario en esa provincia y postuló al diputado nacional para la gobernación ">
+        <td class="tema-col"></td>
+        <td class="num">16:33</td>
+        <td>La Nación</td>
+        <td><a href="https://www.lanacion.com.ar/politica/elecciones-2027-karina-milei-lanzo-a-gabriel-bornoroni-como-candidato-a-gobernador-de-la-libertad-nid12122026/" target="_blank" rel="noopener">Elecciones 2027: Karina Milei lanzó a Gabriel Bornoroni como candidato a gobernador de La Libertad Avanza en Córdoba</a><div class="baj">La hermana del Presidente encabezó un acto partidario en esa provincia y postuló al diputado nacional para la gobernación</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Negociación política" data-medio="El Cronista" data-texto="karina milei lanzó la candidatura de bornoroni en córdoba y abrió la pelea por la gobernación con llaryora la titular de la libertad avanza confirmó que el diputado nacional competirá por la gobernación en 2027. en un acto ante más de 3500 personas, el legislador cuestionó la política impositiva provincial y anticipó qué tributo eliminaría en caso de llegar al poder. ">
+        <td class="tema-col"></td>
+        <td class="num">16:30</td>
+        <td>El Cronista</td>
+        <td><a href="https://www.cronista.com/economia-politica/karina-milei-lanzo-la-candidatura-de-bornoroni-en-cordoba-y-abrio-la-pelea-por-la-gobernacion-con-llaryora/" target="_blank" rel="noopener">Karina Milei lanzó la candidatura de Bornoroni en Córdoba y abrió la pelea por la gobernación con Llaryora</a><div class="baj">La titular de La Libertad Avanza confirmó que el diputado nacional competirá por la gobernación en 2027. En un acto ante más de 3500 personas, el legislador cuestionó la política impositiva provincial y anticipó qué tributo eliminaría en caso de llegar al poder.</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Negociación política" data-medio="A24" data-texto="karina milei confirmó a gabriel bornoroni como candidato a gobernador de córdoba por la libertad avanza  ">
+        <td class="tema-col"></td>
+        <td class="num">16:20</td>
+        <td>A24</td>
+        <td><a href="https://www.a24.com/politica/karina-milei-confirmo-gabriel-bornoroni-como-candidato-gobernador-cordoba-la-libertad-avanza-n1625238" target="_blank" rel="noopener">Karina Milei confirmó a Gabriel Bornoroni como candidato a gobernador de Córdoba por La Libertad Avanza</a></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Negociación política" data-medio="Clarín" data-texto="karina milei lanzó la candidatura de bornoroni en córdoba: &#34;se define seguir teniendo trabajo o volver a la decadencia del kirchnerismo&#34; la secretaria general de presidencia participó de un acto oficial de la libertad avanza en el estadio atenas junto con martín menem y el senador luis juez. los libertarios llamaron a &#34;pintar de violeta las provincias&#34;. ">
+        <td class="tema-col"></td>
+        <td class="num">15:59</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/politica/karina-milei-lanzo-candidatura-gabriel-bornoroni-cordoba-define-seguir-trabajo-volver-decadencia-kirchnerismo_0_nni9C8M8jm.html" target="_blank" rel="noopener">Karina Milei lanzó la candidatura de Bornoroni en Córdoba: &#34;Se define seguir teniendo trabajo o volver a la decadencia del kirchnerismo&#34;</a><div class="baj">La secretaria general de Presidencia participó de un acto oficial de La Libertad Avanza en el Estadio Atenas junto con Martín Menem y el senador Luis Juez. Los libertarios llamaron a &#34;pintar de violeta las provincias&#34;.</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Negociación política" data-medio="Infobae" data-texto="karina milei lanzó a gabriel bornoroni como candidato a gobernador de córdoba ante militantes y aliados, la funcionaria nacional promovió al jefe del bloque oficialista en diputados como aspirante a suceder al peronismo. del acto también participó luis juez, otro de los que aspira a competir por la gobernación ">
+        <td class="tema-col"></td>
+        <td class="num">15:42</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/12/12/karina-milei-lanzo-a-gabriel-bornoroni-como-candidato-a-gobernador-de-cordoba/" target="_blank" rel="noopener">Karina Milei lanzó a Gabriel Bornoroni como candidato a gobernador de Córdoba</a><div class="baj">Ante militantes y aliados, la funcionaria nacional promovió al jefe del bloque oficialista en Diputados como aspirante a suceder al peronismo. Del acto también participó Luis Juez, otro de los que aspira a competir por la Gobernación</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Negociación política" data-medio="Perfil" data-texto="karina milei anunció que gabriel bornoroni será el candidato de la libertad avanza a gobernador de córdoba la secretaria general de la presidencia lo confirmó en un acto partidario. córdoba se suma a tucumán, donde el oficialismo ya lanzó a lisandro catalán. leer más ">
+        <td class="tema-col"></td>
+        <td class="num">15:38</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/bornoroni-candidato-de-lla-a-gobernador-de-cordoba-aVzTX5E7H2B5" target="_blank" rel="noopener">Karina Milei anunció que Gabriel Bornoroni será el candidato de La Libertad Avanza a gobernador de Córdoba</a><div class="baj">La secretaria general de la Presidencia lo confirmó en un acto partidario. Córdoba se suma a Tucumán, donde el oficialismo ya lanzó a Lisandro Catalán. Leer más</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Negociación política" data-medio="Letra P" data-texto="karina milei: &#34;vamos por la candidatura a gobernador de córdoba de gabriel bornoroni&#34;  ">
+        <td class="tema-col"></td>
+        <td class="num">15:20</td>
+        <td>Letra P</td>
+        <td><a href="https://www.letrap.com.ar/politica/el-minuto-minuto-la-era-javier-milei-n5427597" target="_blank" rel="noopener">Karina Milei: &#34;Vamos por la candidatura a gobernador de Córdoba de Gabriel Bornoroni&#34;</a></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Negociación política" data-medio="Perfil" data-texto="karina milei viaja a una córdoba con internas para respaldar a su candidato propio rumbo a 2027 junto a martín menem, la secretaria general de la presidencia participa del acto en el estadio atenas con gabriel bornoroni como anfitrión. la puesta en escena llega tras el repliegue libertario en neuquén y con la oposición cordobesa fracturada. leer más ">
+        <td class="tema-col"></td>
+        <td class="num">13:12</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/karina-milei-respalda-a-bornoroni-en-una-cordoba-con-internas-aAPCl9X3VnAc" target="_blank" rel="noopener">Karina Milei viaja a una Córdoba con internas para respaldar a su candidato propio rumbo a 2027</a><div class="baj">Junto a Martín Menem, la secretaria general de la Presidencia participa del acto en el estadio Atenas con Gabriel Bornoroni como anfitrión. La puesta en escena llega tras el repliegue libertario en Neuquén y con la oposición cordobesa fracturada. Leer más</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Negociación política" data-medio="Infobae" data-texto="karina milei desembarca en córdoba para respaldar a bornoroni en medio de la disputa por la candidatura a gobernador la secretaria general de la presidencia participará junto a martín menem del cierre de año de la libertad avanza, mientras persisten las diferencias con luis juez y rodrigo de loredo por el armado opositor ">
+        <td class="tema-col"></td>
+        <td class="num">02:06</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/12/12/karina-milei-desembarca-en-cordoba-para-respaldar-a-bornoroni-en-medio-de-la-disputa-por-la-candidatura-a-gobernador/" target="_blank" rel="noopener">Karina Milei desembarca en Córdoba para respaldar a Bornoroni en medio de la disputa por la candidatura a gobernador</a><div class="baj">La secretaria general de la Presidencia participará junto a Martín Menem del cierre de año de La Libertad Avanza, mientras persisten las diferencias con Luis Juez y Rodrigo de Loredo por el armado opositor</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Ambas" data-tipo="Sesión" data-medio="Infobae" data-texto="los artículos clave de la ley malvinas que siguen en duda y podrían volver a encender la interna libertaria el proyecto impulsado por santiago caputo quedó relegado a las extraordinarias tras una sesión que fracasó por falta de quórum y despertó suspicacias contra martín menem. se debatirá este miércoles junto con la reforma política y la ley de biocombustibles defensa de la soberanía nacional">
+        <td class="tema-col"><b>2</b> · 5 medios<br>Defensa de la soberanía nacional</td>
+        <td class="num">02:07</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/12/12/los-articulos-clave-de-la-ley-malvinas-que-siguen-en-duda-y-podrian-volver-a-encender-la-interna-libertaria/" target="_blank" rel="noopener">Los artículos clave de la Ley Malvinas que siguen en duda y podrían volver a encender la interna libertaria</a><div class="baj">El proyecto impulsado por Santiago Caputo quedó relegado a las extraordinarias tras una sesión que fracasó por falta de quórum y despertó suspicacias contra Martín Menem. Se debatirá este miércoles junto con la reforma política y la ley de biocombustibles</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Sesión" data-medio="Ámbito" data-texto="con el presupuesto, reforma política y malvinas como protagonistas, se viene una semana de doble sesión tanto diputados como senadores tienen previsto sesionar esta semana, para avanzar con los temas habilitados a tratar por el presidente javier milei. pese a las presiones del asesor santiago caputo, se demoraría la sanción de la ley de defensa de la soberanía nacional. defensa de la soberanía nacional">
+        <td class="tema-col"></td>
+        <td class="num">00:00</td>
+        <td>Ámbito</td>
+        <td><a href="https://www.ambito.com/politica/con-el-presupuesto-reforma-y-malvinas-como-protagonistas-se-viene-una-semana-doble-sesion-n6354873" target="_blank" rel="noopener">Con el Presupuesto, Reforma Política y Malvinas como protagonistas, se viene una semana de doble sesión</a><div class="baj">Tanto Diputados como senadores tienen previsto sesionar esta semana, para avanzar con los temas habilitados a tratar por el presidente Javier Milei. Pese a las presiones del asesor Santiago Caputo, se demoraría la sanción de la ley de Defensa de la soberanía nacional.</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Sesión" data-medio="Clarín" data-texto="martín menem quiere asegurar la suspensión de las paso y siguen las dudas sobre artículos clave de la ley malvinas  defensa de la soberanía nacional">
+        <td class="tema-col"></td>
+        <td class="num">13:59</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/politica/martin-menem-quiere-asegurar-suspension-paso-siguen-dudas-articulos-clave-ley-malvinas_0_RxKS3VgxE3.html" target="_blank" rel="noopener">Martín Menem quiere asegurar la suspensión de las PASO y siguen las dudas sobre artículos clave de la Ley Malvinas</a></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Sesión" data-medio="La Nación" data-texto="el oficialismo convocó a una megasesión el miércoles para tratar la suspensión de la paso e incluyó la ley malvinas el temario contempla el nuevo régimen de biocombustibles; al igual que la reforma electoral ya cuenta con media sanción en el senado; el panorama más complejo se presenta con el proyecto de defensa de la soberanía nacional defensa de la soberanía nacional">
+        <td class="tema-col"></td>
+        <td class="num">04:06</td>
+        <td>La Nación</td>
+        <td><a href="https://www.lanacion.com.ar/politica/el-oficialismo-convoco-a-una-megasesion-el-miercoles-para-tratar-la-suspension-de-la-paso-e-incluyo-nid11122026/" target="_blank" rel="noopener">El oficialismo convocó a una megasesión el miércoles para tratar la suspensión de la PASO e incluyó la ley Malvinas</a><div class="baj">El temario contempla el nuevo régimen de biocombustibles; al igual que la reforma electoral ya cuenta con media sanción en el Senado; el panorama más complejo se presenta con el proyecto de Defensa de la Soberanía Nacional</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Sesión" data-medio="Perfil" data-texto="biocombustibles en diputados: una ley que divide a todos los bloques leer más defensa de la soberanía nacional">
+        <td class="tema-col"></td>
+        <td class="num">03:45</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/biocombustibles-en-diputados-una-ley-que-divide-a-todos-los-bloques-a7iZB7l2n5R9" target="_blank" rel="noopener">Biocombustibles en Diputados: una ley que divide a todos los bloques</a><div class="baj">Leer más</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Otro" data-medio="Perfil" data-texto="un diputado apuntó contra santiago caputo por la muerte de un funcionario de pami en santa cruz jairo guzmán pidió que el asesor presidencial brinde explicaciones tras la muerte de maximiliano adrián velázquez kruger. el funcionario del pami de santa cruz murió el jueves después de un allanamiento en las oficinas del organismo, tras acusaciones de corrupción. leer más ">
+        <td class="tema-col"><b>3</b> · 4 medios</td>
+        <td class="num">09:03</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/diputado-apunto-contra-santiago-caputo-por-la-muerte-de-funcionario-de-pami-en-santa-cruz-aohyN4u9IpsX" target="_blank" rel="noopener">Un diputado apuntó contra Santiago Caputo por la muerte de un funcionario de PAMI en Santa Cruz</a><div class="baj">Jairo Guzmán pidió que el asesor presidencial brinde explicaciones tras la muerte de Maximiliano Adrián Velázquez Kruger. El funcionario del PAMI de Santa Cruz murió el jueves después de un allanamiento en las oficinas del organismo, tras acusaciones de corrupción. Leer más</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Otro" data-medio="Clarín" data-texto="coimas, un allanamiento y una muerte dudosa: el escándalo en santa cruz que sacude al gobierno de milei un libertario acusado de pedir sobornos en el pami apareció muerto tras caer de un sexto piso. el diputado oficialista jairo guzman apuntó contra santiago caputo. ">
+        <td class="tema-col"></td>
+        <td class="num">16:35</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/politica/coimas-allanamiento-muerte-dudosa-escandalo-santa-cruz-sacude-gobierno-milei_0_SIwxIgHDds.html" target="_blank" rel="noopener">Coimas, un allanamiento y una muerte dudosa: el escándalo en Santa Cruz que sacude al Gobierno de Milei</a><div class="baj">Un libertario acusado de pedir sobornos en el PAMI apareció muerto tras caer de un sexto piso. El diputado oficialista Jairo Guzman apuntó contra Santiago Caputo.</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Otro" data-medio="Perfil" data-texto="la interna libertaria escala y expone la pelea entre sectores del gobierno en el comienzo del año electoral el diputado santacruceño jairo guzmán acusó al asesor presidencial santiago caputo de interferir en el armado territorial de la secretaria general y lo responsabilizó políticamente por decisiones vinculadas al pami. el episodio se suma a los cruces por las juventudes, las listas y el manejo de… ">
+        <td class="tema-col"></td>
+        <td class="num">15:40</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/la-interna-libertaria-escala-y-expone-la-pelea-entre-sectores-del-gobierno-en-el-comienzo-del-ano-electoral-aPSwN1I6X9a5" target="_blank" rel="noopener">La interna libertaria escala y expone la pelea entre sectores del Gobierno en el comienzo del año electoral</a><div class="baj">El diputado santacruceño Jairo Guzmán acusó al asesor presidencial Santiago Caputo de interferir en el armado territorial de la secretaria general y lo responsabilizó políticamente por decisiones vinculadas al PAMI. El episodio se suma a los cruces por las juventudes, las listas y el manejo de…</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Otro" data-medio="La Política Online" data-texto="conmoción en la casa rosada: un diputado de los menem acusó a santiago caputo por la muerte del funcionario del pami &#34;santiago caputo debe dar explicaciones&#34;, dijo jairo guzmán, armador de los menem en santa cruz. &#34;la interna pasó a otro nivel y ya no tiene vuelta atrás&#34;, afirmó a lpo un dirigente de las fuerzas del cielo. ">
+        <td class="tema-col"></td>
+        <td class="num">15:00</td>
+        <td>La Política Online</td>
+        <td><a href="https://www.lapoliticaonline.com/politica/conmocion-en-la-casa-rosada-un-diputado-de-los-menem-acuso-a-santiago-caputo-por-la-muerte-del-funcionario-del-pami/" target="_blank" rel="noopener">Conmoción en la Casa Rosada: Un diputado de los Menem acusó a Santiago Caputo por la muerte del funcionario del Pami</a><div class="baj">&#34;Santiago Caputo debe dar explicaciones&#34;, dijo Jairo Guzmán, armador de los Menem en Santa Cruz. &#34;La interna pasó a otro nivel y ya no tiene vuelta atrás&#34;, afirmó a LPO un dirigente de Las Fuerzas del Cielo.</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Otro" data-medio="La Nación" data-texto="duro comunicado contra santiago caputo de lla de santa cruz por la muerte de maximiliano kruger, el funcionario del pami firmado por el diputado jairo guzmán, asegura que sus denuncias no habían sido tomadas en cuenta por el pami central; acusa al asesor presidencial de favorecer a la responsable de las acusaciones contra el joven ">
+        <td class="tema-col"></td>
+        <td class="num">03:44</td>
+        <td>La Nación</td>
+        <td><a href="https://www.lanacion.com.ar/politica/duro-comunicado-de-la-libertad-avanza-de-santa-cruz-por-la-muerte-de-maximiliano-kruger-nid11122026/" target="_blank" rel="noopener">Duro comunicado contra Santiago Caputo de LLA de Santa Cruz por la muerte de Maximiliano Kruger, el funcionario del PAMI</a><div class="baj">Firmado por el diputado Jairo Guzmán, asegura que sus denuncias no habían sido tomadas en cuenta por el PAMI Central; acusa al asesor presidencial de favorecer a la responsable de las acusaciones contra el joven</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Proyecto" data-medio="Infobae" data-texto="el congreso enfrenta una semana decisiva: los proyectos que ponen a prueba la fortaleza del gobierno con sesiones programadas en ambas cámaras, el oficialismo enfrenta su examen legislativo más exigente del período extraordinario ya que la unidad no está garantizada en todos los frentes ">
+        <td class="tema-col"><b>4</b> · 4 medios</td>
+        <td class="num">02:06</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/12/12/el-congreso-enfrenta-una-semana-decisiva-los-proyectos-que-ponen-a-prueba-la-fortaleza-del-gobierno/" target="_blank" rel="noopener">El Congreso enfrenta una semana decisiva: los proyectos que ponen a prueba la fortaleza del Gobierno</a><div class="baj">Con sesiones programadas en ambas Cámaras, el oficialismo enfrenta su examen legislativo más exigente del período extraordinario ya que la unidad no está garantizada en todos los frentes</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Proyecto" data-medio="Página/12" data-texto="milei lleva al congreso los proyectos que serán pilares para pelear su reelección  ">
+        <td class="tema-col"></td>
+        <td class="num">00:22</td>
+        <td>Página/12</td>
+        <td><a href="https://www.pagina12.com.ar/2026/12/13/milei-lleva-al-congreso-los-proyectos-que-seran-pilares-para-pelear-su-reeleccion/" target="_blank" rel="noopener">Milei lleva al Congreso los proyectos que serán pilares para pelear su reelección</a></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Proyecto" data-medio="Clarín" data-texto="martín menem destacó las reformas del gobierno en el congreso: “fue escenario de las transformaciones más profundas”  ">
+        <td class="tema-col"></td>
+        <td class="num">16:12</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/videos/martin-menem-destaco-reformas-gobierno-congreso-escenario-transformaciones-profundas_3_F3gSZeDPDS.html" target="_blank" rel="noopener">Martín Menem destacó las reformas del Gobierno en el Congreso: “Fue escenario de las transformaciones más profundas”</a></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Proyecto" data-medio="A24" data-texto="el gobierno acelera su agenda en el congreso: los proyectos que busca tratar antes de fin de año  ">
+        <td class="tema-col"></td>
+        <td class="num">11:31</td>
+        <td>A24</td>
+        <td><a href="https://www.a24.com/politica/el-gobierno-acelera-su-agenda-el-congreso-los-proyectos-que-busca-tratar-antes-fin-ano-n1625192" target="_blank" rel="noopener">El Gobierno acelera su agenda en el Congreso: los proyectos que busca tratar antes de fin de año</a></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Otro" data-medio="Clarín" data-texto="“un hecho sofisticado y escalofriante”: jorge fernández díaz dio detalles sobre el extraño episodio en su casa y reveló que hackearon su celular  ">
+        <td class="tema-col"><b>5</b> · 2 medios</td>
+        <td class="num">13:13</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/sociedad/hecho-extrano-sofisticado-escalofriante-jorge-fernandez-diaz-dio-detalles-extrano-episodio-casa-revelo-hackearon-celular_0_AGDMRiObOT.html" target="_blank" rel="noopener">“Un hecho sofisticado y escalofriante”: Jorge Fernández Díaz dio detalles sobre el extraño episodio en su casa y reveló que hackearon su celular</a></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="" data-camara="Sin determinar" data-tipo="Otro" data-medio="Perfil" data-texto="jorge fernández díaz rompió el silencio tras la intrusión en su casa y denunció que le hackearon el celular el periodista habló por primera sobre el ingreso de desconocidos a su departamento el sábado pasado. además, reveló que el jueves publicaron fotos de su edificio en x y que el viernes intervinieron su teléfono mientras escribía su columna. leer más ">
+        <td class="tema-col"></td>
+        <td class="num">13:32</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/jorge-fernandez-diaz-rompio-el-silencio-tras-la-intrusion-en-su-casa-y-denuncio-que-le-hackearon-el-celular-aQ8oR7c9NDfu" target="_blank" rel="noopener">Jorge Fernández Díaz rompió el silencio tras la intrusión en su casa y denunció que le hackearon el celular</a><div class="baj">El periodista habló por primera sobre el ingreso de desconocidos a su departamento el sábado pasado. Además, reveló que el jueves publicaron fotos de su edificio en X y que el viernes intervinieron su teléfono mientras escribía su columna. Leer más</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="" data-camara="Sin determinar" data-tipo="Otro" data-medio="Clarín" data-texto="&#34;un hecho extraño, sofisticado y escalofriante”: jorge fernández díaz dio detalles sobre el extraño episodio en su casa y reveló que hackearon su celular  ">
+        <td class="tema-col"></td>
+        <td class="num">13:05</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/videos/hecho-extrano-sofisticado-escalofriante-jorge-fernandez-diaz-dio-detalles-extrano-episodio-casa-revelo-hackearon-celular_3_PZxoLYe2Ag.html" target="_blank" rel="noopener">&#34;Un hecho extraño, sofisticado y escalofriante”: Jorge Fernández Díaz dio detalles sobre el extraño episodio en su casa y reveló que hackearon su celular</a></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Otro" data-medio="Clarín" data-texto="bornoroni se sumó a los cánticos contra llaryora: “claro que tiene miedo”  ">
+        <td class="tema-col"><b>6</b> · 2 medios</td>
+        <td class="num">14:15</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/videos/bornoroni-sumo-canticos-llaryora-claro-miedo_3_uDCIDVe56K.html" target="_blank" rel="noopener">Bornoroni se sumó a los cánticos contra Llaryora: “Claro que tiene miedo”</a></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="" data-camara="Sin determinar" data-tipo="Otro" data-medio="Letra P" data-texto="córdoba para tres: llaryora, bornoroni y de loredo  ">
+        <td class="tema-col"></td>
+        <td class="num">00:00</td>
+        <td>Letra P</td>
+        <td><a href="https://www.letrap.com.ar/politica/cordoba-tres-llaryora-bornoroni-y-loredo-n5428955" target="_blank" rel="noopener">Córdoba para tres: Llaryora, Bornoroni y De Loredo</a></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Proyecto" data-medio="Clarín" data-texto="lo que dejó el cierre de listas en neuquén: un jefe de gabinete llegaría al senado, las once colectoras y un viejo conocido rolando figueroa va por la reelección, con su senadora nacional como compañera de fórmula. la libertad avanza se presenta solo con boleta corta y el peronismo va dividido. también resalta la ausencia del movimiento popular neuquino después de 65 años. ">
+        <td class="tema-col"><b>7</b> · 2 medios</td>
+        <td class="num">16:06</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/politica/dejo-cierre-listas-neuquen-concejal-puede-llegar-senado-once-colectoras-viejo-conocido_0_vWfyUC1xFe.html" target="_blank" rel="noopener">Lo que dejó el cierre de listas en Neuquén: un jefe de Gabinete llegaría al Senado, las once colectoras y un viejo conocido</a><div class="baj">Rolando Figueroa va por la reelección, con su senadora nacional como compañera de fórmula. La Libertad Avanza se presenta solo con boleta corta y el peronismo va dividido. También resalta la ausencia del Movimiento Popular Neuquino después de 65 años.</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="" data-camara="Senado" data-tipo="Proyecto" data-medio="Infobae" data-texto="rolando figueroa presentó su lista de candidatos para la reelección en neuquén y sorprendió a su vice: “ni siquiera lo sabe” se trata de julieta corroza, actual senadora nacional, quien se enteró durante la conferencia de prensa que compartirá la fórmula electoral con el mandatario neuquino en los comicios del próximo 14 de febrero ">
+        <td class="tema-col"></td>
+        <td class="num">11:47</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/12/12/rolando-figueroa-presento-su-lista-de-candidatos-para-la-reeleccion-en-neuquen-y-sorprendio-a-su-vice-ni-siquiera-lo-sabe/" target="_blank" rel="noopener">Rolando Figueroa presentó su lista de candidatos para la reelección en Neuquén y sorprendió a su vice: “Ni siquiera lo sabe”</a><div class="baj">Se trata de Julieta Corroza, actual senadora nacional, quien se enteró durante la conferencia de prensa que compartirá la fórmula electoral con el mandatario neuquino en los comicios del próximo 14 de febrero</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Proyecto" data-medio="elDiarioAR" data-texto="un doble pliego de condiciones se cierne sobre un proyecto opositor a milei el sistema de poder reacciona a la hipótesis de una derrota del ultraderechista. escarmientos del duopolio periodístico ante esbozos de desobecediencia del sendero marcado. la agenda de la &#34;proscripción&#34; de cristina y el juego del pragmatismo y el principismo. kicillof, entre tácticas electorales e… ">
+        <td class="tema-col"><b>8</b> · 1 medio</td>
+        <td class="num">00:01</td>
+        <td>elDiarioAR</td>
+        <td><a href="https://www.eldiarioar.com/opinion/doble-pliego-condiciones-cierne-proyecto-opositor-milei_129_13732622.html" target="_blank" rel="noopener">Un doble pliego de condiciones se cierne sobre un proyecto opositor a Milei</a><div class="baj">El sistema de poder reacciona a la hipótesis de una derrota del ultraderechista. Escarmientos del duopolio periodístico ante esbozos de desobecediencia del sendero marcado. La agenda de la &#34;proscripción&#34; de Cristina y el juego del pragmatismo y el principismo. Kicillof, entre tácticas electorales e…</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Negociación política" data-medio="Ámbito" data-texto="operativo primera vuelta: el fantasma del balotaje acelera la interna libertaria y les sube el precio a los aliados la necesidad de javier milei de concentrar el voto de centroderecha revaloriza a mauricio macri. la pulseada entre patricia bullrich y martín menem por la vicepresidencia y los gobernadores que se anotan en la pelea. las rispideces entre los primos macri por el control de la ciudad. el peronismo… ">
+        <td class="tema-col"><b>9</b> · 1 medio</td>
+        <td class="num">00:00</td>
+        <td>Ámbito</td>
+        <td><a href="https://www.ambito.com/politica/operativo-primera-vuelta-el-fantasma-del-balotaje-acelera-la-interna-libertaria-y-les-sube-el-precio-los-aliados-n6355015" target="_blank" rel="noopener">Operativo primera vuelta: el fantasma del balotaje acelera la interna libertaria y les sube el precio a los aliados</a><div class="baj">La necesidad de Javier Milei de concentrar el voto de centroderecha revaloriza a Mauricio Macri. La pulseada entre Patricia Bullrich y Martín Menem por la vicepresidencia y los gobernadores que se anotan en la pelea. Las rispideces entre los primos Macri por el control de la Ciudad. El peronismo…</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Otro" data-medio="Perfil" data-texto="hicieron el homenaje a mario roberto santucho: críticas al gobierno y a la teoría de los dos demonios con denuncias judiciales de por medio, más de medio millar de personas se congregaron frente a la sede de ate capital. hablaron myriam bregman, los hijos del fundador del prt-erp, ana y mario santucho, y los históricos dirigentes marxistas pedro cazes camarero y daniel de santis. leer más ">
+        <td class="tema-col"><b>10</b> · 1 medio</td>
+        <td class="num">21:41</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/hicieron-homenaje-mario-roberto-santucho-criticas-gobierno-teoria-dos-demonios-aABnX9u5wYeV" target="_blank" rel="noopener">Hicieron el homenaje a Mario Roberto Santucho: críticas al Gobierno y a la teoría de los dos demonios</a><div class="baj">Con denuncias judiciales de por medio, más de medio millar de personas se congregaron frente a la sede de ATE Capital. Hablaron Myriam Bregman, los hijos del fundador del PRT-ERP, Ana y Mario Santucho, y los históricos dirigentes marxistas Pedro Cazes Camarero y Daniel De Santis. Leer más</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Sesión" data-medio="elDiarioAR" data-texto="expresidentes y legisladores de la región le piden a la onu que se pronuncie por los derechos políticos de cristina fernández la firman rafael correa, evo morales, estela de carlotto y buena parte de los bloques peronistas del congreso. axel kicillof y sergio massa no aparecen en la lista. el comité de derechos humanos no volvería a sesionar hasta marzo. más de cien expresidentes, legisladores, juristas y referentes de… ">
+        <td class="tema-col"><b>11</b> · 1 medio</td>
+        <td class="num">19:25</td>
+        <td>elDiarioAR</td>
+        <td><a href="https://www.eldiarioar.com/politica/expresidentes-legisladores-region-le-piden-onu-pronuncie-derechos-politicos-cristina-fernandez_1_13732601.html" target="_blank" rel="noopener">Expresidentes y legisladores de la región le piden a la ONU que se pronuncie por los derechos políticos de Cristina Fernández</a><div class="baj">La firman Rafael Correa, Evo Morales, Estela de Carlotto y buena parte de los bloques peronistas del Congreso. Axel Kicillof y Sergio Massa no aparecen en la lista. El Comité de Derechos Humanos no volvería a sesionar hasta marzo. Más de cien expresidentes, legisladores, juristas y referentes de…</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Otro" data-medio="Clarín" data-texto="diputados y dirigentes latinoamericanos apoyan con una carta el reclamo de cristina kirchner a la onu: por qué no firmaron kicillof, ni massa la condena a seis años de prisión por corrupción en la causa vialidad contra la expresidenta fue ratificada por la corte suprema de justicia tras dieciocho años de trámites judiciales. en la sentencia le prohíben volver a ejercer cargos públicos. un comité de naciones unidas ya había dejado pasar… ">
+        <td class="tema-col"><b>12</b> · 1 medio</td>
+        <td class="num">18:37</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/politica/diputados-dirigentes-latinoamericanos-apoyan-cristina-kirchner-reclamo-onu-firmaron-kicillof-massa_0_a1alpnyZau.html" target="_blank" rel="noopener">Diputados y dirigentes latinoamericanos apoyan con una carta el reclamo de Cristina Kirchner a la ONU: por qué no firmaron Kicillof, ni Massa</a><div class="baj">La condena a seis años de prisión por corrupción en la causa Vialidad contra la expresidenta fue ratificada por la Corte Suprema de Justicia tras dieciocho años de trámites judiciales. En la sentencia le prohíben volver a ejercer cargos públicos. Un comité de Naciones Unidas ya había dejado pasar…</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Sesión" data-medio="El Cronista" data-texto="la junta electoral central tumba los 35 recursos de vox contra el voto exterior y ordena proclamar a los diputados el órgano también desestimó las impugnaciones sobre melilla, lo que despeja la constitución de las cortes el próximo 23 de diciembre. ">
+        <td class="tema-col"><b>13</b> · 1 medio</td>
+        <td class="num">13:30</td>
+        <td>El Cronista</td>
+        <td><a href="https://www.cronista.com/espana/politica-es/la-junta-electoral-central-tumba-los-35-recursos-de-vox-contra-el-voto-exterior-y-ordena-proclamar-a-los-diputados/" target="_blank" rel="noopener">La Junta Electoral Central tumba los 35 recursos de Vox contra el voto exterior y ordena proclamar a los diputados</a><div class="baj">El órgano también desestimó las impugnaciones sobre Melilla, lo que despeja la constitución de las Cortes el próximo 23 de diciembre.</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Negociación política" data-medio="El Cronista" data-texto="la guerra por las lapiceras: intendentes en rebelión, un desplante libertario y el fantasma de 2019 los jefes comunales presionan por las reelecciones y massa tiene la llave para destrabar el debate. el malestar de santilli tras el congreso libertario en pilar, la disputa entre sebastián pareja y las fuerzas del cielo y las dudas amarillas frente a un eventual acuerdo electoral con milei ">
+        <td class="tema-col"><b>14</b> · 1 medio</td>
+        <td class="num">11:33</td>
+        <td>El Cronista</td>
+        <td><a href="https://www.cronista.com/columnistas/la-guerra-por-las-lapiceras-intendentes-en-rebelion-un-desplante-libertario-y-las-dudas-de-macri/" target="_blank" rel="noopener">La guerra por las lapiceras: intendentes en rebelión, un desplante libertario y el fantasma de 2019</a><div class="baj">Los jefes comunales presionan por las reelecciones y Massa tiene la llave para destrabar el debate. El malestar de Santilli tras el congreso libertario en Pilar, la disputa entre Sebastián Pareja y Las Fuerzas del Cielo y las dudas amarillas frente a un eventual acuerdo electoral con Milei</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Sesión" data-medio="El Cronista" data-texto="congreso 2026: el “nido de ratas” le sancionó a milei el 55% de sus leyes, la mayor proporción desde 2003 con el bloque más chico de un tercer año de gobierno, el oficialismo logró que 24 de las 44 leyes sancionadas salieran del ejecutivo. ahora va por el presupuesto 2027 y las paso. presupuesto 2027">
+        <td class="tema-col"><b>15</b> · 1 medio<br>Presupuesto 2027</td>
+        <td class="num">11:11</td>
+        <td>El Cronista</td>
+        <td><a href="https://www.cronista.com/economia-politica/congreso-2026-el-nido-de-ratas-le-sanciono-a-milei-el-55-de-sus-leyes-la-mayor-proporcion-desde-2003/" target="_blank" rel="noopener">Congreso 2026: el “nido de ratas” le sancionó a Milei el 55% de sus leyes, la mayor proporción desde 2003</a><div class="baj">Con el bloque más chico de un tercer año de gobierno, el oficialismo logró que 24 de las 44 leyes sancionadas salieran del Ejecutivo. Ahora va por el Presupuesto 2027 y las PASO.</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Otro" data-medio="La Nación" data-texto="nuevo mensaje del diputado español enrique santiago tras haber sido deportado de la argentina el legislador aliado de pedro sánchez volvió a criticar al presidente y le agradeció a maximiliano ferraro y mónica frade por presentar un pedido de informes en el congreso ">
+        <td class="tema-col"><b>16</b> · 1 medio</td>
+        <td class="num">10:49</td>
+        <td>La Nación</td>
+        <td><a href="https://www.lanacion.com.ar/el-mundo/nuevo-mensaje-del-diputado-espanol-enrique-santiago-tras-haber-sido-deportado-de-la-argentina-nid12122026/" target="_blank" rel="noopener">Nuevo mensaje del diputado español Enrique Santiago tras haber sido deportado de la Argentina</a><div class="baj">El legislador aliado de Pedro Sánchez volvió a criticar al Presidente y le agradeció a Maximiliano Ferraro y Mónica Frade por presentar un pedido de informes en el Congreso</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Otro" data-medio="Clarín" data-texto="javier milei, en vivo: el presidente fue a ver la final del abierto de polo en palermo y aseguró que va &#34;a ser reelecto&#34;  ">
+        <td class="tema-col"><b>17</b> · 1 medio</td>
+        <td class="num">08:49</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/politica/javier-milei-vivo-karina-milei-desembarca-cordoba-respaldar-bornoroni-busca-gobernacion-2027_0_xJtrmvUPyP.html" target="_blank" rel="noopener">Javier Milei, EN VIVO: el Presidente fue a ver la final del Abierto de Polo en Palermo y aseguró que va &#34;a ser reelecto&#34;</a></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Negociación política" data-medio="Infobae" data-texto="batalla cultural: un triunfo de la universidad pública y un pico de intolerancia libertaria el acuerdo del gobierno con los rectores fue forzado por la realidad legislativa. además de la oposición, los aliados demandaban un entendimiento por el presupuesto. nadie quería pagar costos por el ajuste en ese rubro. en paralelo, escaló la tensión por el aumento de la pobreza ">
+        <td class="tema-col"><b>18</b> · 1 medio</td>
+        <td class="num">02:07</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/opinion/2026/12/12/batalla-cultural-un-triunfo-de-la-universidad-publica-y-un-pico-de-intolerancia-libertaria/" target="_blank" rel="noopener">Batalla cultural: un triunfo de la universidad pública y un pico de intolerancia libertaria</a><div class="baj">El acuerdo del Gobierno con los rectores fue forzado por la realidad legislativa. Además de la oposición, los aliados demandaban un entendimiento por el presupuesto. Nadie quería pagar costos por el ajuste en ese rubro. En paralelo, escaló la tensión por el aumento de la pobreza</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Veto / DNU" data-medio="Infobae" data-texto="milei sorteó el veto a las universidades y se ilusiona con un año electoral sin conflicto por el financiamiento patricia bullrich negoció con los rectores y los aliados un entendimiento que aleja otro veto presidencial y lo capitalizó con un mensaje en redes. esta semana, el oficialismo buscará aprobar el proyecto sobre el final del año y evalúa extender las sesiones extraordinarias ">
+        <td class="tema-col"><b>19</b> · 1 medio</td>
+        <td class="num">02:04</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/12/12/milei-sorteo-el-veto-a-las-universidades-y-se-ilusiona-con-un-ano-electoral-sin-conflicto-por-el-financiamiento/" target="_blank" rel="noopener">Milei sorteó el veto a las universidades y se ilusiona con un año electoral sin conflicto por el financiamiento</a><div class="baj">Patricia Bullrich negoció con los rectores y los aliados un entendimiento que aleja otro veto presidencial y lo capitalizó con un mensaje en redes. Esta semana, el oficialismo buscará aprobar el proyecto sobre el final del año y evalúa extender las sesiones extraordinarias</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Veto / DNU</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+
+<footer id="fuentes">
+  <div class="panel">
+    <b>Fuentes.</b> Corrida del 2026-12-13 a las 01:22 hs (hora argentina) ·
+    <span class="estado-ok">21 respondieron bien</span>.
+<div class="meta" style="margin-top:6px">X/Twitter: no se consultó (desactivado en cuentas_x.yaml).</div>  </div>
+</footer>
+</div>
+<div id="tip" role="tooltip"></div>
+
+<script>
+(function () {
+  // Tooltip para barras y columnas
+  var tip = document.getElementById('tip');
+  document.addEventListener('mousemove', function (ev) {
+    var el = ev.target.closest('[data-tip]');
+    if (!el) { tip.style.opacity = 0; return; }
+    tip.textContent = el.getAttribute('data-tip');
+    var x = Math.min(ev.clientX + 12, window.innerWidth - tip.offsetWidth - 8);
+    tip.style.left = x + 'px';
+    tip.style.top = (ev.clientY + 14) + 'px';
+    tip.style.opacity = 1;
+  });
+
+  // Filtros de la tabla
+  var filas = Array.prototype.slice.call(document.querySelectorAll('#tabla tbody tr'));
+  var campos = { camara: document.getElementById('f-camara'), tipo: document.getElementById('f-tipo'),
+                 medio: document.getElementById('f-medio') };
+  var texto = document.getElementById('f-texto');
+  var cuenta = document.getElementById('cuenta');
+  function quitarTildes(s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+  function aplicar() {
+    var q = quitarTildes(texto.value.trim().toLowerCase());
+    var visibles = 0;
+    filas.forEach(function (tr) {
+      var ok = Object.keys(campos).every(function (k) { return !campos[k].value || tr.dataset[k] === campos[k].value; });
+      if (ok && q) ok = quitarTildes(tr.dataset.texto).indexOf(q) !== -1;
+      tr.hidden = !ok;
+      if (ok) visibles++;
+    });
+    cuenta.textContent = 'Mostrando ' + visibles + ' de ' + filas.length + ' notas';
+  }
+  Object.keys(campos).forEach(function (k) { campos[k].addEventListener('change', aplicar); });
+  texto.addEventListener('input', aplicar);
+  aplicar();
+})();
+</script>
+</body>
+</html>
