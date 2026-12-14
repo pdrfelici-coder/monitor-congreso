@@ -1,0 +1,799 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Congreso · 2026-12-14</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e; --muted: #6d6b65;
+  --grid: #e1e0d9; --axis: #c3c2b7; --ring: rgba(11,11,11,.10); --wash: #f0efec;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --deemph: #aeaca4;
+  --link: #1c5cab; --good: #006300; --critical: #d03b3b; --warning-ink: #8a5a00;
+  --sesion-bg: #eef4fc;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --ink: #ffffff; --ink-2: #c3c2b7; --muted: #9a988f;
+    --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,.10); --wash: #262624;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --deemph: #4a4945;
+    --link: #86b6ef; --good: #0ca30c; --critical: #e66767; --warning-ink: #fab219;
+    --sesion-bg: #17263a;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d; --surface: #1a1a19; --ink: #ffffff; --ink-2: #c3c2b7; --muted: #9a988f;
+  --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,.10); --wash: #262624;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --deemph: #4a4945;
+  --link: #86b6ef; --good: #0ca30c; --critical: #e66767; --warning-ink: #fab219;
+  --sesion-bg: #17263a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 24px 16px 48px; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; margin-bottom: 20px; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+h1 { font-size: 26px; margin: 2px 0 0; font-weight: 650; }
+h2 { font-size: 13px; font-weight: 650; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); margin: 32px 0 12px; }
+.meta { color: var(--ink-2); font-size: 13px; }
+.panel { background: var(--surface); border-radius: 12px; box-shadow: 0 0 0 1px var(--ring); }
+
+/* KPIs */
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.kpi { padding: 14px 16px; }
+.kpi .lbl { font-size: 13px; color: var(--ink-2); }
+.kpi .val { font-size: 34px; font-weight: 650; line-height: 1.15; margin-top: 2px; }
+.kpi .sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.kpi .sub.up { color: var(--good); }
+.kpi.alerta .val { color: var(--critical); }
+.icono { display: inline-block; width: 1em; text-align: center; }
+
+/* Tarjetas top */
+.top { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+.card { padding: 14px 16px 12px; display: flex; flex-direction: column; gap: 8px; }
+.card.primero { grid-column: 1 / -1; }
+.card-head { display: flex; align-items: center; gap: 10px; }
+.puesto { width: 26px; height: 26px; border-radius: 50%; background: var(--wash); display: grid; place-items: center;
+  font-weight: 650; font-size: 13px; color: var(--ink-2); flex: none; }
+.cobertura { font-size: 13px; color: var(--ink-2); display: flex; align-items: center; gap: 8px; }
+.cobertura b { font-size: 20px; color: var(--ink); font-weight: 650; }
+.pips { display: inline-flex; gap: 2px; }
+.pips i { width: 8px; height: 8px; border-radius: 2px; background: var(--s1); display: block; }
+.card h3 { margin: 0; font-size: 17px; line-height: 1.3; font-weight: 600; }
+.card.primero h3 { font-size: 21px; }
+.card h3 a { color: var(--ink); }
+.card p.bajada { margin: 0; color: var(--ink-2); font-size: 14px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--wash); color: var(--ink-2);
+  display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.chip.proyecto { box-shadow: inset 0 0 0 1px var(--axis); background: transparent; color: var(--ink); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex: none; display: inline-block; }
+.dot.c1 { background: var(--s1); } .dot.c2 { background: var(--s2); } .dot.c3 { background: var(--s3); }
+.medios { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; margin-top: auto;
+  padding-top: 8px; border-top: 1px solid var(--grid); }
+
+/* Agenda */
+.agenda { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+.dia { padding: 12px 14px; }
+.dia h4 { margin: 0 0 8px; font-size: 14px; font-weight: 650; display: flex; gap: 8px; align-items: center; }
+.hoy-tag { font-size: 11px; font-weight: 650; text-transform: uppercase; letter-spacing: .05em; background: var(--s1); color: #fff;
+  padding: 1px 6px; border-radius: 4px; }
+.ev { display: grid; grid-template-columns: 44px 1fr; gap: 2px 8px; padding: 6px 0; border-top: 1px solid var(--grid); font-size: 13.5px; }
+.ev:first-of-type { border-top: 0; }
+.ev .hora { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.ev .tit { font-weight: 550; display: flex; gap: 6px; align-items: baseline; }
+.ev .tit .dot { transform: translateY(-1px); }
+.ev .det { grid-column: 2; color: var(--ink-2); font-size: 12.5px; }
+.ev.sesion { background: var(--sesion-bg); margin: 0 -8px; padding: 8px; border-radius: 8px; border-top: 0; }
+.ev.sesion .tit { font-weight: 700; }
+.ev.suspendida .tit span.t { text-decoration: line-through; color: var(--muted); }
+.tag { font-size: 11px; font-weight: 650; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2); }
+.tag.warn { color: var(--warning-ink); }
+details summary { cursor: pointer; color: var(--muted); font-size: 12px; list-style: none; }
+details summary::-webkit-details-marker { display: none; }
+details[open] summary { margin-bottom: 2px; }
+.vacio { color: var(--muted); font-size: 13.5px; padding: 12px 14px; }
+
+/* Gráficos */
+.graficos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.graf { padding: 14px 16px 16px; }
+.graf.ancho { grid-column: 1 / -1; }
+.graf h3 { margin: 0; font-size: 15px; font-weight: 600; }
+.graf .nota { font-size: 12.5px; color: var(--muted); margin: 2px 0 12px; }
+.leyenda { display: flex; gap: 14px; font-size: 12.5px; color: var(--ink-2); margin: -4px 0 10px; }
+.leyenda span { display: inline-flex; align-items: center; gap: 6px; }
+.key-bar { width: 14px; height: 8px; border-radius: 2px; background: var(--s1); }
+.key-tick { width: 2px; height: 14px; background: var(--ink); }
+.barras { display: grid; grid-template-columns: minmax(90px, 34%) 1fr; gap: 4px 10px; align-items: center; }
+.barras .lbl { font-size: 13px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.track { position: relative; height: 22px; display: flex; align-items: center; border-left: 1px solid var(--axis); }
+.bar { height: 16px; background: var(--s1); border-radius: 0 4px 4px 0; min-width: 2px; }
+.track .v { font-size: 12.5px; color: var(--ink-2); margin-left: 6px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tick { position: absolute; top: 1px; bottom: 1px; width: 2px; background: var(--ink); border-radius: 1px;
+  box-shadow: 0 0 0 2px var(--surface); }
+.columnas { display: flex; align-items: flex-end; gap: 2px; height: 150px; border-bottom: 1px solid var(--axis); padding: 18px 0 0; }
+.col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; position: relative; }
+.col .c { width: 100%; max-width: 24px; background: var(--deemph); border-radius: 4px 4px 0 0; min-height: 2px; }
+.col.hoy .c { background: var(--s1); }
+.col .cap { font-size: 12.5px; font-weight: 650; margin-bottom: 4px; }
+.col.sin-datos .c { background: transparent; box-shadow: inset 0 0 0 1px var(--grid); height: 100%; border-radius: 4px 4px 0 0; }
+.ejes { display: flex; gap: 2px; margin-top: 6px; }
+.ejes span { flex: 1; text-align: center; font-size: 11.5px; color: var(--muted); }
+.ejes span.hoy { color: var(--ink); font-weight: 650; }
+[data-tip] { cursor: default; }
+#tip { position: fixed; pointer-events: none; z-index: 10; background: var(--ink); color: var(--surface); font-size: 12.5px;
+  padding: 6px 9px; border-radius: 6px; max-width: 320px; opacity: 0; transition: opacity .08s; }
+
+/* Tabla */
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--grid); }
+.filtros select, .filtros input { font: inherit; font-size: 13.5px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--axis);
+  background: var(--surface); color: var(--ink); }
+.filtros input { flex: 1; min-width: 160px; }
+.filtros .cuenta { font-size: 12.5px; color: var(--muted); margin-left: auto; }
+.tabla-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th { text-align: left; font-size: 12px; font-weight: 600; color: var(--muted); padding: 8px 10px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+td { padding: 8px 10px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+td.num { font-variant-numeric: tabular-nums; color: var(--ink-2); white-space: nowrap; }
+td .baj { color: var(--ink-2); font-size: 12.5px; margin-top: 2px; }
+tr.inicio-tema td { border-top: 2px solid var(--axis); }
+td.tema-col { color: var(--ink-2); font-size: 12.5px; min-width: 150px; }
+tr[hidden] { display: none; }
+
+/* X y pie */
+.tuits { padding: 4px 14px; }
+.tuit { padding: 8px 0; border-top: 1px solid var(--grid); font-size: 13.5px; }
+.tuit:first-child { border-top: 0; }
+footer { margin-top: 32px; font-size: 13px; color: var(--ink-2); }
+footer .panel { padding: 12px 14px; }
+footer ul { margin: 6px 0 0; padding-left: 18px; }
+footer li { margin: 2px 0; overflow-wrap: anywhere; }
+.estado-ok { color: var(--good); font-weight: 600; }
+.estado-mal { color: var(--critical); font-weight: 600; }
+
+@media (max-width: 760px) {
+  .kpis { grid-template-columns: 1fr 1fr; }
+  .graficos { grid-template-columns: 1fr; }
+  .top, .agenda { grid-template-columns: 1fr; }
+  h1 { font-size: 22px; }
+  .kpi .val { font-size: 28px; }
+}
+@media print {
+  .filtros, #tip { display: none; }
+  body { background: #fff; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div>
+    <div class="eyebrow">Monitor del Congreso</div>
+    <h1>Lunes 14 de diciembre de 2026</h1>
+  </div>
+  <div class="meta"><a href="archivo.html">Días anteriores</a> · Corrida 00:45 hs · 21/21 fuentes respondieron</div>
+</header>
+
+<section class="kpis" aria-label="Resumen">
+  <div class="panel kpi">
+    <div class="lbl">Notas sobre el Congreso</div>
+    <div class="val">29</div>
+      <div class="sub ">▼ -58% vs. promedio de 7 días (70)</div>
+  </div>
+  <div class="panel kpi"><div class="lbl">Temas</div><div class="val">19</div>
+    <div class="sub">2 cubiertos por 2+ medios</div></div>
+  <div class="panel kpi"><div class="lbl">Medios con cobertura</div><div class="val">12</div>
+    <div class="sub">incluye fuentes oficiales</div></div>
+  <div class="panel kpi "><div class="lbl">Fuentes caídas</div>
+    <div class="val">0</div>
+    <div class="sub"><span class="estado-ok">✓</span> todas respondieron</div></div>
+</section>
+
+<h2>Lo más cubierto</h2>
+<section class="top">
+  <article class="panel card primero">
+    <div class="card-head">
+      <span class="puesto">1</span>
+      <span class="cobertura"><b>5</b> medios
+        <span class="pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+· 7 notas</span>
+    </div>
+    <h3><a href="https://www.perfil.com/politica/el-gobierno-pone-a-prueba-sus-alianzas-y-acuerdos-para-aprobar-la-reforma-electoral-y-el-presupuesto-2027-avUDO4c6tWsI" target="_blank" rel="noopener">El Gobierno pone a prueba sus alianzas y acuerdos para aprobar la reforma electoral y el Presupuesto 2027</a></h3>
+<p class="bajada">El oficialismo intentará reunir los votos en Diputados para avanzar con tres iniciativas y llegará a la Cámara alta con el respaldo de los bloques dialoguistas, tras el acuerdo alcanzado por el financiamiento de las universidades nacionales. Leer más</p>    <div class="chips">
+      <span class="chip"><span class="dot c3"></span>Ambas</span>
+      <span class="chip">Negociación política</span>
+<span class="chip proyecto">Presupuesto 2027</span>    </div>
+    <div class="medios">
+<a href="https://www.perfil.com/politica/el-gobierno-pone-a-prueba-sus-alianzas-y-acuerdos-para-aprobar-la-reforma-electoral-y-el-presupuesto-2027-avUDO4c6tWsI" target="_blank" rel="noopener" title="El Gobierno pone a prueba sus alianzas y acuerdos para aprobar la reforma electoral y el Presupuesto 2027">Perfil ↗</a><a href="https://www.c5n.com/politica/reforma-politica-presupuesto-2027-y-ley-malvinas-el-gobierno-afronta-una-semana-doble-sesion-el-congreso-n256985" target="_blank" rel="noopener" title="Reforma Política, Presupuesto 2027 y Ley Malvinas: el Gobierno afronta una semana de doble sesión en el Congreso">C5N ↗</a><a href="https://tn.com.ar/politica/2026/12/13/el-gobierno-afronta-una-semana-clave-en-el-congreso-pone-a-prueba-sus-alianzas-para-aprobar-la-reforma-electoral-y-el-presupuesto/" target="_blank" rel="noopener" title="El Gobierno enfrenta una semana clave en el Congreso y pone a prueba sus alianzas para aprobar la reforma electoral y el Presupuesto">TN ↗</a><a href="https://www.pagina12.com.ar/2026/12/13/anselmo-torres-advirtio-que-el-acuerdo-universitario-no-es-la-panacea-para-el-presupuesto-2027/" target="_blank" rel="noopener" title="Anselmo Torres advirtió que el acuerdo universitario no es la panacea para el Presupuesto 2027">Página/12 ↗</a><a href="https://www.clarin.com/politica/acuerdo-universidades-senado-va-presupuesto-2027-proyectos-clave-gobierno_0_3Z0aj2wZ67.html" target="_blank" rel="noopener" title="Tras el acuerdo con las universidades, el Senado va por el Presupuesto 2027 y dos proyectos clave para el Gobierno">Clarín ↗</a><a href="https://tn.com.ar/politica/2026/12/13/la-estrategia-del-gobierno-para-aprobar-la-reforma-electoral-los-acuerdos-con-los-gobernadores-y-los-votos-en-juego/" target="_blank" rel="noopener" title="La estrategia del Gobierno para aprobar la Reforma Electoral: los acuerdos con los gobernadores y los votos en juego">TN ↗</a><a href="https://www.perfil.com/politica/neuquen-el-caso-testigo-de-los-acuerdos-que-construye-lla-con-los-gobernadores-acj4x4F8DbHX" target="_blank" rel="noopener" title="Neuquén, el caso testigo de los acuerdos que construye LLA con los gobernadores">Perfil ↗</a>    </div>
+  </article>
+  <article class="panel card ">
+    <div class="card-head">
+      <span class="puesto">2</span>
+      <span class="cobertura"><b>3</b> medios
+        <span class="pips" aria-hidden="true"><i></i><i></i><i></i></span>
+</span>
+    </div>
+    <h3><a href="https://www.perfil.com/politica/las-leyes-se-definen-en-el-minuto-90-el-gobierno-cierra-el-ano-en-el-congreso-aiGvp7S6kxci" target="_blank" rel="noopener">“Las leyes se definen en el minuto 90”: el Gobierno cierra el año en el Congreso</a></h3>
+<p class="bajada">El oficialismo llega con la suspensión de las PASO y los biocombustibles encaminadas, Malvinas en duda y el Presupuesto con un “principio de acuerdo” con las universidades. Es una de las semanas más intensas del año en el Senado y en la Cámara Baja. Quedan pocos días de extraordinarias. El temario…</p>    <div class="chips">
+      <span class="chip"><span class="dot c3"></span>Ambas</span>
+      <span class="chip">Negociación política</span>
+    </div>
+    <div class="medios">
+<a href="https://www.perfil.com/politica/las-leyes-se-definen-en-el-minuto-90-el-gobierno-cierra-el-ano-en-el-congreso-aiGvp7S6kxci" target="_blank" rel="noopener" title="“Las leyes se definen en el minuto 90”: el Gobierno cierra el año en el Congreso">Perfil ↗</a><a href="https://www.letrap.com.ar/congreso/como-es-la-rosca-la-mesa-politica-javier-milei-darle-leyes-decisivas-15-dias-n5428949" target="_blank" rel="noopener" title="Cómo es la rosca de la mesa política de Javier Milei para darle leyes decisivas en 15 días">Letra P ↗</a><a href="https://tn.com.ar/opinion/2026/12/13/despues-de-las-derrotas-con-las-universidades-javier-milei-busca-un-triunfo-en-el-congreso-con-las-paso-y-el-presupuesto/" target="_blank" rel="noopener" title="Después de las derrotas con las universidades, Javier Milei busca un triunfo en el Congreso con las PASO y el Presupuesto">TN ↗</a>    </div>
+  </article>
+  <article class="panel card ">
+    <div class="card-head">
+      <span class="puesto">3</span>
+      <span class="cobertura"><b>1</b> medio
+        <span class="pips" aria-hidden="true"><i></i></span>
+· 2 notas</span>
+    </div>
+    <h3><a href="https://www.lanacion.com.ar/politica/el-incomodo-momento-que-vivio-patricia-bullrich-al-ir-a-votar-a-independiente-afuera-vendepatria-nid13122026/" target="_blank" rel="noopener">El incómodo momento que vivió Patricia Bullrich al ir a votar a Independiente: “¡Afuera, vendepatria!”</a></h3>
+<p class="bajada">La senadora libertaria se presentó en la sede del club en Avellaneda para participar de los comicios que definirán al próximo presidente de Independiente, pero fue recibida con silbidos y abucheos</p>    <div class="chips">
+      <span class="chip"><span class="dot c2"></span>Senado</span>
+      <span class="chip">Proyecto</span>
+    </div>
+    <div class="medios">
+<a href="https://www.lanacion.com.ar/politica/el-incomodo-momento-que-vivio-patricia-bullrich-al-ir-a-votar-a-independiente-afuera-vendepatria-nid13122026/" target="_blank" rel="noopener" title="El incómodo momento que vivió Patricia Bullrich al ir a votar a Independiente: “¡Afuera, vendepatria!”">La Nación ↗</a><a href="https://www.lanacion.com.ar/politica/patricia-bullrich-advirtio-hay-que-atender-mucho-el-metro-cuadrado-nid13122026/" target="_blank" rel="noopener" title="Patricia Bullrich advirtió: “Hay que atender mucho el metro cuadrado”">La Nación ↗</a>    </div>
+  </article>
+  <article class="panel card ">
+    <div class="card-head">
+      <span class="puesto">4</span>
+      <span class="cobertura"><b>1</b> medio
+        <span class="pips" aria-hidden="true"><i></i></span>
+· 2 notas</span>
+    </div>
+    <h3><a href="https://www.pagina12.com.ar/2026/12/13/en-cordoba-karina-milei-lanzo-a-bornoroni-como-candidato-a-gobernador-y-dejo-senales-para-juez-y-de-loredo/" target="_blank" rel="noopener">Córdoba: Karina Milei lanzó a Bornoroni como candidato a gobernador y dejó señales para Juez y De Loredo</a></h3>
+    <div class="chips">
+      <span class="chip"><span class="dot "></span>Sin determinar</span>
+      <span class="chip">Negociación política</span>
+    </div>
+    <div class="medios">
+<a href="https://www.pagina12.com.ar/2026/12/13/en-cordoba-karina-milei-lanzo-a-bornoroni-como-candidato-a-gobernador-y-dejo-senales-para-juez-y-de-loredo/" target="_blank" rel="noopener" title="Córdoba: Karina Milei lanzó a Bornoroni como candidato a gobernador y dejó señales para Juez y De Loredo">Página/12 ↗</a><a href="https://www.pagina12.com.ar/2026/12/13/el-dedo-de-karina-el-yeso-de-bornoroni-y-el-desencanto-de-juez/" target="_blank" rel="noopener" title="El dedo de Karina, el yeso de Bornoroni y el desencanto de Juez">Página/12 ↗</a>    </div>
+  </article>
+  <article class="panel card ">
+    <div class="card-head">
+      <span class="puesto">5</span>
+      <span class="cobertura"><b>1</b> medio
+        <span class="pips" aria-hidden="true"><i></i></span>
+</span>
+    </div>
+    <h3><a href="https://www.lanacion.com.ar/politica/bullrich-y-santilli-de-la-cooperacion-mutua-a-la-desconfianza-el-trasfondo-de-una-nueva-pulseada-nid14122026/" target="_blank" rel="noopener">Bullrich y Santilli: de la cooperación mutua a la desconfianza, el trasfondo de una nueva pulseada</a></h3>
+<p class="bajada">El acuerdo con las universidades que buscó capitalizar la senadora volvió a poner de manifiesto las diferencias con el ministro; desde el Gobierno minimizaron sus gestiones</p>    <div class="chips">
+      <span class="chip"><span class="dot c2"></span>Senado</span>
+      <span class="chip">Negociación política</span>
+    </div>
+    <div class="medios">
+<a href="https://www.lanacion.com.ar/politica/bullrich-y-santilli-de-la-cooperacion-mutua-a-la-desconfianza-el-trasfondo-de-una-nueva-pulseada-nid14122026/" target="_blank" rel="noopener" title="Bullrich y Santilli: de la cooperación mutua a la desconfianza, el trasfondo de una nueva pulseada">La Nación ↗</a>    </div>
+  </article>
+</section>
+
+<h2>Agenda legislativa</h2>
+<section class="agenda">
+  <div class="panel dia">
+    <h4>Martes 15 de diciembre</h4>
+    <div class="ev comision ">
+      <span class="hora">13:00</span>
+      <span class="tit"><span class="dot c1" title="Diputados"></span>
+        <span class="t">Plenario: Comunicaciones e informatica, Finanzas, Legislacion penal</span>
+</span>
+      <div class="det">
+<details><summary>Diputados · Sala 1 - Anexo &#34;A&#34; REUNIÓN CONJUNTA · ver temario</summary>Proyecto de ley de combate contra el juego ilegal. Ver citación · <a href="https://www.hcdn.gob.ar/_ext/parlamentaria.hcdn.gob.ar/comisiones/reuniones/1427/archivo/HHYS908GBKEZV86X.pdf" target="_blank" rel="noopener">citación</a></details>
+      </div>
+    </div>
+    <div class="ev comision ">
+      <span class="hora">14:00</span>
+      <span class="tit"><span class="dot c1" title="Diputados"></span>
+        <span class="t">Plenario: Presupuesto y hacienda, Industria</span>
+</span>
+      <div class="det">
+<details><summary>Diputados · Anexo &#34;C&#34; - 2° piso REUNIÓN CONJUNTA · ver temario</summary>Proyecto de ley mediante el cual se crea el Régimen de Incentivo para Inversiones Relevantes –RIIR–. Ver citación · <a href="https://www.hcdn.gob.ar/_ext/parlamentaria.hcdn.gob.ar/comisiones/reuniones/1425/archivo/BETANZHHDCXTVYC9.pdf" target="_blank" rel="noopener">citación</a></details>
+      </div>
+    </div>
+    <div class="ev comision ">
+      <span class="hora">15:30</span>
+      <span class="tit"><span class="dot c1" title="Diputados"></span>
+        <span class="t">Plenario: Recursos naturales y conservacion del ambiente humano, Presupuesto y hacienda</span>
+</span>
+      <div class="det">
+<details><summary>Diputados · Anexo &#34;C&#34; - 2° piso REUNIÓN CONJUNTA · ver temario</summary>Proyecto de ley sobre Marco Regulatorio del Mercado de Carbono. Ver citación · <a href="https://www.hcdn.gob.ar/_ext/parlamentaria.hcdn.gob.ar/comisiones/reuniones/1424/archivo/63PSVEAM8EDP8VVS.pdf" target="_blank" rel="noopener">citación</a></details>
+      </div>
+    </div>
+    <div class="ev comision ">
+      <span class="hora">16:00</span>
+      <span class="tit"><span class="dot c1" title="Diputados"></span>
+        <span class="t">Bicameral permanente de tramite legislativo - Ley 26122</span>
+</span>
+      <div class="det">
+<details><summary>Diputados · Salón Arturo Illia - Palacio Legislativo · ver temario</summary>TEMAS VARIOS. Decretos de Necesidad y Urgencia N° 62, 366 y 575/2025 y 867/2026. Decretos de Facultades Delegadas relativos a Nomenclatura Común del Mercosur. Rendición de Cuentas Ejercicio período 2026. · <a href="https://www.hcdn.gob.ar/_ext/parlamentaria.hcdn.gob.ar/comisiones/reuniones/1428/archivo/1XV31453Y6Y6AQC1.pdf" target="_blank" rel="noopener">citación</a></details>
+      </div>
+    </div>
+    <div class="ev comision ">
+      <span class="hora">17:00</span>
+      <span class="tit"><span class="dot c1" title="Diputados"></span>
+        <span class="t">Plenario: Legislacion general, Finanzas, Presupuesto y hacienda</span>
+</span>
+      <div class="det">
+<details><summary>Diputados · Anexo &#34;C&#34; - 2° piso - Informativa REUNIÓN CONJUNTA · ver temario</summary>INVITADOS Fueron invitados especialistas a fin de considerar el Proyecto de ley de Competitividad Financiera. Ver citación · <a href="https://www.hcdn.gob.ar/_ext/parlamentaria.hcdn.gob.ar/comisiones/reuniones/1426/archivo/GE28NMFS41YBSGGS.pdf" target="_blank" rel="noopener">citación</a></details>
+      </div>
+    </div>
+  </div>
+  <div class="panel dia">
+    <h4>Miércoles 16 de diciembre</h4>
+    <div class="ev sesion ">
+      <span class="hora">12:00</span>
+      <span class="tit"><span class="dot c1" title="Diputados"></span>
+        <span class="t">Diputados · Sesión especial</span>
+</span>
+      <div class="det">
+A SOLICITUD DEL DIPUTADO GABRIEL BORNORONI Y OTROS DIPUTADOS A fin de considerar el siguiente temario: - Orden del día 698. Reforma Electoral Integral. - Orden del día 514. Ley de Defensa de la Soberanía Nacional…<details><summary>ver temario completo</summary>A SOLICITUD DEL DIPUTADO GABRIEL BORNORONI Y OTROS DIPUTADOS A fin de considerar el siguiente temario: - Orden del día 698. Reforma Electoral Integral. - Orden del día 514. Ley de Defensa de la Soberanía Nacional. Establecimiento. - Orden del día 699. Actividades de elaboración, almacenaje, comercialización, mezcla y autoconsumo de Biocombustibles en el territorio nacional. Regulación.</details>      </div>
+    </div>
+  </div>
+  <div class="panel dia">
+    <h4>Viernes 18 de diciembre</h4>
+    <div class="ev comision ">
+      <span class="hora">10:00</span>
+      <span class="tit"><span class="dot c2" title="Senado"></span>
+        <span class="t">Audiencia pública de la Comisión de Acuerdos</span>
+</span>
+      <div class="det">
+<details><summary>Senado · Salón Azul, Palacio Legislativo · ver temario</summary>Temario: Expte. PE-330/26, Mensaje N° 287/26 que solicita acuerdo para designar vocal de la Cámara Federal de Apelaciones de San Martín, provincia de Buenos Aires, Sala II, al Dr. Germán Manuel Moldes. Expte. PE-331/26, Mensaje N° 288/26 que solicita acuerdo para designar juez del Juzgado Federal de Primera Instancia de Clorinda, provincia de Formosa, al Dr. Ricardo Fabián Rojas. Expte. PE-332/26, Mensaje N° 289/26 que solicita acuerdo para designar vocal de la Cámara Nacional de Apelaciones en lo Criminal y Correccional de la Capital Federal, Vocalía N° 9, al Dr. Gabriel Gonzalo Rey. Expte. PE-333/26, Mensaje N° 290/26 que solicita acuerdo para designar vocal de la Cámara Nacional de Apelaciones del Trabajo de la Capital Federal, Sala X, a la Dra. María Gabriela Alcolumbre. Expte…</details>
+      </div>
+    </div>
+  </div>
+</section>
+<p class="meta" style="margin-top:8px"><span class="dot c1"></span> Diputados &nbsp; <span class="dot c2"></span> Senado &nbsp; <span class="dot c3"></span> Ambas / bicameral</p>
+
+<h2>Volumen</h2>
+<section class="graficos">
+  <div class="panel graf">
+    <h3>Notas sobre el Congreso por día</h3>
+    <div class="nota">Hoy contra los 7 días anteriores · promedio 70</div>
+    <div class="columnas" role="img" aria-label="Notas por día, últimos 8 días">
+      <div class="col  "
+           data-tip="Lu 7: 35 notas">
+        <div class="c" style="height: 33.7%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Ma 8: 51 notas">
+        <div class="c" style="height: 49.0%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Mi 9: 91 notas">
+        <div class="c" style="height: 87.5%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Ju 10: 99 notas">
+        <div class="c" style="height: 95.2%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Vi 11: 104 notas">
+        <div class="c" style="height: 100.0%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Sá 12: 62 notas">
+        <div class="c" style="height: 59.6%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Do 13: 46 notas">
+        <div class="c" style="height: 44.2%"></div>
+      </div>
+      <div class="col hoy "
+           data-tip="Lu 14: 29 notas">
+<span class="cap">29</span>        <div class="c" style="height: 27.9%"></div>
+      </div>
+    </div>
+    <div class="ejes"><span class="">Lu 7</span><span class="">Ma 8</span><span class="">Mi 9</span><span class="">Ju 10</span><span class="">Vi 11</span><span class="">Sá 12</span><span class="">Do 13</span><span class="hoy">Hoy</span></div>
+  </div>
+
+  <div class="panel graf">
+    <h3>Notas por medio</h3>
+    <div class="nota">Hoy, con el promedio diario de los 7 días anteriores</div>
+<div class="leyenda"><span><i class="key-bar"></i>Hoy</span><span><i class="key-tick"></i>Promedio 7 días</span></div>    <div class="barras">
+      <span class="lbl" title="Página/12">Página/12</span>
+      <span class="track" data-tip="Página/12: 5 hoy · promedio 3.3">
+        <span class="bar" style="width: 53.8%"></span><span class="v">5</span>
+<span class="tick" style="left: calc(35.4% - 1px)"></span>      </span>
+      <span class="lbl" title="Perfil">Perfil</span>
+      <span class="track" data-tip="Perfil: 4 hoy · promedio 6.9">
+        <span class="bar" style="width: 43.1%"></span><span class="v">4</span>
+<span class="tick" style="left: calc(73.8% - 1px)"></span>      </span>
+      <span class="lbl" title="La Nación">La Nación</span>
+      <span class="track" data-tip="La Nación: 4 hoy · promedio 4.3">
+        <span class="bar" style="width: 43.1%"></span><span class="v">4</span>
+<span class="tick" style="left: calc(46.2% - 1px)"></span>      </span>
+      <span class="lbl" title="TN">TN</span>
+      <span class="track" data-tip="TN: 3 hoy · promedio 2.6">
+        <span class="bar" style="width: 32.3%"></span><span class="v">3</span>
+<span class="tick" style="left: calc(27.7% - 1px)"></span>      </span>
+      <span class="lbl" title="Clarín">Clarín</span>
+      <span class="track" data-tip="Clarín: 3 hoy · promedio 7.1">
+        <span class="bar" style="width: 32.3%"></span><span class="v">3</span>
+<span class="tick" style="left: calc(76.9% - 1px)"></span>      </span>
+      <span class="lbl" title="Boletín Oficial">Boletín Oficial</span>
+      <span class="track" data-tip="Boletín Oficial: 2 hoy · promedio 0.4">
+        <span class="bar" style="width: 21.5%"></span><span class="v">2</span>
+<span class="tick" style="left: calc(4.6% - 1px)"></span>      </span>
+      <span class="lbl" title="Parlamentario.com">Parlamentario.com</span>
+      <span class="track" data-tip="Parlamentario.com: 2 hoy · promedio 9.3">
+        <span class="bar" style="width: 21.5%"></span><span class="v">2</span>
+<span class="tick" style="left: calc(100.0% - 1px)"></span>      </span>
+      <span class="lbl" title="Infobae">Infobae</span>
+      <span class="track" data-tip="Infobae: 2 hoy · promedio 5.9">
+        <span class="bar" style="width: 21.5%"></span><span class="v">2</span>
+<span class="tick" style="left: calc(63.1% - 1px)"></span>      </span>
+      <span class="lbl" title="C5N">C5N</span>
+      <span class="track" data-tip="C5N: 1 hoy · promedio 1.7">
+        <span class="bar" style="width: 10.8%"></span><span class="v">1</span>
+<span class="tick" style="left: calc(18.5% - 1px)"></span>      </span>
+      <span class="lbl" title="Letra P">Letra P</span>
+      <span class="track" data-tip="Letra P: 1 hoy · promedio 2.6">
+        <span class="bar" style="width: 10.8%"></span><span class="v">1</span>
+<span class="tick" style="left: calc(27.7% - 1px)"></span>      </span>
+      <span class="lbl" title="El Cronista">El Cronista</span>
+      <span class="track" data-tip="El Cronista: 1 hoy · promedio 3.1">
+        <span class="bar" style="width: 10.8%"></span><span class="v">1</span>
+<span class="tick" style="left: calc(33.8% - 1px)"></span>      </span>
+      <span class="lbl" title="Senado (prensa)">Senado (prensa)</span>
+      <span class="track" data-tip="Senado (prensa): 1 hoy · promedio 0.6">
+        <span class="bar" style="width: 10.8%"></span><span class="v">1</span>
+<span class="tick" style="left: calc(6.2% - 1px)"></span>      </span>
+    </div>
+  </div>
+
+  <div class="panel graf ancho">
+    <h3>Notas por tema</h3>
+    <div class="nota">Los 10 temas con más cobertura · el número entre paréntesis es la cantidad de medios</div>
+    <div class="barras">
+      <span class="lbl" title="El Gobierno pone a prueba sus alianzas y acuerdos para aprobar la reforma electoral y el Presupuesto 2027">1. El Gobierno pone a prueba sus alianzas y acuerdos para aprobar la reforma electoral y el Presupuesto 2027</span>
+      <span class="track" data-tip="El Gobierno pone a prueba sus alianzas y acuerdos para aprobar la reforma electoral y el Presupuesto 2027 — 7 notas, 5 medios">
+        <span class="bar" style="width: 100.0%"></span><span class="v">7 (5)</span>
+      </span>
+      <span class="lbl" title="“Las leyes se definen en el minuto 90”: el Gobierno cierra el año en el Congreso">2. “Las leyes se definen en el minuto 90”: el Gobierno cierra el año en el Congreso</span>
+      <span class="track" data-tip="“Las leyes se definen en el minuto 90”: el Gobierno cierra el año en el Congreso — 3 notas, 3 medios">
+        <span class="bar" style="width: 42.9%"></span><span class="v">3 (3)</span>
+      </span>
+      <span class="lbl" title="El incómodo momento que vivió Patricia Bullrich al ir a votar a Independiente: “¡Afuera, vendepatria!”">3. El incómodo momento que vivió Patricia Bullrich al ir a votar a Independiente: “¡Afuera, vendepatria!”</span>
+      <span class="track" data-tip="El incómodo momento que vivió Patricia Bullrich al ir a votar a Independiente: “¡Afuera, vendepatria!” — 2 notas, 1 medio">
+        <span class="bar" style="width: 28.6%"></span><span class="v">2 (1)</span>
+      </span>
+      <span class="lbl" title="Córdoba: Karina Milei lanzó a Bornoroni como candidato a gobernador y dejó señales para Juez y De Loredo">4. Córdoba: Karina Milei lanzó a Bornoroni como candidato a gobernador y dejó señales para Juez y De Loredo</span>
+      <span class="track" data-tip="Córdoba: Karina Milei lanzó a Bornoroni como candidato a gobernador y dejó señales para Juez y De Loredo — 2 notas, 1 medio">
+        <span class="bar" style="width: 28.6%"></span><span class="v">2 (1)</span>
+      </span>
+      <span class="lbl" title="Bullrich y Santilli: de la cooperación mutua a la desconfianza, el trasfondo de una nueva pulseada">5. Bullrich y Santilli: de la cooperación mutua a la desconfianza, el trasfondo de una nueva pulseada</span>
+      <span class="track" data-tip="Bullrich y Santilli: de la cooperación mutua a la desconfianza, el trasfondo de una nueva pulseada — 1 nota, 1 medio">
+        <span class="bar" style="width: 14.3%"></span><span class="v">1 (1)</span>
+      </span>
+      <span class="lbl" title="La motosierra deja a la ciencia argentina al borde del knock out">6. La motosierra deja a la ciencia argentina al borde del knock out</span>
+      <span class="track" data-tip="La motosierra deja a la ciencia argentina al borde del knock out — 1 nota, 1 medio">
+        <span class="bar" style="width: 14.3%"></span><span class="v">1 (1)</span>
+      </span>
+      <span class="lbl" title="Bullrich se postula como la opción “madura” en contraste con Milei">7. Bullrich se postula como la opción “madura” en contraste con Milei</span>
+      <span class="track" data-tip="Bullrich se postula como la opción “madura” en contraste con Milei — 1 nota, 1 medio">
+        <span class="bar" style="width: 14.3%"></span><span class="v">1 (1)</span>
+      </span>
+      <span class="lbl" title="Ley 27831: Disposiciones.">8. Ley 27831: Disposiciones.</span>
+      <span class="track" data-tip="Ley 27831: Disposiciones. — 1 nota, 1 medio">
+        <span class="bar" style="width: 14.3%"></span><span class="v">1 (1)</span>
+      </span>
+      <span class="lbl" title="Decreto 1495/2026: Promúlgase la Ley N° 27.831.">9. Decreto 1495/2026: Promúlgase la Ley N° 27.831.</span>
+      <span class="track" data-tip="Decreto 1495/2026: Promúlgase la Ley N° 27.831. — 1 nota, 1 medio">
+        <span class="bar" style="width: 14.3%"></span><span class="v">1 (1)</span>
+      </span>
+      <span class="lbl" title="Promesa de Milei con el amigo americano, vuelve el dedazo al PJ y Alberto otra vez de anfitrión">10. Promesa de Milei con el amigo americano, vuelve el dedazo al PJ y Alberto otra vez de anfitrión</span>
+      <span class="track" data-tip="Promesa de Milei con el amigo americano, vuelve el dedazo al PJ y Alberto otra vez de anfitrión — 1 nota, 1 medio">
+        <span class="bar" style="width: 14.3%"></span><span class="v">1 (1)</span>
+      </span>
+    </div>
+  </div>
+</section>
+
+<h2>Todas las notas</h2>
+<section class="panel">
+  <div class="filtros">
+    <select id="f-camara" aria-label="Cámara"><option value="">Todas las cámaras</option><option>Diputados</option><option>Senado</option><option>Ambas</option><option>Sin determinar</option></select>
+    <select id="f-tipo" aria-label="Tipo"><option value="">Todos los tipos</option><option>Comisión</option><option>Negociación política</option><option>Otro</option><option>Proyecto</option></select>
+    <select id="f-medio" aria-label="Medio"><option value="">Todos los medios</option><option>Boletín Oficial</option><option>C5N</option><option>Clarín</option><option>El Cronista</option><option>Infobae</option><option>La Nación</option><option>Letra P</option><option>Parlamentario.com</option><option>Perfil</option><option>Página/12</option><option>Senado (prensa)</option><option>TN</option></select>
+    <input id="f-texto" type="search" placeholder="Buscar en títulos…" aria-label="Buscar">
+    <span class="cuenta" id="cuenta"></span>
+  </div>
+  <div class="tabla-wrap">
+  <table id="tabla">
+    <thead><tr><th>Tema</th><th>Hora</th><th>Medio</th><th>Nota</th><th>Cámara</th><th>Tipo</th></tr></thead>
+    <tbody>
+      <tr class="" data-camara="Ambas" data-tipo="Negociación política" data-medio="Perfil" data-texto="el gobierno pone a prueba sus alianzas y acuerdos para aprobar la reforma electoral y el presupuesto 2027 el oficialismo intentará reunir los votos en diputados para avanzar con tres iniciativas y llegará a la cámara alta con el respaldo de los bloques dialoguistas, tras el acuerdo alcanzado por el financiamiento de las universidades nacionales. leer más presupuesto 2027">
+        <td class="tema-col"><b>1</b> · 5 medios<br>Presupuesto 2027</td>
+        <td class="num">15:36</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/el-gobierno-pone-a-prueba-sus-alianzas-y-acuerdos-para-aprobar-la-reforma-electoral-y-el-presupuesto-2027-avUDO4c6tWsI" target="_blank" rel="noopener">El Gobierno pone a prueba sus alianzas y acuerdos para aprobar la reforma electoral y el Presupuesto 2027</a><div class="baj">El oficialismo intentará reunir los votos en Diputados para avanzar con tres iniciativas y llegará a la Cámara alta con el respaldo de los bloques dialoguistas, tras el acuerdo alcanzado por el financiamiento de las universidades nacionales. Leer más</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Negociación política" data-medio="C5N" data-texto="reforma política, presupuesto 2027 y ley malvinas: el gobierno afronta una semana de doble sesión en el congreso  presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">23:46</td>
+        <td>C5N</td>
+        <td><a href="https://www.c5n.com/politica/reforma-politica-presupuesto-2027-y-ley-malvinas-el-gobierno-afronta-una-semana-doble-sesion-el-congreso-n256985" target="_blank" rel="noopener">Reforma Política, Presupuesto 2027 y Ley Malvinas: el Gobierno afronta una semana de doble sesión en el Congreso</a></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Negociación política" data-medio="TN" data-texto="el gobierno enfrenta una semana clave en el congreso y pone a prueba sus alianzas para aprobar la reforma electoral y el presupuesto  presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">20:33</td>
+        <td>TN</td>
+        <td><a href="https://tn.com.ar/politica/2026/12/13/el-gobierno-afronta-una-semana-clave-en-el-congreso-pone-a-prueba-sus-alianzas-para-aprobar-la-reforma-electoral-y-el-presupuesto/" target="_blank" rel="noopener">El Gobierno enfrenta una semana clave en el Congreso y pone a prueba sus alianzas para aprobar la reforma electoral y el Presupuesto</a></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Negociación política" data-medio="Página/12" data-texto="anselmo torres advirtió que el acuerdo universitario no es la panacea para el presupuesto 2027  presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">18:35</td>
+        <td>Página/12</td>
+        <td><a href="https://www.pagina12.com.ar/2026/12/13/anselmo-torres-advirtio-que-el-acuerdo-universitario-no-es-la-panacea-para-el-presupuesto-2027/" target="_blank" rel="noopener">Anselmo Torres advirtió que el acuerdo universitario no es la panacea para el Presupuesto 2027</a></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Negociación política" data-medio="Clarín" data-texto="tras el acuerdo con las universidades, el senado va por el presupuesto 2027 y dos proyectos clave para el gobierno patricia bullrich estimó que la iniciativa saldrá con más de 40 votos. en la sesión prevista para el jueves también se tratarán el acuerdo con estados unidos y el súper rigi. presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">16:13</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/politica/acuerdo-universidades-senado-va-presupuesto-2027-proyectos-clave-gobierno_0_3Z0aj2wZ67.html" target="_blank" rel="noopener">Tras el acuerdo con las universidades, el Senado va por el Presupuesto 2027 y dos proyectos clave para el Gobierno</a><div class="baj">Patricia Bullrich estimó que la iniciativa saldrá con más de 40 votos. En la sesión prevista para el jueves también se tratarán el acuerdo con Estados Unidos y el Súper RIGI.</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Negociación política" data-medio="TN" data-texto="la estrategia del gobierno para aprobar la reforma electoral: los acuerdos con los gobernadores y los votos en juego  presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">12:13</td>
+        <td>TN</td>
+        <td><a href="https://tn.com.ar/politica/2026/12/13/la-estrategia-del-gobierno-para-aprobar-la-reforma-electoral-los-acuerdos-con-los-gobernadores-y-los-votos-en-juego/" target="_blank" rel="noopener">La estrategia del Gobierno para aprobar la Reforma Electoral: los acuerdos con los gobernadores y los votos en juego</a></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Negociación política" data-medio="Perfil" data-texto="neuquén, el caso testigo de los acuerdos que construye lla con los gobernadores la decisión del oficialismo de bajar la candidatura libertaria en neuquén y despejar la reelección del gobernador rolo figueroa anticipa la estrategia que impulsa diego santilli y que avalan karina milei y santiago caputo. el gobierno quiere evitar una sucesión de derrotas provinciales y negociar… presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">02:42</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/neuquen-el-caso-testigo-de-los-acuerdos-que-construye-lla-con-los-gobernadores-acj4x4F8DbHX" target="_blank" rel="noopener">Neuquén, el caso testigo de los acuerdos que construye LLA con los gobernadores</a><div class="baj">La decisión del oficialismo de bajar la candidatura libertaria en Neuquén y despejar la reelección del gobernador Rolo Figueroa anticipa la estrategia que impulsa Diego Santilli y que avalan Karina Milei y Santiago Caputo. El Gobierno quiere evitar una sucesión de derrotas provinciales y negociar…</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Ambas" data-tipo="Negociación política" data-medio="Perfil" data-texto="“las leyes se definen en el minuto 90”: el gobierno cierra el año en el congreso el oficialismo llega con la suspensión de las paso y los biocombustibles encaminadas, malvinas en duda y el presupuesto con un “principio de acuerdo” con las universidades. es una de las semanas más intensas del año en el senado y en la cámara baja. quedan pocos días de extraordinarias. el temario… ">
+        <td class="tema-col"><b>2</b> · 3 medios</td>
+        <td class="num">04:19</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/las-leyes-se-definen-en-el-minuto-90-el-gobierno-cierra-el-ano-en-el-congreso-aiGvp7S6kxci" target="_blank" rel="noopener">“Las leyes se definen en el minuto 90”: el Gobierno cierra el año en el Congreso</a><div class="baj">El oficialismo llega con la suspensión de las PASO y los biocombustibles encaminadas, Malvinas en duda y el Presupuesto con un “principio de acuerdo” con las universidades. Es una de las semanas más intensas del año en el Senado y en la Cámara Baja. Quedan pocos días de extraordinarias. El temario…</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Negociación política" data-medio="Letra P" data-texto="cómo es la rosca de la mesa política de javier milei para darle leyes decisivas en 15 días  ">
+        <td class="tema-col"></td>
+        <td class="num">10:09</td>
+        <td>Letra P</td>
+        <td><a href="https://www.letrap.com.ar/congreso/como-es-la-rosca-la-mesa-politica-javier-milei-darle-leyes-decisivas-15-dias-n5428949" target="_blank" rel="noopener">Cómo es la rosca de la mesa política de Javier Milei para darle leyes decisivas en 15 días</a></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Negociación política" data-medio="TN" data-texto="después de las derrotas con las universidades, javier milei busca un triunfo en el congreso con las paso y el presupuesto  ">
+        <td class="tema-col"></td>
+        <td class="num">05:55</td>
+        <td>TN</td>
+        <td><a href="https://tn.com.ar/opinion/2026/12/13/despues-de-las-derrotas-con-las-universidades-javier-milei-busca-un-triunfo-en-el-congreso-con-las-paso-y-el-presupuesto/" target="_blank" rel="noopener">Después de las derrotas con las universidades, Javier Milei busca un triunfo en el Congreso con las PASO y el Presupuesto</a></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Proyecto" data-medio="La Nación" data-texto="el incómodo momento que vivió patricia bullrich al ir a votar a independiente: “¡afuera, vendepatria!” la senadora libertaria se presentó en la sede del club en avellaneda para participar de los comicios que definirán al próximo presidente de independiente, pero fue recibida con silbidos y abucheos ">
+        <td class="tema-col"><b>3</b> · 1 medio</td>
+        <td class="num">15:55</td>
+        <td>La Nación</td>
+        <td><a href="https://www.lanacion.com.ar/politica/el-incomodo-momento-que-vivio-patricia-bullrich-al-ir-a-votar-a-independiente-afuera-vendepatria-nid13122026/" target="_blank" rel="noopener">El incómodo momento que vivió Patricia Bullrich al ir a votar a Independiente: “¡Afuera, vendepatria!”</a><div class="baj">La senadora libertaria se presentó en la sede del club en Avellaneda para participar de los comicios que definirán al próximo presidente de Independiente, pero fue recibida con silbidos y abucheos</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="" data-camara="Senado" data-tipo="Proyecto" data-medio="La Nación" data-texto="patricia bullrich advirtió: “hay que atender mucho el metro cuadrado” la jefa del bloque oficialista en el senado destacó la importancia de escuchar a la sociedad; también analizó el reordenamiento del kirchnerismo de la mano de sergio massa, axel kicillof, cristina kirchner, y los comicios en independiente ">
+        <td class="tema-col"></td>
+        <td class="num">00:04</td>
+        <td>La Nación</td>
+        <td><a href="https://www.lanacion.com.ar/politica/patricia-bullrich-advirtio-hay-que-atender-mucho-el-metro-cuadrado-nid13122026/" target="_blank" rel="noopener">Patricia Bullrich advirtió: “Hay que atender mucho el metro cuadrado”</a><div class="baj">La jefa del bloque oficialista en el Senado destacó la importancia de escuchar a la sociedad; también analizó el reordenamiento del kirchnerismo de la mano de Sergio Massa, Axel Kicillof, Cristina Kirchner, y los comicios en Independiente</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Negociación política" data-medio="Página/12" data-texto="córdoba: karina milei lanzó a bornoroni como candidato a gobernador y dejó señales para juez y de loredo  ">
+        <td class="tema-col"><b>4</b> · 1 medio</td>
+        <td class="num">12:24</td>
+        <td>Página/12</td>
+        <td><a href="https://www.pagina12.com.ar/2026/12/13/en-cordoba-karina-milei-lanzo-a-bornoroni-como-candidato-a-gobernador-y-dejo-senales-para-juez-y-de-loredo/" target="_blank" rel="noopener">Córdoba: Karina Milei lanzó a Bornoroni como candidato a gobernador y dejó señales para Juez y De Loredo</a></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Sin determinar" data-tipo="Negociación política" data-medio="Página/12" data-texto="el dedo de karina, el yeso de bornoroni y el desencanto de juez  ">
+        <td class="tema-col"></td>
+        <td class="num">12:08</td>
+        <td>Página/12</td>
+        <td><a href="https://www.pagina12.com.ar/2026/12/13/el-dedo-de-karina-el-yeso-de-bornoroni-y-el-desencanto-de-juez/" target="_blank" rel="noopener">El dedo de Karina, el yeso de Bornoroni y el desencanto de Juez</a></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Negociación política" data-medio="La Nación" data-texto="bullrich y santilli: de la cooperación mutua a la desconfianza, el trasfondo de una nueva pulseada el acuerdo con las universidades que buscó capitalizar la senadora volvió a poner de manifiesto las diferencias con el ministro; desde el gobierno minimizaron sus gestiones ">
+        <td class="tema-col"><b>5</b> · 1 medio</td>
+        <td class="num">00:01</td>
+        <td>La Nación</td>
+        <td><a href="https://www.lanacion.com.ar/politica/bullrich-y-santilli-de-la-cooperacion-mutua-a-la-desconfianza-el-trasfondo-de-una-nueva-pulseada-nid14122026/" target="_blank" rel="noopener">Bullrich y Santilli: de la cooperación mutua a la desconfianza, el trasfondo de una nueva pulseada</a><div class="baj">El acuerdo con las universidades que buscó capitalizar la senadora volvió a poner de manifiesto las diferencias con el ministro; desde el Gobierno minimizaron sus gestiones</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Negociación política" data-medio="Página/12" data-texto="la motosierra deja a la ciencia argentina al borde del knock out el ajuste en los organismos fue “brutal” y 2027 no parece ser mejor, sino todo lo contrario: si se aprueba el presupuesto del oficialismo, los fondos disponibles equivaldrían al 0,17 del pbi, un valor comparable a 2002. ">
+        <td class="tema-col"><b>6</b> · 1 medio</td>
+        <td class="num">00:01</td>
+        <td>Página/12</td>
+        <td><a href="https://www.pagina12.com.ar/2026/12/13/la-motosierra-deja-a-la-ciencia-argentina-al-borde-del-knock-out/" target="_blank" rel="noopener">La motosierra deja a la ciencia argentina al borde del knock out</a><div class="baj">El ajuste en los organismos fue “brutal” y 2027 no parece ser mejor, sino todo lo contrario: si se aprueba el presupuesto del oficialismo, los fondos disponibles equivaldrían al 0,17 del PBI, un valor comparable a 2002.</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Negociación política" data-medio="Página/12" data-texto="bullrich se postula como la opción “madura” en contraste con milei la senadora aprovechó las negociaciones con las universidades para mostrarse como la opción “seria” para el círculo rojo. ">
+        <td class="tema-col"><b>7</b> · 1 medio</td>
+        <td class="num">00:01</td>
+        <td>Página/12</td>
+        <td><a href="https://www.pagina12.com.ar/2026/12/13/bullrich-se-postula-como-la-opcion-madura-en-contraste-con-milei/" target="_blank" rel="noopener">Bullrich se postula como la opción “madura” en contraste con Milei</a><div class="baj">La senadora aprovechó las negociaciones con las universidades para mostrarse como la opción “seria” para el círculo rojo.</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Otro" data-medio="Boletín Oficial" data-texto="ley 27831: disposiciones. inviolabilidad de la propiedad privada ley 27.831">
+        <td class="tema-col"><b>8</b> · 1 medio<br>Ley 27.831</td>
+        <td class="num">00:00</td>
+        <td>Boletín Oficial</td>
+        <td><a href="https://www.boletinoficial.gob.ar/detalleAviso/primera/351719/20261214" target="_blank" rel="noopener">Ley 27831: Disposiciones.</a><div class="baj">Inviolabilidad De La Propiedad Privada</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Otro" data-medio="Boletín Oficial" data-texto="decreto 1495/2026: promúlgase la ley n° 27.831.  ley 27.831">
+        <td class="tema-col"><b>9</b> · 1 medio<br>Ley 27.831</td>
+        <td class="num">00:00</td>
+        <td>Boletín Oficial</td>
+        <td><a href="https://www.boletinoficial.gob.ar/detalleAviso/primera/351720/20261214" target="_blank" rel="noopener">Decreto 1495/2026: Promúlgase la Ley N° 27.831.</a></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Otro" data-medio="Clarín" data-texto="promesa de milei con el amigo americano, vuelve el dedazo al pj y alberto otra vez de anfitrión el gobierno busca acelerar en el senado el aval al nuevo tratado bilateral con estados unidos antes del recambio legislativo en washington. el peronismo postergó sus definiciones partidarias hasta conocer el destino de la reforma electoral que suspende las paso. en paralelo, ricardo quintela y… ">
+        <td class="tema-col"><b>10</b> · 1 medio</td>
+        <td class="num">18:58</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/politica/promesa-milei-amigo-americano-vuelve-dedazo-pj-alberto-vez-anfitrion_0_c9gnNn9W0X.html" target="_blank" rel="noopener">Promesa de Milei con el amigo americano, vuelve el dedazo al PJ y Alberto otra vez de anfitrión</a><div class="baj">El Gobierno busca acelerar en el Senado el aval al nuevo tratado bilateral con Estados Unidos antes del recambio legislativo en Washington. El peronismo postergó sus definiciones partidarias hasta conocer el destino de la reforma electoral que suspende las PASO. En paralelo, Ricardo Quintela y…</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Negociación política" data-medio="La Nación" data-texto="la puja con petri: cornejo busca dar marcha atrás con las paso en mendoza y avanzar con un “candidato único” a pesar de que defendió las primarias, el gobernador se muestra en sintonía con milei; su objetivo es obturar la postulación del diputado nacional, quien asegura que llevará el sello de lla ">
+        <td class="tema-col"><b>11</b> · 1 medio</td>
+        <td class="num">17:56</td>
+        <td>La Nación</td>
+        <td><a href="https://www.lanacion.com.ar/politica/la-puja-con-petri-cornejo-busca-dar-marcha-atras-con-las-paso-en-mendoza-y-avanzar-con-un-candidato-nid13122026/" target="_blank" rel="noopener">La puja con Petri: Cornejo busca dar marcha atrás con las PASO en Mendoza y avanzar con un “candidato único”</a><div class="baj">A pesar de que defendió las primarias, el gobernador se muestra en sintonía con Milei; su objetivo es obturar la postulación del diputado nacional, quien asegura que llevará el sello de LLA</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Otro" data-medio="Clarín" data-texto="tolosa paz pidió una primaria para &#34;dirimir las diferencias&#34; del peronismo y aseguró que &#34;no hay riesgo de ruptura&#34; la diputada nacional advirtió que milei quiere suspender las paso para &#34;tirar leña al fuego&#34; de la interna del pj. llamó a resolver las diferencias en una primaria &#34;de cara a la sociedad&#34;. ">
+        <td class="tema-col"><b>12</b> · 1 medio</td>
+        <td class="num">13:57</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/politica/tolosa-paz-pidio-primaria-dirimir-diferencias-peronismo-aseguro-riesgo-ruptura_0_IEJ3TqwFCj.html" target="_blank" rel="noopener">Tolosa Paz pidió una primaria para &#34;dirimir las diferencias&#34; del peronismo y aseguró que &#34;no hay riesgo de ruptura&#34;</a><div class="baj">La diputada nacional advirtió que Milei quiere suspender las PASO para &#34;tirar leña al fuego&#34; de la interna del PJ. Llamó a resolver las diferencias en una primaria &#34;de cara a la sociedad&#34;.</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Proyecto" data-medio="El Cronista" data-texto="los pactos de karina, las paso del peronismo y por qué la pelea con la iglesia va más allá de la pobreza en lo más alto del poder libertario recalibran el proyecto de poder territorial para no poner en peligro la reelección de milei. mientras una parte del peronismo diseña un sistema de internas en vísperas de que el congreso las suspenda esta semana. y detrás de la embestida presidencial contra… ">
+        <td class="tema-col"><b>13</b> · 1 medio</td>
+        <td class="num">13:02</td>
+        <td>El Cronista</td>
+        <td><a href="https://www.cronista.com/economia-politica/los-pactos-de-karina-las-paso-del-peronismo-y-por-que-la-pelea-con-la-iglesia-va-mas-alla-de-la-pobreza/" target="_blank" rel="noopener">Los pactos de Karina, las PASO del peronismo y por qué la pelea con la Iglesia va más allá de la pobreza</a><div class="baj">En lo más alto del poder libertario recalibran el proyecto de poder territorial para no poner en peligro la reelección de Milei. Mientras una parte del peronismo diseña un sistema de internas en vísperas de que el Congreso las suspenda esta semana. Y detrás de la embestida presidencial contra…</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Proyecto" data-medio="Parlamentario.com" data-texto="semana de superacción en el congreso: seis proyectos y dos sesiones maratónicas una agenda legislativa cargada de iniciativas de alto impacto marcará las sesiones del miércoles y jueves en ambas cámaras. el oficialismo buscará avanzar con proyectos clave, en medio de negociaciones con los bloques dialoguistas, mientras diputados prepara una intensa jornada de comisiones para… ">
+        <td class="tema-col"><b>14</b> · 1 medio</td>
+        <td class="num">12:20</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/13/semana-de-superaccion-en-el-congreso-seis-proyectos-y-dos-sesiones-maratonicas/" target="_blank" rel="noopener">Semana de superacción en el Congreso: seis proyectos y dos sesiones maratónicas</a><div class="baj">Una agenda legislativa cargada de iniciativas de alto impacto marcará las sesiones del miércoles y jueves en ambas cámaras. El oficialismo buscará avanzar con proyectos clave, en medio de negociaciones con los bloques dialoguistas, mientras Diputados prepara una intensa jornada de comisiones para…</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Proyecto" data-medio="Parlamentario.com" data-texto="paulón acudió a la onu por la causa $libra y denunció un intento de garantizar la impunidad de milei el diputado nacional presentó una comunicación formal ante la relatoría especial sobre la independencia de los magistrados y abogados. advirtió sobre una presunta politización de la justicia, cuestionó las designaciones impulsadas por el gobierno y pidió una intervención internacional para evitar… ">
+        <td class="tema-col"><b>15</b> · 1 medio</td>
+        <td class="num">10:56</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/13/paulon-acudio-a-la-onu-por-la-causa-libra-y-denuncio-un-intento-de-garantizar-la-impunidad-de-milei/" target="_blank" rel="noopener">Paulón acudió a la ONU por la causa $LIBRA y denunció un intento de garantizar la impunidad de Milei</a><div class="baj">El diputado nacional presentó una comunicación formal ante la Relatoría Especial sobre la independencia de los magistrados y abogados. Advirtió sobre una presunta politización de la Justicia, cuestionó las designaciones impulsadas por el Gobierno y pidió una intervención internacional para evitar…</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Otro" data-medio="Perfil" data-texto="nadia márquez, la némesis de bullrich es la senadora por neuquén y espada de los menem en el senado. verticalismo con karina y confrontación con la aliada de milei. leer más ">
+        <td class="tema-col"><b>16</b> · 1 medio</td>
+        <td class="num">10:02</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/nadia-marquez-la-nemesis-de-bullrich-a7yYj3q4ppAa" target="_blank" rel="noopener">Nadia Márquez, la némesis de Bullrich</a><div class="baj">Es la senadora por Neuquén y espada de los Menem en el Senado. Verticalismo con Karina y confrontación con la aliada de Milei. Leer más</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Comisión" data-medio="Infobae" data-texto="kicillof se encamina a conseguir dos leyes clave, pero sigue la puja para destrabar la reelección de los intendentes el ejecutivo consiguió dictamen para tratar el presupuesto y la ley fiscal del 2027 el próximo jueves en diputados. siguen las negociaciones por el endeudamiento y las reelecciones indefinidas ">
+        <td class="tema-col"><b>17</b> · 1 medio</td>
+        <td class="num">02:51</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/12/13/kicillof-se-encamina-a-conseguir-dos-leyes-clave-pero-sigue-la-puja-para-destrabar-la-reeleccion-de-los-intendentes/" target="_blank" rel="noopener">Kicillof se encamina a conseguir dos leyes clave, pero sigue la puja para destrabar la reelección de los intendentes</a><div class="baj">El Ejecutivo consiguió dictamen para tratar el Presupuesto y la Ley Fiscal del 2027 el próximo jueves en Diputados. Siguen las negociaciones por el endeudamiento y las reelecciones indefinidas</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Comisión</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Otro" data-medio="Infobae" data-texto="círculo rojo: tensión de fin de año entre el gobierno y la iglesia, apenas un mes después de la visita del papa el ataque de milei a la uca por las mediciones de pobreza reavivó las diferencias latentes con los obispos. la última y única reunión formal con la cea, del 2024. el encuentro multisectorial en quilmes del mes pasado. los nexos con el peronismo. la influencia en el congreso y la legislatura… ">
+        <td class="tema-col"><b>18</b> · 1 medio</td>
+        <td class="num">02:46</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/12/13/circulo-rojo-tension-de-fin-de-ano-entre-el-gobierno-y-la-iglesia-apenas-un-mes-despues-de-la-visita-del-papa/" target="_blank" rel="noopener">Círculo rojo: tensión de fin de año entre el Gobierno y la Iglesia, apenas un mes después de la visita del Papa</a><div class="baj">El ataque de Milei a la UCA por las mediciones de pobreza reavivó las diferencias latentes con los obispos. La última y única reunión formal con la CEA, del 2024. El encuentro multisectorial en Quilmes del mes pasado. Los nexos con el peronismo. La influencia en el Congreso y la Legislatura…</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Negociación política" data-medio="Senado (prensa)" data-texto="el congreso se ilumina de azul en homenaje a manuel dorrego el palacio se ilumina de color azul homenajeando al político argentino manuel dorrego, quien fue referente del naciente federalismo rioplatense y dos veces gobernador de la provincia de buenos aires. ">
+        <td class="tema-col"><b>19</b> · 1 medio</td>
+        <td class="num">00:00</td>
+        <td>Senado (prensa)</td>
+        <td><a href="https://www.senado.gob.ar/prensa/24717/noticias" target="_blank" rel="noopener">EL CONGRESO SE ILUMINA DE AZUL EN HOMENAJE A MANUEL DORREGO</a><div class="baj">El Palacio se ilumina de color azul homenajeando al político argentino Manuel Dorrego, quien fue referente del naciente federalismo rioplatense y dos veces gobernador de la Provincia de Buenos Aires.</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+
+<footer id="fuentes">
+  <div class="panel">
+    <b>Fuentes.</b> Corrida del 2026-12-14 a las 00:45 hs (hora argentina) ·
+    <span class="estado-ok">21 respondieron bien</span>.
+<div class="meta" style="margin-top:6px">X/Twitter: no se consultó (desactivado en cuentas_x.yaml).</div>  </div>
+</footer>
+</div>
+<div id="tip" role="tooltip"></div>
+
+<script>
+(function () {
+  // Tooltip para barras y columnas
+  var tip = document.getElementById('tip');
+  document.addEventListener('mousemove', function (ev) {
+    var el = ev.target.closest('[data-tip]');
+    if (!el) { tip.style.opacity = 0; return; }
+    tip.textContent = el.getAttribute('data-tip');
+    var x = Math.min(ev.clientX + 12, window.innerWidth - tip.offsetWidth - 8);
+    tip.style.left = x + 'px';
+    tip.style.top = (ev.clientY + 14) + 'px';
+    tip.style.opacity = 1;
+  });
+
+  // Filtros de la tabla
+  var filas = Array.prototype.slice.call(document.querySelectorAll('#tabla tbody tr'));
+  var campos = { camara: document.getElementById('f-camara'), tipo: document.getElementById('f-tipo'),
+                 medio: document.getElementById('f-medio') };
+  var texto = document.getElementById('f-texto');
+  var cuenta = document.getElementById('cuenta');
+  function quitarTildes(s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+  function aplicar() {
+    var q = quitarTildes(texto.value.trim().toLowerCase());
+    var visibles = 0;
+    filas.forEach(function (tr) {
+      var ok = Object.keys(campos).every(function (k) { return !campos[k].value || tr.dataset[k] === campos[k].value; });
+      if (ok && q) ok = quitarTildes(tr.dataset.texto).indexOf(q) !== -1;
+      tr.hidden = !ok;
+      if (ok) visibles++;
+    });
+    cuenta.textContent = 'Mostrando ' + visibles + ' de ' + filas.length + ' notas';
+  }
+  Object.keys(campos).forEach(function (k) { campos[k].addEventListener('change', aplicar); });
+  texto.addEventListener('input', aplicar);
+  aplicar();
+})();
+</script>
+</body>
+</html>
