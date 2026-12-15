@@ -1,0 +1,1137 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Congreso · 2026-12-15</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e; --muted: #6d6b65;
+  --grid: #e1e0d9; --axis: #c3c2b7; --ring: rgba(11,11,11,.10); --wash: #f0efec;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --deemph: #aeaca4;
+  --link: #1c5cab; --good: #006300; --critical: #d03b3b; --warning-ink: #8a5a00;
+  --sesion-bg: #eef4fc;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --ink: #ffffff; --ink-2: #c3c2b7; --muted: #9a988f;
+    --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,.10); --wash: #262624;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --deemph: #4a4945;
+    --link: #86b6ef; --good: #0ca30c; --critical: #e66767; --warning-ink: #fab219;
+    --sesion-bg: #17263a;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d; --surface: #1a1a19; --ink: #ffffff; --ink-2: #c3c2b7; --muted: #9a988f;
+  --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,.10); --wash: #262624;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --deemph: #4a4945;
+  --link: #86b6ef; --good: #0ca30c; --critical: #e66767; --warning-ink: #fab219;
+  --sesion-bg: #17263a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 24px 16px 48px; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; margin-bottom: 20px; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+h1 { font-size: 26px; margin: 2px 0 0; font-weight: 650; }
+h2 { font-size: 13px; font-weight: 650; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); margin: 32px 0 12px; }
+.meta { color: var(--ink-2); font-size: 13px; }
+.panel { background: var(--surface); border-radius: 12px; box-shadow: 0 0 0 1px var(--ring); }
+
+/* KPIs */
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.kpi { padding: 14px 16px; }
+.kpi .lbl { font-size: 13px; color: var(--ink-2); }
+.kpi .val { font-size: 34px; font-weight: 650; line-height: 1.15; margin-top: 2px; }
+.kpi .sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.kpi .sub.up { color: var(--good); }
+.kpi.alerta .val { color: var(--critical); }
+.icono { display: inline-block; width: 1em; text-align: center; }
+
+/* Tarjetas top */
+.top { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+.card { padding: 14px 16px 12px; display: flex; flex-direction: column; gap: 8px; }
+.card.primero { grid-column: 1 / -1; }
+.card-head { display: flex; align-items: center; gap: 10px; }
+.puesto { width: 26px; height: 26px; border-radius: 50%; background: var(--wash); display: grid; place-items: center;
+  font-weight: 650; font-size: 13px; color: var(--ink-2); flex: none; }
+.cobertura { font-size: 13px; color: var(--ink-2); display: flex; align-items: center; gap: 8px; }
+.cobertura b { font-size: 20px; color: var(--ink); font-weight: 650; }
+.pips { display: inline-flex; gap: 2px; }
+.pips i { width: 8px; height: 8px; border-radius: 2px; background: var(--s1); display: block; }
+.card h3 { margin: 0; font-size: 17px; line-height: 1.3; font-weight: 600; }
+.card.primero h3 { font-size: 21px; }
+.card h3 a { color: var(--ink); }
+.card p.bajada { margin: 0; color: var(--ink-2); font-size: 14px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--wash); color: var(--ink-2);
+  display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.chip.proyecto { box-shadow: inset 0 0 0 1px var(--axis); background: transparent; color: var(--ink); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex: none; display: inline-block; }
+.dot.c1 { background: var(--s1); } .dot.c2 { background: var(--s2); } .dot.c3 { background: var(--s3); }
+.medios { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; margin-top: auto;
+  padding-top: 8px; border-top: 1px solid var(--grid); }
+
+/* Agenda */
+.agenda { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+.dia { padding: 12px 14px; }
+.dia h4 { margin: 0 0 8px; font-size: 14px; font-weight: 650; display: flex; gap: 8px; align-items: center; }
+.hoy-tag { font-size: 11px; font-weight: 650; text-transform: uppercase; letter-spacing: .05em; background: var(--s1); color: #fff;
+  padding: 1px 6px; border-radius: 4px; }
+.ev { display: grid; grid-template-columns: 44px 1fr; gap: 2px 8px; padding: 6px 0; border-top: 1px solid var(--grid); font-size: 13.5px; }
+.ev:first-of-type { border-top: 0; }
+.ev .hora { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.ev .tit { font-weight: 550; display: flex; gap: 6px; align-items: baseline; }
+.ev .tit .dot { transform: translateY(-1px); }
+.ev .det { grid-column: 2; color: var(--ink-2); font-size: 12.5px; }
+.ev.sesion { background: var(--sesion-bg); margin: 0 -8px; padding: 8px; border-radius: 8px; border-top: 0; }
+.ev.sesion .tit { font-weight: 700; }
+.ev.suspendida .tit span.t { text-decoration: line-through; color: var(--muted); }
+.tag { font-size: 11px; font-weight: 650; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2); }
+.tag.warn { color: var(--warning-ink); }
+details summary { cursor: pointer; color: var(--muted); font-size: 12px; list-style: none; }
+details summary::-webkit-details-marker { display: none; }
+details[open] summary { margin-bottom: 2px; }
+.vacio { color: var(--muted); font-size: 13.5px; padding: 12px 14px; }
+
+/* Gráficos */
+.graficos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.graf { padding: 14px 16px 16px; }
+.graf.ancho { grid-column: 1 / -1; }
+.graf h3 { margin: 0; font-size: 15px; font-weight: 600; }
+.graf .nota { font-size: 12.5px; color: var(--muted); margin: 2px 0 12px; }
+.leyenda { display: flex; gap: 14px; font-size: 12.5px; color: var(--ink-2); margin: -4px 0 10px; }
+.leyenda span { display: inline-flex; align-items: center; gap: 6px; }
+.key-bar { width: 14px; height: 8px; border-radius: 2px; background: var(--s1); }
+.key-tick { width: 2px; height: 14px; background: var(--ink); }
+.barras { display: grid; grid-template-columns: minmax(90px, 34%) 1fr; gap: 4px 10px; align-items: center; }
+.barras .lbl { font-size: 13px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.track { position: relative; height: 22px; display: flex; align-items: center; border-left: 1px solid var(--axis); }
+.bar { height: 16px; background: var(--s1); border-radius: 0 4px 4px 0; min-width: 2px; }
+.track .v { font-size: 12.5px; color: var(--ink-2); margin-left: 6px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tick { position: absolute; top: 1px; bottom: 1px; width: 2px; background: var(--ink); border-radius: 1px;
+  box-shadow: 0 0 0 2px var(--surface); }
+.columnas { display: flex; align-items: flex-end; gap: 2px; height: 150px; border-bottom: 1px solid var(--axis); padding: 18px 0 0; }
+.col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; position: relative; }
+.col .c { width: 100%; max-width: 24px; background: var(--deemph); border-radius: 4px 4px 0 0; min-height: 2px; }
+.col.hoy .c { background: var(--s1); }
+.col .cap { font-size: 12.5px; font-weight: 650; margin-bottom: 4px; }
+.col.sin-datos .c { background: transparent; box-shadow: inset 0 0 0 1px var(--grid); height: 100%; border-radius: 4px 4px 0 0; }
+.ejes { display: flex; gap: 2px; margin-top: 6px; }
+.ejes span { flex: 1; text-align: center; font-size: 11.5px; color: var(--muted); }
+.ejes span.hoy { color: var(--ink); font-weight: 650; }
+[data-tip] { cursor: default; }
+#tip { position: fixed; pointer-events: none; z-index: 10; background: var(--ink); color: var(--surface); font-size: 12.5px;
+  padding: 6px 9px; border-radius: 6px; max-width: 320px; opacity: 0; transition: opacity .08s; }
+
+/* Tabla */
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--grid); }
+.filtros select, .filtros input { font: inherit; font-size: 13.5px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--axis);
+  background: var(--surface); color: var(--ink); }
+.filtros input { flex: 1; min-width: 160px; }
+.filtros .cuenta { font-size: 12.5px; color: var(--muted); margin-left: auto; }
+.tabla-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th { text-align: left; font-size: 12px; font-weight: 600; color: var(--muted); padding: 8px 10px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+td { padding: 8px 10px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+td.num { font-variant-numeric: tabular-nums; color: var(--ink-2); white-space: nowrap; }
+td .baj { color: var(--ink-2); font-size: 12.5px; margin-top: 2px; }
+tr.inicio-tema td { border-top: 2px solid var(--axis); }
+td.tema-col { color: var(--ink-2); font-size: 12.5px; min-width: 150px; }
+tr[hidden] { display: none; }
+
+/* X y pie */
+.tuits { padding: 4px 14px; }
+.tuit { padding: 8px 0; border-top: 1px solid var(--grid); font-size: 13.5px; }
+.tuit:first-child { border-top: 0; }
+footer { margin-top: 32px; font-size: 13px; color: var(--ink-2); }
+footer .panel { padding: 12px 14px; }
+footer ul { margin: 6px 0 0; padding-left: 18px; }
+footer li { margin: 2px 0; overflow-wrap: anywhere; }
+.estado-ok { color: var(--good); font-weight: 600; }
+.estado-mal { color: var(--critical); font-weight: 600; }
+
+@media (max-width: 760px) {
+  .kpis { grid-template-columns: 1fr 1fr; }
+  .graficos { grid-template-columns: 1fr; }
+  .top, .agenda { grid-template-columns: 1fr; }
+  h1 { font-size: 22px; }
+  .kpi .val { font-size: 28px; }
+}
+@media print {
+  .filtros, #tip { display: none; }
+  body { background: #fff; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div>
+    <div class="eyebrow">Monitor del Congreso</div>
+    <h1>Martes 15 de diciembre de 2026</h1>
+  </div>
+  <div class="meta"><a href="archivo.html">Días anteriores</a> · Corrida 01:55 hs · 20/21 fuentes respondieron · <a href="#fuentes">1 caída</a></div>
+</header>
+
+<section class="kpis" aria-label="Resumen">
+  <div class="panel kpi">
+    <div class="lbl">Notas sobre el Congreso</div>
+    <div class="val">70</div>
+      <div class="sub up">▲ +2% vs. promedio de 7 días (69)</div>
+  </div>
+  <div class="panel kpi"><div class="lbl">Temas</div><div class="val">35</div>
+    <div class="sub">8 cubiertos por 2+ medios</div></div>
+  <div class="panel kpi"><div class="lbl">Medios con cobertura</div><div class="val">14</div>
+    <div class="sub">incluye fuentes oficiales</div></div>
+  <div class="panel kpi alerta"><div class="lbl">Fuentes caídas</div>
+    <div class="val"><span class="icono" aria-hidden="true">!</span>1</div>
+    <div class="sub"><a href="#fuentes">ver cuáles</a></div></div>
+</section>
+
+<h2>Lo más cubierto</h2>
+<section class="top">
+  <article class="panel card primero">
+    <div class="card-head">
+      <span class="puesto">1</span>
+      <span class="cobertura"><b>11</b> medios
+        <span class="pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+· 16 notas</span>
+    </div>
+    <h3><a href="https://www.parlamentario.com/2026/12/14/el-gobierno-promulgo-la-ley-de-inviolabilidad-de-la-propiedad-privada/" target="_blank" rel="noopener">El Gobierno promulgó la Ley de Inviolabilidad de la Propiedad Privada</a></h3>
+<p class="bajada">La norma fue publicada este lunes en el Boletín Oficial. Se restituye la Ley de Tierras. Cambios en expropiaciones, desalojos y el Registro de la Propiedad Inmueble. La entrada El Gobierno promulgó la Ley de Inviolabilidad de la Propiedad Privada se publicó primero en Parlamentario .</p>    <div class="chips">
+      <span class="chip"><span class="dot "></span>Sin determinar</span>
+      <span class="chip">Otro</span>
+<span class="chip proyecto">Inviolabilidad de la propiedad privada</span>    </div>
+    <div class="medios">
+<a href="https://www.parlamentario.com/2026/12/14/el-gobierno-promulgo-la-ley-de-inviolabilidad-de-la-propiedad-privada/" target="_blank" rel="noopener" title="El Gobierno promulgó la Ley de Inviolabilidad de la Propiedad Privada">Parlamentario.com ↗</a><a href="https://www.pagina12.com.ar/2026/12/14/desalojos-expres-y-trabas-a-las-expropiaciones-el-gobierno-promulgo-la-ley-de-inviolabilidad-de-la-propiedad-privada/" target="_blank" rel="noopener" title="Desalojos exprés y trabas a las expropiaciones: el Gobierno promulgó la Ley de Inviolabilidad de la Propiedad Privada">Página/12 ↗</a><a href="https://www.clarin.com/arq/complejo-realiza-muestra-estilo-pilar-reune-propiedad-privada-hoteleria_0_CsY3miYNO1.html" target="_blank" rel="noopener" title="Cómo es el complejo donde se realiza la muestra Estilo Pilar, que reúne propiedad privada con hotelería">Clarín ↗</a><a href="https://www.ambito.com/real-estate/desalojos-expres-que-cambia-inquilinos-y-propietarios-la-nueva-ley-propiedad-privada-n6347601" target="_blank" rel="noopener" title="Desalojos exprés: qué cambia para inquilinos y propietarios la nueva ley de Propiedad Privada">Ámbito ↗</a><a href="https://tn.com.ar/economia/propiedades/2026/12/14/ley-de-inviolabilidad-de-la-propiedad-privada-como-puede-impactar-en-la-oferta-y-los-precios-de-los-alquileres/" target="_blank" rel="noopener" title="Ley de Inviolabilidad de la Propiedad Privada: cómo puede impactar en la oferta y los precios de los alquileres">TN ↗</a><a href="https://www.eldiarioar.com/politica/promulgo-ley-inviolabilidad-propiedad-privada-principales-cambios_1_13734549.html" target="_blank" rel="noopener" title="Se promulgó la Ley de Inviolabilidad de la Propiedad Privada: los principales cambios">elDiarioAR ↗</a><a href="https://www.c5n.com/politica/el-gobierno-promulgo-la-ley-inviolabilidad-la-propiedad-privada-como-seran-los-nuevos-desalojos-expres-n256986" target="_blank" rel="noopener" title="El Gobierno promulgó la Ley de Inviolabilidad de la Propiedad Privada: cómo serán los nuevos desalojos exprés">C5N ↗</a><a href="https://www.perfil.com/politica/desalojos-que-cambia-con-la-nueva-ley-de-propiedad-privada-para-duenos-inquilinos-y-ocupantes-aDyyj0l68vtx" target="_blank" rel="noopener" title="Desalojos: qué cambia con la nueva ley de propiedad privada para dueños, inquilinos y ocupantes">Perfil ↗</a><a href="https://www.ambito.com/politica/el-gobierno-promulgo-la-ley-inviolabilidad-la-propiedad-privada-cuales-son-los-cambios-n6355517" target="_blank" rel="noopener" title="El Gobierno promulgó la ley de Inviolabilidad de la Propiedad Privada: cuáles son los cambios">Ámbito ↗</a><a href="https://www.ambito.com/economia/el-gobierno-promulgo-la-ley-inviolabilidad-la-propiedad-privada-que-cambia-hoy-n6355497" target="_blank" rel="noopener" title="El Gobierno promulgó la Ley de Inviolabilidad de la Propiedad Privada: qué cambia desde hoy">Ámbito ↗</a><a href="https://www.a24.com/politica/el-gobierno-promulgo-la-ley-inviolabilidad-la-propiedad-privada-los-principales-cambios-desalojos-y-expropiaciones-n1625476" target="_blank" rel="noopener" title="El Gobierno promulgó la Ley de Inviolabilidad de la Propiedad Privada: los principales cambios en desalojos y expropiaciones">A24 ↗</a><a href="https://www.perfil.com/politica/el-gobierno-promulgo-la-ley-de-inviolabilidad-de-la-propiedad-privada-aRFyM5e7SymF" target="_blank" rel="noopener" title="El Gobierno promulgó la Ley de Inviolabilidad de la Propiedad Privada">Perfil ↗</a><a href="https://www.infobae.com/politica/2026/12/14/promulgaron-la-ley-inviolabilidad-de-la-propiedad-privada-que-dice-sobre-los-desalojos/" target="_blank" rel="noopener" title="Promulgaron la Ley Inviolabilidad de la Propiedad Privada: qué dice sobre los desalojos">Infobae ↗</a><a href="https://tn.com.ar/politica/2026/12/14/el-gobierno-promulgo-la-ley-de-propiedad-privada-que-cambia-en-los-desalojos-y-las-expropiaciones/" target="_blank" rel="noopener" title="El Gobierno promulgó la Ley de Inviolabilidad de la Propiedad Privada: qué cambia en los desalojos y las expropiaciones">TN ↗</a><a href="https://www.clarin.com/politica/gobierno-promulgo-ley-inviolabilidad-propiedad-privada-principales-cambios_0_essTtkKN7P.html" target="_blank" rel="noopener" title="El Gobierno promulgó la Ley de Inviolabilidad de la Propiedad Privada: los principales cambios">Clarín ↗</a><a href="https://www.lanacion.com.ar/politica/el-gobierno-promulgo-la-ley-de-inviolabilidad-de-la-propiedad-privada-nid14122026/" target="_blank" rel="noopener" title="El Gobierno promulgó la Ley de Inviolabilidad de la Propiedad Privada">La Nación ↗</a>    </div>
+  </article>
+  <article class="panel card ">
+    <div class="card-head">
+      <span class="puesto">2</span>
+      <span class="cobertura"><b>5</b> medios
+        <span class="pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+· 9 notas</span>
+    </div>
+    <h3><a href="https://www.a24.com/politica/el-diputado-lla-jairo-guzman-apunto-contra-santiago-caputo-la-muerte-del-funcionario-del-pami-santa-cruz-n1625817" target="_blank" rel="noopener">El diputado de LLA Jairo Guzmán apuntó contra Santiago Caputo tras la muerte del funcionario del PAMI de Santa Cruz</a></h3>
+    <div class="chips">
+      <span class="chip"><span class="dot c1"></span>Diputados</span>
+      <span class="chip">Negociación política</span>
+    </div>
+    <div class="medios">
+<a href="https://www.a24.com/politica/el-diputado-lla-jairo-guzman-apunto-contra-santiago-caputo-la-muerte-del-funcionario-del-pami-santa-cruz-n1625817" target="_blank" rel="noopener" title="El diputado de LLA Jairo Guzmán apuntó contra Santiago Caputo tras la muerte del funcionario del PAMI de Santa Cruz">A24 ↗</a><a href="https://www.perfil.com/politica/la-denunciante-del-pami-de-santa-cruz-aseguro-que-el-diputado-guzman-la-llamo-para-silenciarla-aF0rp9y2x4dV" target="_blank" rel="noopener" title="La denunciante del PAMI de Santa Cruz aseguró que el diputado Guzmán la llamó para silenciarla">Perfil ↗</a><a href="https://www.perfil.com/politica/escandalo-en-el-pami-entre-el-silencio-del-gobierno-acusaciones-firmes-y-ambiciones-politicas-aBeA12L5fBym" target="_blank" rel="noopener" title="Escándalo en el PAMI: entre el silencio del Gobierno, acusaciones firmes y ambiciones políticas">Perfil ↗</a><a href="https://www.clarin.com/politica/separan-pami-santa-cruz-hermano-funcionario-fallecido-investigado-presuntas-coimas_0_OhUonC09CF.html" target="_blank" rel="noopener" title="Separan del PAMI Santa Cruz al hermano del funcionario fallecido e investigado por presuntas coimas">Clarín ↗</a><a href="https://www.lanacion.com.ar/politica/el-diputado-que-responsabilizo-a-santiago-caputo-por-lo-ocurrido-en-el-pami-de-santa-cruz-quiere-ser-nid14122026/" target="_blank" rel="noopener" title="El diputado que responsabilizó a Santiago Caputo por lo ocurrido en el PAMI de Santa Cruz quiere ser gobernador">La Nación ↗</a><a href="https://www.perfil.com/modo-fontevecchia/como-fue-la-muerte-del-funcionario-del-pami-en-santa-cruz-corrupcion-e-hipotesis-de-suicidio-aTcp22J904Er" target="_blank" rel="noopener" title="Cómo fue la muerte del funcionario del PAMI en Santa Cruz: corrupción e hipótesis de suicidio">Perfil ↗</a><a href="https://www.perfil.com/politica/santiago-caputo-lo-unico-que-importa-es-que-el-presidente-reelija-aNBdI0X7i6wX" target="_blank" rel="noopener" title="Santiago Caputo: &#34;Lo único que importa es que el Presidente reelija&#34;">Perfil ↗</a><a href="https://www.perfil.com/politica/quien-es-jairo-guzman-el-diputado-que-denuncio-a-santiago-caputo-ahLvW8O0FSbX" target="_blank" rel="noopener" title="Quién es Jairo Guzmán, el diputado que denunció a Santiago Caputo">Perfil ↗</a><a href="https://www.letrap.com.ar/congreso/diputados-lla-no-avala-la-denuncia-guzman-contra-santiago-caputo-pero-lo-deja-seguir-el-bloque-n5428994" target="_blank" rel="noopener" title="Diputados: LLA no avala la denuncia de Guzmán contra Santiago Caputo, pero lo deja seguir en el bloque">Letra P ↗</a>    </div>
+  </article>
+  <article class="panel card ">
+    <div class="card-head">
+      <span class="puesto">3</span>
+      <span class="cobertura"><b>5</b> medios
+        <span class="pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+· 7 notas</span>
+    </div>
+    <h3><a href="https://www.infobae.com/politica/2026/12/14/con-milei-en-estados-unidos-el-oficialismo-enfrenta-una-semana-decisiva-en-el-congreso-y-de-nuevas-tensiones-internas/" target="_blank" rel="noopener">Con Milei en Estados Unidos, el oficialismo enfrenta una semana decisiva en el Congreso y de nuevas tensiones internas</a></h3>
+<p class="bajada">Con una intensa agenda que incluye su participación en la Cumbre del G20, Milei permanecerá la semana completa en Estados Unidos. Karina Milei no viajó y sigue de cerca el escenario legislativo y las conversaciones electorales. Nueva reunión de la mesa política</p>    <div class="chips">
+      <span class="chip"><span class="dot c3"></span>Ambas</span>
+      <span class="chip">Negociación política</span>
+<span class="chip proyecto">Presupuesto 2027</span>    </div>
+    <div class="medios">
+<a href="https://www.infobae.com/politica/2026/12/14/con-milei-en-estados-unidos-el-oficialismo-enfrenta-una-semana-decisiva-en-el-congreso-y-de-nuevas-tensiones-internas/" target="_blank" rel="noopener" title="Con Milei en Estados Unidos, el oficialismo enfrenta una semana decisiva en el Congreso y de nuevas tensiones internas">Infobae ↗</a><a href="https://www.infobae.com/politica/2026/12/14/en-medio-de-nuevas-tensiones-el-gobierno-suspendio-la-mesa-politica-prevista-para-este-martes/" target="_blank" rel="noopener" title="En medio de nuevas tensiones, el Gobierno suspendió la mesa política prevista para este martes">Infobae ↗</a><a href="https://www.pagina12.com.ar/2026/12/14/el-gobierno-busca-aprobar-proyectos-clave-en-el-congreso-pensando-en-la-reeleccion-de-2027/" target="_blank" rel="noopener" title="El Gobierno busca aprobar proyectos clave en el Congreso pensando en la reelección de 2027">Página/12 ↗</a><a href="https://www.ambito.com/politica/la-libertad-avanza-karina-milei-reune-la-mesa-el-peor-momento-la-interna-n6355650" target="_blank" rel="noopener" title="La Libertad Avanza: Karina Milei suspendió la reunión de la mesa política en medio de la interna">Ámbito ↗</a><a href="https://www.lanacion.com.ar/politica/karina-milei-sube-el-perfil-sin-su-hermano-en-el-pais-y-arranca-una-semana-con-mayor-protagonismo-nid14122026/" target="_blank" rel="noopener" title="Karina Milei sube el perfil sin su hermano en el país y arranca una semana con mayor protagonismo">La Nación ↗</a><a href="https://www.infobae.com/politica/2026/12/14/el-oficialismo-define-esta-semana-el-futuro-de-la-reforma-politica-y-el-presupuesto-2027-en-el-congreso/" target="_blank" rel="noopener" title="El oficialismo define esta semana el futuro de la reforma política y el Presupuesto 2027 en el Congreso">Infobae ↗</a><a href="https://www.perfil.com/politica/karina-milei-se-queda-en-la-argentina-y-toma-el-control-de-la-agenda-politica-mientras-javier-milei-viaja-al-g20-avv9A4z1AfoO" target="_blank" rel="noopener" title="Karina Milei se queda en la Argentina y toma el control de la agenda política mientras Javier Milei viaja al G20">Perfil ↗</a>    </div>
+  </article>
+  <article class="panel card ">
+    <div class="card-head">
+      <span class="puesto">4</span>
+      <span class="cobertura"><b>3</b> medios
+        <span class="pips" aria-hidden="true"><i></i><i></i><i></i></span>
+</span>
+    </div>
+    <h3><a href="https://www.lanacion.com.ar/politica/citan-a-un-hombre-de-bullrich-a-la-bicameral-de-inteligencia-del-congreso-y-el-pj-pone-la-lupa-sobre-nid14122026/" target="_blank" rel="noopener">Citan a un hombre de Bullrich a la Bicameral de Inteligencia del Congreso y el PJ pone la lupa sobre la custodia de Santiago Caputo</a></h3>
+<p class="bajada">La citación al director nacional de Inteligencia Criminal, Ricardo Ferrer Picado, surgió de Sebastián Pareja en medio de las diferencias de la senadora con la Casa Rosada; el PJ busca determinar si la SIDE asignó agentes a la custodia del asesor presidencial</p>    <div class="chips">
+      <span class="chip"><span class="dot c3"></span>Ambas</span>
+      <span class="chip">Proyecto</span>
+    </div>
+    <div class="medios">
+<a href="https://www.lanacion.com.ar/politica/citan-a-un-hombre-de-bullrich-a-la-bicameral-de-inteligencia-del-congreso-y-el-pj-pone-la-lupa-sobre-nid14122026/" target="_blank" rel="noopener" title="Citan a un hombre de Bullrich a la Bicameral de Inteligencia del Congreso y el PJ pone la lupa sobre la custodia de Santiago Caputo">La Nación ↗</a><a href="https://www.ambito.com/informacion-general/santa-cruz-una-denunciante-corrupcion-el-pami-pidio-custodia-y-una-perimetral-contra-un-diputado-nacional-n6355728" target="_blank" rel="noopener" title="Santa Cruz: una denunciante de corrupción en el PAMI pidió custodia y una perimetral contra un diputado nacional">Ámbito ↗</a><a href="https://www.perfil.com/politica/reclaman-en-el-congreso-que-la-side-informe-quien-ordeno-la-custodia-a-santiago-caputo-cuanto-cuesta-y-si-uso-fondos-reservados-af7ex5i8shcO" target="_blank" rel="noopener" title="Reclaman que la SIDE informe quién ordenó la custodia a Santiago Caputo y si usó fondos reservados">Perfil ↗</a>    </div>
+  </article>
+  <article class="panel card ">
+    <div class="card-head">
+      <span class="puesto">5</span>
+      <span class="cobertura"><b>2</b> medios
+        <span class="pips" aria-hidden="true"><i></i><i></i></span>
+</span>
+    </div>
+    <h3><a href="https://www.parlamentario.com/2026/12/14/diputados-va-por-el-dictamen-del-riir-y-el-mercado-de-carbono/" target="_blank" rel="noopener">Diputados va por el dictamen del RIIR y el Mercado de Carbono</a></h3>
+<p class="bajada">Además, las comisiones de Legislación General, Finanzas y Presupuesto y Hacienda van a recibir a cinco funcionarios para conocer el proyecto de Competitividad Financiera. La última reunión será en carácter informativo. La entrada Diputados va por el dictamen del RIIR y el Mercado de Carbono se…</p>    <div class="chips">
+      <span class="chip"><span class="dot c1"></span>Diputados</span>
+      <span class="chip">Comisión</span>
+    </div>
+    <div class="medios">
+<a href="https://www.parlamentario.com/2026/12/14/diputados-va-por-el-dictamen-del-riir-y-el-mercado-de-carbono/" target="_blank" rel="noopener" title="Diputados va por el dictamen del RIIR y el Mercado de Carbono">Parlamentario.com ↗</a><a href="https://www.pagina12.com.ar/2026/12/14/diputados-se-tratan-los-proyectos-de-inversiones-relevantes-y-mercado-de-carbono/" target="_blank" rel="noopener" title="Diputados: Se tratan los proyectos de Inversiones Relevantes y Mercado de Carbono">Página/12 ↗</a>    </div>
+  </article>
+</section>
+
+<h2>Agenda legislativa</h2>
+<section class="agenda">
+  <div class="panel dia">
+    <h4><span class="hoy-tag">Hoy</span>Martes 15 de diciembre</h4>
+    <div class="ev comision ">
+      <span class="hora">13:00</span>
+      <span class="tit"><span class="dot c1" title="Diputados"></span>
+        <span class="t">Plenario: Comunicaciones e informatica, Finanzas, Legislacion penal</span>
+</span>
+      <div class="det">
+<details><summary>Diputados · Sala 1 - Anexo &#34;A&#34; REUNIÓN CONJUNTA · ver temario</summary>Proyecto de ley de combate contra el juego ilegal. Ver citación · <a href="https://www.hcdn.gob.ar/_ext/parlamentaria.hcdn.gob.ar/comisiones/reuniones/1427/archivo/HHYS908GBKEZV86X.pdf" target="_blank" rel="noopener">citación</a></details>
+      </div>
+    </div>
+    <div class="ev comision ">
+      <span class="hora">14:00</span>
+      <span class="tit"><span class="dot c1" title="Diputados"></span>
+        <span class="t">Plenario: Presupuesto y hacienda, Industria</span>
+</span>
+      <div class="det">
+<details><summary>Diputados · Anexo &#34;C&#34; - 2° piso REUNIÓN CONJUNTA · ver temario</summary>Proyecto de ley mediante el cual se crea el Régimen de Incentivo para Inversiones Relevantes –RIIR–. Ver citación · <a href="https://www.hcdn.gob.ar/_ext/parlamentaria.hcdn.gob.ar/comisiones/reuniones/1425/archivo/BETANZHHDCXTVYC9.pdf" target="_blank" rel="noopener">citación</a></details>
+      </div>
+    </div>
+    <div class="ev comision ">
+      <span class="hora">15:30</span>
+      <span class="tit"><span class="dot c1" title="Diputados"></span>
+        <span class="t">Plenario: Recursos naturales y conservacion del ambiente humano, Presupuesto y hacienda</span>
+</span>
+      <div class="det">
+<details><summary>Diputados · Anexo &#34;C&#34; - 2° piso REUNIÓN CONJUNTA · ver temario</summary>Proyecto de ley sobre Marco Regulatorio del Mercado de Carbono. Ver citación · <a href="https://www.hcdn.gob.ar/_ext/parlamentaria.hcdn.gob.ar/comisiones/reuniones/1424/archivo/63PSVEAM8EDP8VVS.pdf" target="_blank" rel="noopener">citación</a></details>
+      </div>
+    </div>
+    <div class="ev comision ">
+      <span class="hora">16:00</span>
+      <span class="tit"><span class="dot c1" title="Diputados"></span>
+        <span class="t">Bicameral permanente de tramite legislativo - Ley 26122</span>
+</span>
+      <div class="det">
+<details><summary>Diputados · Salón Arturo Illia - Palacio Legislativo · ver temario</summary>TEMAS VARIOS. Decretos de Necesidad y Urgencia N° 62, 366 y 575/2025 y 867/2026. Decretos de Facultades Delegadas relativos a Nomenclatura Común del Mercosur. Rendición de Cuentas Ejercicio período 2026. · <a href="https://www.hcdn.gob.ar/_ext/parlamentaria.hcdn.gob.ar/comisiones/reuniones/1428/archivo/1XV31453Y6Y6AQC1.pdf" target="_blank" rel="noopener">citación</a></details>
+      </div>
+    </div>
+    <div class="ev comision ">
+      <span class="hora">17:00</span>
+      <span class="tit"><span class="dot c1" title="Diputados"></span>
+        <span class="t">Plenario: Legislacion general, Finanzas, Presupuesto y hacienda</span>
+</span>
+      <div class="det">
+<details><summary>Diputados · Anexo &#34;C&#34; - 2° piso - Informativa REUNIÓN CONJUNTA · ver temario</summary>INVITADOS Fueron invitados especialistas a fin de considerar el Proyecto de ley de Competitividad Financiera. Ver citación · <a href="https://www.hcdn.gob.ar/_ext/parlamentaria.hcdn.gob.ar/comisiones/reuniones/1426/archivo/GE28NMFS41YBSGGS.pdf" target="_blank" rel="noopener">citación</a></details>
+      </div>
+    </div>
+  </div>
+  <div class="panel dia">
+    <h4>Miércoles 16 de diciembre</h4>
+    <div class="ev sesion ">
+      <span class="hora">12:00</span>
+      <span class="tit"><span class="dot c1" title="Diputados"></span>
+        <span class="t">Diputados · Sesión especial</span>
+</span>
+      <div class="det">
+A SOLICITUD DEL DIPUTADO GABRIEL BORNORONI Y OTROS DIPUTADOS A fin de considerar el siguiente temario: - Orden del día 698. Reforma Electoral Integral. - Orden del día 514. Ley de Defensa de la Soberanía Nacional…<details><summary>ver temario completo</summary>A SOLICITUD DEL DIPUTADO GABRIEL BORNORONI Y OTROS DIPUTADOS A fin de considerar el siguiente temario: - Orden del día 698. Reforma Electoral Integral. - Orden del día 514. Ley de Defensa de la Soberanía Nacional. Establecimiento. - Orden del día 699. Actividades de elaboración, almacenaje, comercialización, mezcla y autoconsumo de Biocombustibles en el territorio nacional. Regulación.</details>      </div>
+    </div>
+  </div>
+  <div class="panel dia">
+    <h4>Viernes 18 de diciembre</h4>
+    <div class="ev comision ">
+      <span class="hora">10:00</span>
+      <span class="tit"><span class="dot c2" title="Senado"></span>
+        <span class="t">Audiencia pública de la Comisión de Acuerdos</span>
+</span>
+      <div class="det">
+<details><summary>Senado · Salón Azul, Palacio Legislativo · ver temario</summary>Temario: Expte. PE-330/26, Mensaje N° 287/26 que solicita acuerdo para designar vocal de la Cámara Federal de Apelaciones de San Martín, provincia de Buenos Aires, Sala II, al Dr. Germán Manuel Moldes. Expte. PE-331/26, Mensaje N° 288/26 que solicita acuerdo para designar juez del Juzgado Federal de Primera Instancia de Clorinda, provincia de Formosa, al Dr. Ricardo Fabián Rojas. Expte. PE-332/26, Mensaje N° 289/26 que solicita acuerdo para designar vocal de la Cámara Nacional de Apelaciones en lo Criminal y Correccional de la Capital Federal, Vocalía N° 9, al Dr. Gabriel Gonzalo Rey. Expte. PE-333/26, Mensaje N° 290/26 que solicita acuerdo para designar vocal de la Cámara Nacional de Apelaciones del Trabajo de la Capital Federal, Sala X, a la Dra. María Gabriela Alcolumbre. Expte…</details>
+      </div>
+    </div>
+  </div>
+</section>
+<p class="meta" style="margin-top:8px"><span class="dot c1"></span> Diputados &nbsp; <span class="dot c2"></span> Senado &nbsp; <span class="dot c3"></span> Ambas / bicameral</p>
+
+<h2>Volumen</h2>
+<section class="graficos">
+  <div class="panel graf">
+    <h3>Notas sobre el Congreso por día</h3>
+    <div class="nota">Hoy contra los 7 días anteriores · promedio 69</div>
+    <div class="columnas" role="img" aria-label="Notas por día, últimos 8 días">
+      <div class="col  "
+           data-tip="Ma 8: 51 notas">
+        <div class="c" style="height: 49.0%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Mi 9: 91 notas">
+        <div class="c" style="height: 87.5%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Ju 10: 99 notas">
+        <div class="c" style="height: 95.2%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Vi 11: 104 notas">
+        <div class="c" style="height: 100.0%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Sá 12: 62 notas">
+        <div class="c" style="height: 59.6%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Do 13: 46 notas">
+        <div class="c" style="height: 44.2%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Lu 14: 29 notas">
+        <div class="c" style="height: 27.9%"></div>
+      </div>
+      <div class="col hoy "
+           data-tip="Ma 15: 70 notas">
+<span class="cap">70</span>        <div class="c" style="height: 67.3%"></div>
+      </div>
+    </div>
+    <div class="ejes"><span class="">Ma 8</span><span class="">Mi 9</span><span class="">Ju 10</span><span class="">Vi 11</span><span class="">Sá 12</span><span class="">Do 13</span><span class="">Lu 14</span><span class="hoy">Hoy</span></div>
+  </div>
+
+  <div class="panel graf">
+    <h3>Notas por medio</h3>
+    <div class="nota">Hoy, con el promedio diario de los 7 días anteriores</div>
+<div class="leyenda"><span><i class="key-bar"></i>Hoy</span><span><i class="key-tick"></i>Promedio 7 días</span></div>    <div class="barras">
+      <span class="lbl" title="Perfil">Perfil</span>
+      <span class="track" data-tip="Perfil: 14 hoy · promedio 6.9">
+        <span class="bar" style="width: 100.0%"></span><span class="v">14</span>
+<span class="tick" style="left: calc(49.0% - 1px)"></span>      </span>
+      <span class="lbl" title="Parlamentario.com">Parlamentario.com</span>
+      <span class="track" data-tip="Parlamentario.com: 13 hoy · promedio 9.0">
+        <span class="bar" style="width: 92.9%"></span><span class="v">13</span>
+<span class="tick" style="left: calc(64.3% - 1px)"></span>      </span>
+      <span class="lbl" title="Ámbito">Ámbito</span>
+      <span class="track" data-tip="Ámbito: 8 hoy · promedio 3.4">
+        <span class="bar" style="width: 57.1%"></span><span class="v">8</span>
+<span class="tick" style="left: calc(24.5% - 1px)"></span>      </span>
+      <span class="lbl" title="La Nación">La Nación</span>
+      <span class="track" data-tip="La Nación: 7 hoy · promedio 4.7">
+        <span class="bar" style="width: 50.0%"></span><span class="v">7</span>
+<span class="tick" style="left: calc(33.7% - 1px)"></span>      </span>
+      <span class="lbl" title="Clarín">Clarín</span>
+      <span class="track" data-tip="Clarín: 5 hoy · promedio 7.0">
+        <span class="bar" style="width: 35.7%"></span><span class="v">5</span>
+<span class="tick" style="left: calc(50.0% - 1px)"></span>      </span>
+      <span class="lbl" title="Infobae">Infobae</span>
+      <span class="track" data-tip="Infobae: 5 hoy · promedio 5.4">
+        <span class="bar" style="width: 35.7%"></span><span class="v">5</span>
+<span class="tick" style="left: calc(38.8% - 1px)"></span>      </span>
+      <span class="lbl" title="Página/12">Página/12</span>
+      <span class="track" data-tip="Página/12: 4 hoy · promedio 3.7">
+        <span class="bar" style="width: 28.6%"></span><span class="v">4</span>
+<span class="tick" style="left: calc(26.5% - 1px)"></span>      </span>
+      <span class="lbl" title="TN">TN</span>
+      <span class="track" data-tip="TN: 3 hoy · promedio 2.9">
+        <span class="bar" style="width: 21.4%"></span><span class="v">3</span>
+<span class="tick" style="left: calc(20.4% - 1px)"></span>      </span>
+      <span class="lbl" title="Letra P">Letra P</span>
+      <span class="track" data-tip="Letra P: 3 hoy · promedio 2.1">
+        <span class="bar" style="width: 21.4%"></span><span class="v">3</span>
+<span class="tick" style="left: calc(15.3% - 1px)"></span>      </span>
+      <span class="lbl" title="elDiarioAR">elDiarioAR</span>
+      <span class="track" data-tip="elDiarioAR: 2 hoy · promedio 1.1">
+        <span class="bar" style="width: 14.3%"></span><span class="v">2</span>
+<span class="tick" style="left: calc(8.2% - 1px)"></span>      </span>
+      <span class="lbl" title="C5N">C5N</span>
+      <span class="track" data-tip="C5N: 2 hoy · promedio 1.7">
+        <span class="bar" style="width: 14.3%"></span><span class="v">2</span>
+<span class="tick" style="left: calc(12.2% - 1px)"></span>      </span>
+      <span class="lbl" title="A24">A24</span>
+      <span class="track" data-tip="A24: 2 hoy · promedio 1.3">
+        <span class="bar" style="width: 14.3%"></span><span class="v">2</span>
+<span class="tick" style="left: calc(9.2% - 1px)"></span>      </span>
+      <span class="lbl" title="LN+">LN+</span>
+      <span class="track" data-tip="LN+: 1 hoy">
+        <span class="bar" style="width: 7.1%"></span><span class="v">1</span>
+      </span>
+      <span class="lbl" title="El Cronista">El Cronista</span>
+      <span class="track" data-tip="El Cronista: 1 hoy · promedio 3.3">
+        <span class="bar" style="width: 7.1%"></span><span class="v">1</span>
+<span class="tick" style="left: calc(23.5% - 1px)"></span>      </span>
+    </div>
+  </div>
+
+  <div class="panel graf ancho">
+    <h3>Notas por tema</h3>
+    <div class="nota">Los 10 temas con más cobertura · el número entre paréntesis es la cantidad de medios</div>
+    <div class="barras">
+      <span class="lbl" title="El Gobierno promulgó la Ley de Inviolabilidad de la Propiedad Privada">1. El Gobierno promulgó la Ley de Inviolabilidad de la Propiedad Privada</span>
+      <span class="track" data-tip="El Gobierno promulgó la Ley de Inviolabilidad de la Propiedad Privada — 16 notas, 11 medios">
+        <span class="bar" style="width: 100.0%"></span><span class="v">16 (11)</span>
+      </span>
+      <span class="lbl" title="El diputado de LLA Jairo Guzmán apuntó contra Santiago Caputo tras la muerte del funcionario del PAMI de Santa Cruz">2. El diputado de LLA Jairo Guzmán apuntó contra Santiago Caputo tras la muerte del funcionario del PAMI de Santa Cruz</span>
+      <span class="track" data-tip="El diputado de LLA Jairo Guzmán apuntó contra Santiago Caputo tras la muerte del funcionario del PAMI de Santa Cruz — 9 notas, 5 medios">
+        <span class="bar" style="width: 56.2%"></span><span class="v">9 (5)</span>
+      </span>
+      <span class="lbl" title="Con Milei en Estados Unidos, el oficialismo enfrenta una semana decisiva en el Congreso y de nuevas tensiones internas">3. Con Milei en Estados Unidos, el oficialismo enfrenta una semana decisiva en el Congreso y de nuevas tensiones internas</span>
+      <span class="track" data-tip="Con Milei en Estados Unidos, el oficialismo enfrenta una semana decisiva en el Congreso y de nuevas tensiones internas — 7 notas, 5 medios">
+        <span class="bar" style="width: 43.8%"></span><span class="v">7 (5)</span>
+      </span>
+      <span class="lbl" title="Citan a un hombre de Bullrich a la Bicameral de Inteligencia del Congreso y el PJ pone la lupa sobre la custodia de Santiago Caputo">4. Citan a un hombre de Bullrich a la Bicameral de Inteligencia del Congreso y el PJ pone la lupa sobre la custodia de Santiago Caputo</span>
+      <span class="track" data-tip="Citan a un hombre de Bullrich a la Bicameral de Inteligencia del Congreso y el PJ pone la lupa sobre la custodia de Santiago Caputo — 3 notas, 3 medios">
+        <span class="bar" style="width: 18.8%"></span><span class="v">3 (3)</span>
+      </span>
+      <span class="lbl" title="Diputados va por el dictamen del RIIR y el Mercado de Carbono">5. Diputados va por el dictamen del RIIR y el Mercado de Carbono</span>
+      <span class="track" data-tip="Diputados va por el dictamen del RIIR y el Mercado de Carbono — 2 notas, 2 medios">
+        <span class="bar" style="width: 12.5%"></span><span class="v">2 (2)</span>
+      </span>
+      <span class="lbl" title="Súper RIGI: cuáles son los cambios que hará el Senado para forzar su regreso a Diputados">6. Súper RIGI: cuáles son los cambios que hará el Senado para forzar su regreso a Diputados</span>
+      <span class="track" data-tip="Súper RIGI: cuáles son los cambios que hará el Senado para forzar su regreso a Diputados — 2 notas, 2 medios">
+        <span class="bar" style="width: 12.5%"></span><span class="v">2 (2)</span>
+      </span>
+      <span class="lbl" title="Con concesiones a los aliados, Diputados pone un pie en el acelerador y se prepara para dos semanas de hiperactividad">7. Con concesiones a los aliados, Diputados pone un pie en el acelerador y se prepara para dos semanas de hiperactividad</span>
+      <span class="track" data-tip="Con concesiones a los aliados, Diputados pone un pie en el acelerador y se prepara para dos semanas de hiperactividad — 2 notas, 2 medios">
+        <span class="bar" style="width: 12.5%"></span><span class="v">2 (2)</span>
+      </span>
+      <span class="lbl" title="Bullrich pidió “atender mucho el metro cuadrado” de los argentinos para no terminar “como Macri”">8. Bullrich pidió “atender mucho el metro cuadrado” de los argentinos para no terminar “como Macri”</span>
+      <span class="track" data-tip="Bullrich pidió “atender mucho el metro cuadrado” de los argentinos para no terminar “como Macri” — 2 notas, 2 medios">
+        <span class="bar" style="width: 12.5%"></span><span class="v">2 (2)</span>
+      </span>
+      <span class="lbl" title="Hablemos de libertad: el control que el Gobierno no tolera">9. Hablemos de libertad: el control que el Gobierno no tolera</span>
+      <span class="track" data-tip="Hablemos de libertad: el control que el Gobierno no tolera — 1 nota, 1 medio">
+        <span class="bar" style="width: 6.2%"></span><span class="v">1 (1)</span>
+      </span>
+      <span class="lbl" title="El Senado distinguirá al diario Democracia de Junín por sus 95 años de trayectoria">10. El Senado distinguirá al diario Democracia de Junín por sus 95 años de trayectoria</span>
+      <span class="track" data-tip="El Senado distinguirá al diario Democracia de Junín por sus 95 años de trayectoria — 1 nota, 1 medio">
+        <span class="bar" style="width: 6.2%"></span><span class="v">1 (1)</span>
+      </span>
+    </div>
+  </div>
+</section>
+
+<h2>Todas las notas</h2>
+<section class="panel">
+  <div class="filtros">
+    <select id="f-camara" aria-label="Cámara"><option value="">Todas las cámaras</option><option>Diputados</option><option>Senado</option><option>Ambas</option><option>Sin determinar</option></select>
+    <select id="f-tipo" aria-label="Tipo"><option value="">Todos los tipos</option><option>Comisión</option><option>Negociación política</option><option>Otro</option><option>Proyecto</option><option>Sesión</option><option>Veto / DNU</option></select>
+    <select id="f-medio" aria-label="Medio"><option value="">Todos los medios</option><option>A24</option><option>C5N</option><option>Clarín</option><option>El Cronista</option><option>Infobae</option><option>LN+</option><option>La Nación</option><option>Letra P</option><option>Parlamentario.com</option><option>Perfil</option><option>Página/12</option><option>TN</option><option>elDiarioAR</option><option>Ámbito</option></select>
+    <input id="f-texto" type="search" placeholder="Buscar en títulos…" aria-label="Buscar">
+    <span class="cuenta" id="cuenta"></span>
+  </div>
+  <div class="tabla-wrap">
+  <table id="tabla">
+    <thead><tr><th>Tema</th><th>Hora</th><th>Medio</th><th>Nota</th><th>Cámara</th><th>Tipo</th></tr></thead>
+    <tbody>
+      <tr class="" data-camara="Sin determinar" data-tipo="Otro" data-medio="Parlamentario.com" data-texto="el gobierno promulgó la ley de inviolabilidad de la propiedad privada la norma fue publicada este lunes en el boletín oficial. se restituye la ley de tierras. cambios en expropiaciones, desalojos y el registro de la propiedad inmueble. la entrada el gobierno promulgó la ley de inviolabilidad de la propiedad privada se publicó primero en parlamentario . inviolabilidad de la propiedad privada">
+        <td class="tema-col"><b>1</b> · 11 medios<br>Inviolabilidad de la propiedad privada</td>
+        <td class="num">09:50</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/14/el-gobierno-promulgo-la-ley-de-inviolabilidad-de-la-propiedad-privada/" target="_blank" rel="noopener">El Gobierno promulgó la Ley de Inviolabilidad de la Propiedad Privada</a><div class="baj">La norma fue publicada este lunes en el Boletín Oficial. Se restituye la Ley de Tierras. Cambios en expropiaciones, desalojos y el Registro de la Propiedad Inmueble. La entrada El Gobierno promulgó la Ley de Inviolabilidad de la Propiedad Privada se publicó primero en Parlamentario .</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="" data-camara="Sin determinar" data-tipo="Otro" data-medio="Página/12" data-texto="desalojos exprés y trabas a las expropiaciones: el gobierno promulgó la ley de inviolabilidad de la propiedad privada  inviolabilidad de la propiedad privada">
+        <td class="tema-col"></td>
+        <td class="num">00:15</td>
+        <td>Página/12</td>
+        <td><a href="https://www.pagina12.com.ar/2026/12/14/desalojos-expres-y-trabas-a-las-expropiaciones-el-gobierno-promulgo-la-ley-de-inviolabilidad-de-la-propiedad-privada/" target="_blank" rel="noopener">Desalojos exprés y trabas a las expropiaciones: el Gobierno promulgó la Ley de Inviolabilidad de la Propiedad Privada</a></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="" data-camara="Sin determinar" data-tipo="Otro" data-medio="Clarín" data-texto="cómo es el complejo donde se realiza la muestra estilo pilar, que reúne propiedad privada con hotelería  inviolabilidad de la propiedad privada">
+        <td class="tema-col"></td>
+        <td class="num">15:53</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/arq/complejo-realiza-muestra-estilo-pilar-reune-propiedad-privada-hoteleria_0_CsY3miYNO1.html" target="_blank" rel="noopener">Cómo es el complejo donde se realiza la muestra Estilo Pilar, que reúne propiedad privada con hotelería</a></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="" data-camara="Sin determinar" data-tipo="Otro" data-medio="Ámbito" data-texto="desalojos exprés: qué cambia para inquilinos y propietarios la nueva ley de propiedad privada  inviolabilidad de la propiedad privada">
+        <td class="tema-col"></td>
+        <td class="num">10:44</td>
+        <td>Ámbito</td>
+        <td><a href="https://www.ambito.com/real-estate/desalojos-expres-que-cambia-inquilinos-y-propietarios-la-nueva-ley-propiedad-privada-n6347601" target="_blank" rel="noopener">Desalojos exprés: qué cambia para inquilinos y propietarios la nueva ley de Propiedad Privada</a></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="" data-camara="Sin determinar" data-tipo="Otro" data-medio="TN" data-texto="ley de inviolabilidad de la propiedad privada: cómo puede impactar en la oferta y los precios de los alquileres  inviolabilidad de la propiedad privada">
+        <td class="tema-col"></td>
+        <td class="num">09:04</td>
+        <td>TN</td>
+        <td><a href="https://tn.com.ar/economia/propiedades/2026/12/14/ley-de-inviolabilidad-de-la-propiedad-privada-como-puede-impactar-en-la-oferta-y-los-precios-de-los-alquileres/" target="_blank" rel="noopener">Ley de Inviolabilidad de la Propiedad Privada: cómo puede impactar en la oferta y los precios de los alquileres</a></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="" data-camara="Sin determinar" data-tipo="Otro" data-medio="elDiarioAR" data-texto="se promulgó la ley de inviolabilidad de la propiedad privada: los principales cambios la norma modifica el código procesal civil y comercial de la nación, establece una reforma amplia sobre los mecanismos de expropiación, los procesos de desalojo y el funcionamiento de los registros inmobiliarios en argentina, y fija nuevos criterios para limitar la intervención estatal sobre los… inviolabilidad de la propiedad privada">
+        <td class="tema-col"></td>
+        <td class="num">08:31</td>
+        <td>elDiarioAR</td>
+        <td><a href="https://www.eldiarioar.com/politica/promulgo-ley-inviolabilidad-propiedad-privada-principales-cambios_1_13734549.html" target="_blank" rel="noopener">Se promulgó la Ley de Inviolabilidad de la Propiedad Privada: los principales cambios</a><div class="baj">La norma modifica el Código Procesal Civil y Comercial de la Nación, establece una reforma amplia sobre los mecanismos de expropiación, los procesos de desalojo y el funcionamiento de los registros inmobiliarios en Argentina, y fija nuevos criterios para limitar la intervención estatal sobre los…</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="" data-camara="Sin determinar" data-tipo="Otro" data-medio="C5N" data-texto="el gobierno promulgó la ley de inviolabilidad de la propiedad privada: cómo serán los nuevos desalojos exprés  inviolabilidad de la propiedad privada">
+        <td class="tema-col"></td>
+        <td class="num">07:51</td>
+        <td>C5N</td>
+        <td><a href="https://www.c5n.com/politica/el-gobierno-promulgo-la-ley-inviolabilidad-la-propiedad-privada-como-seran-los-nuevos-desalojos-expres-n256986" target="_blank" rel="noopener">El Gobierno promulgó la Ley de Inviolabilidad de la Propiedad Privada: cómo serán los nuevos desalojos exprés</a></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="" data-camara="Sin determinar" data-tipo="Otro" data-medio="Perfil" data-texto="desalojos: qué cambia con la nueva ley de propiedad privada para dueños, inquilinos y ocupantes el gobierno promulgó la ley 27831 mediante el decreto 1475/2026, publicado hoy en el boletín oficial. entre otros cambios, la norma modifica cómo se tramitan los desalojos de inmuebles urbanos y rurales, agiliza algunos casos y establece resguardos para menores, personas con discapacidad y adultos… inviolabilidad de la propiedad privada">
+        <td class="tema-col"></td>
+        <td class="num">07:35</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/desalojos-que-cambia-con-la-nueva-ley-de-propiedad-privada-para-duenos-inquilinos-y-ocupantes-aDyyj0l68vtx" target="_blank" rel="noopener">Desalojos: qué cambia con la nueva ley de propiedad privada para dueños, inquilinos y ocupantes</a><div class="baj">El Gobierno promulgó la Ley 27831 mediante el Decreto 1475/2026, publicado hoy en el Boletín Oficial. Entre otros cambios, la norma modifica cómo se tramitan los desalojos de inmuebles urbanos y rurales, agiliza algunos casos y establece resguardos para menores, personas con discapacidad y adultos…</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="" data-camara="Sin determinar" data-tipo="Otro" data-medio="Ámbito" data-texto="el gobierno promulgó la ley de inviolabilidad de la propiedad privada: cuáles son los cambios la ley 27.831 modifica los procedimientos judiciales, fija condiciones para las indemnizaciones y restablece las restricciones a la compra de tierras rurales por extranjeros. inviolabilidad de la propiedad privada">
+        <td class="tema-col"></td>
+        <td class="num">07:33</td>
+        <td>Ámbito</td>
+        <td><a href="https://www.ambito.com/politica/el-gobierno-promulgo-la-ley-inviolabilidad-la-propiedad-privada-cuales-son-los-cambios-n6355517" target="_blank" rel="noopener">El Gobierno promulgó la ley de Inviolabilidad de la Propiedad Privada: cuáles son los cambios</a><div class="baj">La Ley 27.831 modifica los procedimientos judiciales, fija condiciones para las indemnizaciones y restablece las restricciones a la compra de tierras rurales por extranjeros.</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="" data-camara="Sin determinar" data-tipo="Otro" data-medio="Ámbito" data-texto="el gobierno promulgó la ley de inviolabilidad de la propiedad privada: qué cambia desde hoy  inviolabilidad de la propiedad privada">
+        <td class="tema-col"></td>
+        <td class="num">07:14</td>
+        <td>Ámbito</td>
+        <td><a href="https://www.ambito.com/economia/el-gobierno-promulgo-la-ley-inviolabilidad-la-propiedad-privada-que-cambia-hoy-n6355497" target="_blank" rel="noopener">El Gobierno promulgó la Ley de Inviolabilidad de la Propiedad Privada: qué cambia desde hoy</a></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="" data-camara="Sin determinar" data-tipo="Otro" data-medio="A24" data-texto="el gobierno promulgó la ley de inviolabilidad de la propiedad privada: los principales cambios en desalojos y expropiaciones  inviolabilidad de la propiedad privada">
+        <td class="tema-col"></td>
+        <td class="num">06:54</td>
+        <td>A24</td>
+        <td><a href="https://www.a24.com/politica/el-gobierno-promulgo-la-ley-inviolabilidad-la-propiedad-privada-los-principales-cambios-desalojos-y-expropiaciones-n1625476" target="_blank" rel="noopener">El Gobierno promulgó la Ley de Inviolabilidad de la Propiedad Privada: los principales cambios en desalojos y expropiaciones</a></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="" data-camara="Sin determinar" data-tipo="Otro" data-medio="Perfil" data-texto="el gobierno promulgó la ley de inviolabilidad de la propiedad privada a través del decreto 1495/2026 publicado este lunes, el ejecutivo puso en marcha la ley 27.831, que cambia los desalojos y expropiaciones, digitaliza trámites registrales y restituye la ley de tierras. leer más inviolabilidad de la propiedad privada">
+        <td class="tema-col"></td>
+        <td class="num">04:57</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/el-gobierno-promulgo-la-ley-de-inviolabilidad-de-la-propiedad-privada-aRFyM5e7SymF" target="_blank" rel="noopener">El Gobierno promulgó la Ley de Inviolabilidad de la Propiedad Privada</a><div class="baj">A través del Decreto 1495/2026 publicado este lunes, el Ejecutivo puso en marcha la Ley 27.831, que cambia los desalojos y expropiaciones, digitaliza trámites registrales y restituye la Ley de Tierras. Leer más</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="" data-camara="Sin determinar" data-tipo="Otro" data-medio="Infobae" data-texto="promulgaron la ley inviolabilidad de la propiedad privada: qué dice sobre los desalojos la propuesta incorpora plazos para ocupaciones temporarias, crea herramientas federales digitales y regula el cobro previo a transferencias forzosas inviolabilidad de la propiedad privada">
+        <td class="tema-col"></td>
+        <td class="num">03:02</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/12/14/promulgaron-la-ley-inviolabilidad-de-la-propiedad-privada-que-dice-sobre-los-desalojos/" target="_blank" rel="noopener">Promulgaron la Ley Inviolabilidad de la Propiedad Privada: qué dice sobre los desalojos</a><div class="baj">La propuesta incorpora plazos para ocupaciones temporarias, crea herramientas federales digitales y regula el cobro previo a transferencias forzosas</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="" data-camara="Sin determinar" data-tipo="Otro" data-medio="TN" data-texto="el gobierno promulgó la ley de inviolabilidad de la propiedad privada: qué cambia en los desalojos y las expropiaciones  inviolabilidad de la propiedad privada">
+        <td class="tema-col"></td>
+        <td class="num">02:35</td>
+        <td>TN</td>
+        <td><a href="https://tn.com.ar/politica/2026/12/14/el-gobierno-promulgo-la-ley-de-propiedad-privada-que-cambia-en-los-desalojos-y-las-expropiaciones/" target="_blank" rel="noopener">El Gobierno promulgó la Ley de Inviolabilidad de la Propiedad Privada: qué cambia en los desalojos y las expropiaciones</a></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="" data-camara="Sin determinar" data-tipo="Otro" data-medio="Clarín" data-texto="el gobierno promulgó la ley de inviolabilidad de la propiedad privada: los principales cambios  inviolabilidad de la propiedad privada">
+        <td class="tema-col"></td>
+        <td class="num">02:30</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/politica/gobierno-promulgo-ley-inviolabilidad-propiedad-privada-principales-cambios_0_essTtkKN7P.html" target="_blank" rel="noopener">El Gobierno promulgó la Ley de Inviolabilidad de la Propiedad Privada: los principales cambios</a></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="" data-camara="Sin determinar" data-tipo="Otro" data-medio="La Nación" data-texto="el gobierno promulgó la ley de inviolabilidad de la propiedad privada el poder ejecutivo oficializó la ley 27.831 en el boletín oficial, que establece mayores herramientas para avanzar con expropiaciones y desalojos tanto en las ciudades como en los sectores rurales inviolabilidad de la propiedad privada">
+        <td class="tema-col"></td>
+        <td class="num">02:20</td>
+        <td>La Nación</td>
+        <td><a href="https://www.lanacion.com.ar/politica/el-gobierno-promulgo-la-ley-de-inviolabilidad-de-la-propiedad-privada-nid14122026/" target="_blank" rel="noopener">El Gobierno promulgó la Ley de Inviolabilidad de la Propiedad Privada</a><div class="baj">El Poder Ejecutivo oficializó la ley 27.831 en el Boletín Oficial, que establece mayores herramientas para avanzar con expropiaciones y desalojos tanto en las ciudades como en los sectores rurales</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Negociación política" data-medio="A24" data-texto="el diputado de lla jairo guzmán apuntó contra santiago caputo tras la muerte del funcionario del pami de santa cruz  ">
+        <td class="tema-col"><b>2</b> · 5 medios</td>
+        <td class="num">22:33</td>
+        <td>A24</td>
+        <td><a href="https://www.a24.com/politica/el-diputado-lla-jairo-guzman-apunto-contra-santiago-caputo-la-muerte-del-funcionario-del-pami-santa-cruz-n1625817" target="_blank" rel="noopener">El diputado de LLA Jairo Guzmán apuntó contra Santiago Caputo tras la muerte del funcionario del PAMI de Santa Cruz</a></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Negociación política" data-medio="Perfil" data-texto="la denunciante del pami de santa cruz aseguró que el diputado guzmán la llamó para silenciarla la trabajadora que denunció presuntas coimas en el organismo relató el llamado que recibió del diputado libertario jairo guzmán, contó que sintió miedo y aseguró que presentó todas las pruebas ante la justicia. la investigación por la muerte del jefe de administración apunta, por ahora, a un… ">
+        <td class="tema-col"></td>
+        <td class="num">21:42</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/la-denunciante-del-pami-de-santa-cruz-aseguro-que-el-diputado-guzman-la-llamo-para-silenciarla-aF0rp9y2x4dV" target="_blank" rel="noopener">La denunciante del PAMI de Santa Cruz aseguró que el diputado Guzmán la llamó para silenciarla</a><div class="baj">La trabajadora que denunció presuntas coimas en el organismo relató el llamado que recibió del diputado libertario Jairo Guzmán, contó que sintió miedo y aseguró que presentó todas las pruebas ante la Justicia. La investigación por la muerte del jefe de Administración apunta, por ahora, a un…</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Negociación política" data-medio="Perfil" data-texto="escándalo en el pami: entre el silencio del gobierno, acusaciones firmes y ambiciones políticas las posteriores horas a la denuncia del diputado nacional por santa cruz jairo guzmán contra el asesor santiago caputo dejaron incomodidad en el oficialismo y en el propio legislador protagonista. leer más ">
+        <td class="tema-col"></td>
+        <td class="num">21:18</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/escandalo-en-el-pami-entre-el-silencio-del-gobierno-acusaciones-firmes-y-ambiciones-politicas-aBeA12L5fBym" target="_blank" rel="noopener">Escándalo en el PAMI: entre el silencio del Gobierno, acusaciones firmes y ambiciones políticas</a><div class="baj">Las posteriores horas a la denuncia del diputado nacional por Santa Cruz Jairo Guzmán contra el asesor Santiago Caputo dejaron incomodidad en el oficialismo y en el propio legislador protagonista. Leer más</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Negociación política" data-medio="Clarín" data-texto="separan del pami santa cruz al hermano del funcionario fallecido e investigado por presuntas coimas tras el fallecimiento de maximiliano velázquez kruger, la obra social desplazó a su hermano y a otros tres colaboradores vinculados al diputado jairo guzmán. la justicia investiga en paralelo el presunto cobro de sobornos a proveedores y las circunstancias de la caída que provocó el deceso en río… ">
+        <td class="tema-col"></td>
+        <td class="num">20:39</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/politica/separan-pami-santa-cruz-hermano-funcionario-fallecido-investigado-presuntas-coimas_0_OhUonC09CF.html" target="_blank" rel="noopener">Separan del PAMI Santa Cruz al hermano del funcionario fallecido e investigado por presuntas coimas</a><div class="baj">Tras el fallecimiento de Maximiliano Velázquez Kruger, la obra social desplazó a su hermano y a otros tres colaboradores vinculados al diputado Jairo Guzmán. La Justicia investiga en paralelo el presunto cobro de sobornos a proveedores y las circunstancias de la caída que provocó el deceso en Río…</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Negociación política" data-medio="La Nación" data-texto="el diputado que responsabilizó a santiago caputo por lo ocurrido en el pami de santa cruz quiere ser gobernador se trata de jairo guzmán, quien tras la muerte de maximiliano kruger aseguró que su proyecto político sigue en pie; no quiere acuerdos con el gobernador vidal ">
+        <td class="tema-col"></td>
+        <td class="num">17:59</td>
+        <td>La Nación</td>
+        <td><a href="https://www.lanacion.com.ar/politica/el-diputado-que-responsabilizo-a-santiago-caputo-por-lo-ocurrido-en-el-pami-de-santa-cruz-quiere-ser-nid14122026/" target="_blank" rel="noopener">El diputado que responsabilizó a Santiago Caputo por lo ocurrido en el PAMI de Santa Cruz quiere ser gobernador</a><div class="baj">Se trata de Jairo Guzmán, quien tras la muerte de Maximiliano Kruger aseguró que su proyecto político sigue en pie; no quiere acuerdos con el gobernador Vidal</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Negociación política" data-medio="Perfil" data-texto="cómo fue la muerte del funcionario del pami en santa cruz: corrupción e hipótesis de suicidio el periodista santacruceño francisco muñoz reconstruyó las últimas horas de maximiliano kruger, detalló las denuncias por sobreprecios y retornos que salpican al diputado jairo guzmán desde 2024, y respaldó la intervención nacional sobre la delegación del organismo. leer más ">
+        <td class="tema-col"></td>
+        <td class="num">17:05</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/modo-fontevecchia/como-fue-la-muerte-del-funcionario-del-pami-en-santa-cruz-corrupcion-e-hipotesis-de-suicidio-aTcp22J904Er" target="_blank" rel="noopener">Cómo fue la muerte del funcionario del PAMI en Santa Cruz: corrupción e hipótesis de suicidio</a><div class="baj">El periodista santacruceño Francisco Muñoz reconstruyó las últimas horas de Maximiliano Kruger, detalló las denuncias por sobreprecios y retornos que salpican al diputado Jairo Guzmán desde 2024, y respaldó la intervención nacional sobre la delegación del organismo. Leer más</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Negociación política" data-medio="Perfil" data-texto="santiago caputo: &#34;lo único que importa es que el presidente reelija&#34; el asesor presidencial publicó un posteo en medio de los cruces entre las tribus libertarias y tras los cuestionamientos de un diputado de santa cruz. leer más ">
+        <td class="tema-col"></td>
+        <td class="num">15:45</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/santiago-caputo-lo-unico-que-importa-es-que-el-presidente-reelija-aNBdI0X7i6wX" target="_blank" rel="noopener">Santiago Caputo: &#34;Lo único que importa es que el Presidente reelija&#34;</a><div class="baj">El asesor presidencial publicó un posteo en medio de los cruces entre las tribus libertarias y tras los cuestionamientos de un diputado de Santa Cruz. Leer más</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Negociación política" data-medio="Perfil" data-texto="quién es jairo guzmán, el diputado que denunció a santiago caputo el legislador libertario cuestionó al asesor presidencial tras la muerte del funcionario santacruceño maximiliano velázquez kruger. leer más ">
+        <td class="tema-col"></td>
+        <td class="num">14:36</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/quien-es-jairo-guzman-el-diputado-que-denuncio-a-santiago-caputo-ahLvW8O0FSbX" target="_blank" rel="noopener">Quién es Jairo Guzmán, el diputado que denunció a Santiago Caputo</a><div class="baj">El legislador libertario cuestionó al asesor presidencial tras la muerte del funcionario santacruceño Maximiliano Velázquez Kruger. Leer más</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Negociación política" data-medio="Letra P" data-texto="diputados: lla no avala la denuncia de guzmán contra santiago caputo, pero lo deja seguir en el bloque  ">
+        <td class="tema-col"></td>
+        <td class="num">09:00</td>
+        <td>Letra P</td>
+        <td><a href="https://www.letrap.com.ar/congreso/diputados-lla-no-avala-la-denuncia-guzman-contra-santiago-caputo-pero-lo-deja-seguir-el-bloque-n5428994" target="_blank" rel="noopener">Diputados: LLA no avala la denuncia de Guzmán contra Santiago Caputo, pero lo deja seguir en el bloque</a></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Ambas" data-tipo="Negociación política" data-medio="Infobae" data-texto="con milei en estados unidos, el oficialismo enfrenta una semana decisiva en el congreso y de nuevas tensiones internas con una intensa agenda que incluye su participación en la cumbre del g20, milei permanecerá la semana completa en estados unidos. karina milei no viajó y sigue de cerca el escenario legislativo y las conversaciones electorales. nueva reunión de la mesa política presupuesto 2027">
+        <td class="tema-col"><b>3</b> · 5 medios<br>Presupuesto 2027</td>
+        <td class="num">03:45</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/12/14/con-milei-en-estados-unidos-el-oficialismo-enfrenta-una-semana-decisiva-en-el-congreso-y-de-nuevas-tensiones-internas/" target="_blank" rel="noopener">Con Milei en Estados Unidos, el oficialismo enfrenta una semana decisiva en el Congreso y de nuevas tensiones internas</a><div class="baj">Con una intensa agenda que incluye su participación en la Cumbre del G20, Milei permanecerá la semana completa en Estados Unidos. Karina Milei no viajó y sigue de cerca el escenario legislativo y las conversaciones electorales. Nueva reunión de la mesa política</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Negociación política" data-medio="Infobae" data-texto="en medio de nuevas tensiones, el gobierno suspendió la mesa política prevista para este martes la reunión, que iba a ser una de las últimas del año, estaba prevista para este martes a las 13:00, pero se suspendió horas antes por cuestiones de agenda. la decisión se tomó cuando el oficialismo enfrenta una semana decisiva en el congreso, con sesiones previstas en diputados y el senado y varios… presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">20:28</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/12/14/en-medio-de-nuevas-tensiones-el-gobierno-suspendio-la-mesa-politica-prevista-para-este-martes/" target="_blank" rel="noopener">En medio de nuevas tensiones, el Gobierno suspendió la mesa política prevista para este martes</a><div class="baj">La reunión, que iba a ser una de las últimas del año, estaba prevista para este martes a las 13:00, pero se suspendió horas antes por cuestiones de agenda. La decisión se tomó cuando el oficialismo enfrenta una semana decisiva en el Congreso, con sesiones previstas en Diputados y el Senado y varios…</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Negociación política" data-medio="Página/12" data-texto="el gobierno busca aprobar proyectos clave en el congreso pensando en la reelección de 2027  presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">19:20</td>
+        <td>Página/12</td>
+        <td><a href="https://www.pagina12.com.ar/2026/12/14/el-gobierno-busca-aprobar-proyectos-clave-en-el-congreso-pensando-en-la-reeleccion-de-2027/" target="_blank" rel="noopener">El Gobierno busca aprobar proyectos clave en el Congreso pensando en la reelección de 2027</a></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Negociación política" data-medio="Ámbito" data-texto="la libertad avanza: karina milei suspendió la reunión de la mesa política en medio de la interna el encuentro previsto para este martes en casa rosada fue cancelado porque sus principales integrantes están abocados a las sesiones de esta semana en el congreso. las tensiones entre el karinismo y santiago caputo, las denuncias en el pami y la disputa por el control territorial siguen atravesando… presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">19:05</td>
+        <td>Ámbito</td>
+        <td><a href="https://www.ambito.com/politica/la-libertad-avanza-karina-milei-reune-la-mesa-el-peor-momento-la-interna-n6355650" target="_blank" rel="noopener">La Libertad Avanza: Karina Milei suspendió la reunión de la mesa política en medio de la interna</a><div class="baj">El encuentro previsto para este martes en Casa Rosada fue cancelado porque sus principales integrantes están abocados a las sesiones de esta semana en el Congreso. Las tensiones entre el karinismo y Santiago Caputo, las denuncias en el PAMI y la disputa por el control territorial siguen atravesando…</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Negociación política" data-medio="La Nación" data-texto="karina milei sube el perfil sin su hermano en el país y arranca una semana con mayor protagonismo la secretaria general de la presidencia encabezó una reunión con autoridades del rugby mundial; estará en el congreso y presidirá la mesa política presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">15:25</td>
+        <td>La Nación</td>
+        <td><a href="https://www.lanacion.com.ar/politica/karina-milei-sube-el-perfil-sin-su-hermano-en-el-pais-y-arranca-una-semana-con-mayor-protagonismo-nid14122026/" target="_blank" rel="noopener">Karina Milei sube el perfil sin su hermano en el país y arranca una semana con mayor protagonismo</a><div class="baj">La secretaria general de la Presidencia encabezó una reunión con autoridades del rugby mundial; estará en el Congreso y presidirá la mesa política</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Negociación política" data-medio="Infobae" data-texto="el oficialismo define esta semana el futuro de la reforma política y el presupuesto 2027 en el congreso la casa rosada busca obtener la aprobación definitiva de sus iniciativas prioritarias antes del cierre del año, con la llegada de 257 legisladores nacionales a la ciudad de buenos aires presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">15:06</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/12/14/el-oficialismo-define-esta-semana-el-futuro-de-la-reforma-politica-y-el-presupuesto-2027-en-el-congreso/" target="_blank" rel="noopener">El oficialismo define esta semana el futuro de la reforma política y el Presupuesto 2027 en el Congreso</a><div class="baj">La Casa Rosada busca obtener la aprobación definitiva de sus iniciativas prioritarias antes del cierre del año, con la llegada de 257 legisladores nacionales a la Ciudad de Buenos Aires</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Negociación política" data-medio="Perfil" data-texto="karina milei se queda en la argentina y toma el control de la agenda política mientras javier milei viaja al g20 el gobierno busca ordenar las negociaciones legislativas antes de una semana clave en el congreso, con la reforma electoral, la ley malvinas y el presupuesto 2027 en el centro de las discusiones. leer más presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">05:30</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/karina-milei-se-queda-en-la-argentina-y-toma-el-control-de-la-agenda-politica-mientras-javier-milei-viaja-al-g20-avv9A4z1AfoO" target="_blank" rel="noopener">Karina Milei se queda en la Argentina y toma el control de la agenda política mientras Javier Milei viaja al G20</a><div class="baj">El Gobierno busca ordenar las negociaciones legislativas antes de una semana clave en el Congreso, con la reforma electoral, la Ley Malvinas y el Presupuesto 2027 en el centro de las discusiones. Leer más</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Ambas" data-tipo="Proyecto" data-medio="La Nación" data-texto="citan a un hombre de bullrich a la bicameral de inteligencia del congreso y el pj pone la lupa sobre la custodia de santiago caputo la citación al director nacional de inteligencia criminal, ricardo ferrer picado, surgió de sebastián pareja en medio de las diferencias de la senadora con la casa rosada; el pj busca determinar si la side asignó agentes a la custodia del asesor presidencial ">
+        <td class="tema-col"><b>4</b> · 3 medios</td>
+        <td class="num">13:39</td>
+        <td>La Nación</td>
+        <td><a href="https://www.lanacion.com.ar/politica/citan-a-un-hombre-de-bullrich-a-la-bicameral-de-inteligencia-del-congreso-y-el-pj-pone-la-lupa-sobre-nid14122026/" target="_blank" rel="noopener">Citan a un hombre de Bullrich a la Bicameral de Inteligencia del Congreso y el PJ pone la lupa sobre la custodia de Santiago Caputo</a><div class="baj">La citación al director nacional de Inteligencia Criminal, Ricardo Ferrer Picado, surgió de Sebastián Pareja en medio de las diferencias de la senadora con la Casa Rosada; el PJ busca determinar si la SIDE asignó agentes a la custodia del asesor presidencial</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Proyecto" data-medio="Ámbito" data-texto="santa cruz: una denunciante de corrupción en el pami pidió custodia y una perimetral contra un diputado nacional  ">
+        <td class="tema-col"></td>
+        <td class="num">15:37</td>
+        <td>Ámbito</td>
+        <td><a href="https://www.ambito.com/informacion-general/santa-cruz-una-denunciante-corrupcion-el-pami-pidio-custodia-y-una-perimetral-contra-un-diputado-nacional-n6355728" target="_blank" rel="noopener">Santa Cruz: una denunciante de corrupción en el PAMI pidió custodia y una perimetral contra un diputado nacional</a></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Proyecto" data-medio="Perfil" data-texto="reclaman que la side informe quién ordenó la custodia a santiago caputo y si usó fondos reservados diputados peronistas presentaron catorce preguntas sobre los agentes expuestos en plaza de mayo y el rol del asesor de milei. piden citar a auguadra y al inspector general valdiviezo. leer más ">
+        <td class="tema-col"></td>
+        <td class="num">12:29</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/reclaman-en-el-congreso-que-la-side-informe-quien-ordeno-la-custodia-a-santiago-caputo-cuanto-cuesta-y-si-uso-fondos-reservados-af7ex5i8shcO" target="_blank" rel="noopener">Reclaman que la SIDE informe quién ordenó la custodia a Santiago Caputo y si usó fondos reservados</a><div class="baj">Diputados peronistas presentaron catorce preguntas sobre los agentes expuestos en Plaza de Mayo y el rol del asesor de Milei. Piden citar a Auguadra y al inspector general Valdiviezo. Leer más</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Comisión" data-medio="Parlamentario.com" data-texto="diputados va por el dictamen del riir y el mercado de carbono además, las comisiones de legislación general, finanzas y presupuesto y hacienda van a recibir a cinco funcionarios para conocer el proyecto de competitividad financiera. la última reunión será en carácter informativo. la entrada diputados va por el dictamen del riir y el mercado de carbono se… ">
+        <td class="tema-col"><b>5</b> · 2 medios</td>
+        <td class="num">20:05</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/14/diputados-va-por-el-dictamen-del-riir-y-el-mercado-de-carbono/" target="_blank" rel="noopener">Diputados va por el dictamen del RIIR y el Mercado de Carbono</a><div class="baj">Además, las comisiones de Legislación General, Finanzas y Presupuesto y Hacienda van a recibir a cinco funcionarios para conocer el proyecto de Competitividad Financiera. La última reunión será en carácter informativo. La entrada Diputados va por el dictamen del RIIR y el Mercado de Carbono se…</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Comisión</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Comisión" data-medio="Página/12" data-texto="diputados: se tratan los proyectos de inversiones relevantes y mercado de carbono  ">
+        <td class="tema-col"></td>
+        <td class="num">00:15</td>
+        <td>Página/12</td>
+        <td><a href="https://www.pagina12.com.ar/2026/12/14/diputados-se-tratan-los-proyectos-de-inversiones-relevantes-y-mercado-de-carbono/" target="_blank" rel="noopener">Diputados: Se tratan los proyectos de Inversiones Relevantes y Mercado de Carbono</a></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Comisión</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Ambas" data-tipo="Proyecto" data-medio="Infobae" data-texto="súper rigi: cuáles son los cambios que hará el senado para forzar su regreso a diputados tres legisladores dialoguistas -maximiliano abad, martín goerling y carlos espínola- lograron que proveedores nacionales importen bienes de capital -a tasa 0- para mejorar su producción. de esa manera, se fortalece el 20% obligatorio en insumos locales. se incrementan las multas por incumplimiento… ">
+        <td class="tema-col"><b>6</b> · 2 medios</td>
+        <td class="num">03:51</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/12/14/super-rigi-cuales-son-los-cambios-que-hara-el-senado-para-forzar-su-regreso-a-diputados/" target="_blank" rel="noopener">Súper RIGI: cuáles son los cambios que hará el Senado para forzar su regreso a Diputados</a><div class="baj">Tres legisladores dialoguistas -Maximiliano Abad, Martín Goerling y Carlos Espínola- lograron que proveedores nacionales importen bienes de capital -a tasa 0- para mejorar su producción. De esa manera, se fortalece el 20% obligatorio en insumos locales. Se incrementan las multas por incumplimiento…</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Proyecto" data-medio="Letra P" data-texto="malvinas: el gobierno hará cambios para aprobar el proyecto en diputados, pero en el senado no hay garantías  ">
+        <td class="tema-col"></td>
+        <td class="num">20:45</td>
+        <td>Letra P</td>
+        <td><a href="https://www.letrap.com.ar/malvinas-el-gobierno-hara-cambios-aprobar-el-proyecto-diputados-pero-el-senado-no-hay-garantias-n5428995" target="_blank" rel="noopener">Malvinas: el Gobierno hará cambios para aprobar el proyecto en Diputados, pero en el Senado no hay garantías</a></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Ambas" data-tipo="Sesión" data-medio="Ámbito" data-texto="con concesiones a los aliados, diputados pone un pie en el acelerador y se prepara para dos semanas de hiperactividad en la previa a las fiestas, la cámara que conduce martín menem tiene previsto celebrar dos sesiones y avanzar con la firma de varios dictámenes. el presupuesto 2027, que volvería del senado; la ley malvinas y la reforma política que suspende paso serán los protagonistas de las próximas jornadas. presupuesto 2027">
+        <td class="tema-col"><b>7</b> · 2 medios<br>Presupuesto 2027</td>
+        <td class="num">15:17</td>
+        <td>Ámbito</td>
+        <td><a href="https://www.ambito.com/politica/con-concesiones-los-aliados-diputados-pone-un-pie-el-acelerador-y-se-prepara-dos-semanas-hiperactividad-n6355636" target="_blank" rel="noopener">Con concesiones a los aliados, Diputados pone un pie en el acelerador y se prepara para dos semanas de hiperactividad</a><div class="baj">En la previa a las Fiestas, la Cámara que conduce Martín Menem tiene previsto celebrar dos sesiones y avanzar con la firma de varios dictámenes. El Presupuesto 2027, que volvería del Senado; la Ley Malvinas y la Reforma Política que suspende PASO serán los protagonistas de las próximas jornadas.</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Sesión" data-medio="La Nación" data-texto="el gobierno pone en juego sus proyectos prioritarios en una maratón de sesiones en el congreso diputados debatirá el miércoles la suspensión de las paso, la ley malvinas y el régimen de biocombustibles; el senado buscará convalidar el presupuesto 2027 con los cambios acordados con las universidades y el súper rigi; intensa actividad en comisiones presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">06:19</td>
+        <td>La Nación</td>
+        <td><a href="https://www.lanacion.com.ar/politica/el-gobierno-pone-en-juego-sus-proyectos-prioritarios-en-una-maraton-de-sesiones-en-el-congreso-nid14122026/" target="_blank" rel="noopener">El Gobierno pone en juego sus proyectos prioritarios en una maratón de sesiones en el Congreso</a><div class="baj">Diputados debatirá el miércoles la suspensión de las PASO, la ley Malvinas y el régimen de biocombustibles; el Senado buscará convalidar el presupuesto 2027 con los cambios acordados con las universidades y el Súper RIGI; intensa actividad en comisiones</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Negociación política" data-medio="Perfil" data-texto="bullrich pidió “atender mucho el metro cuadrado” de los argentinos para no terminar “como macri” en una entrevista televisiva, la jefa del bloque de senadores de la libertad avanza reclamó escuchar las demandas cotidianas de las familias, las pymes y los distintos sectores productivos para que el rumbo económico se sienta en la vida diaria. leer más ">
+        <td class="tema-col"><b>8</b> · 2 medios</td>
+        <td class="num">04:58</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/patricia-bullrich-pidio-atender-mucho-el-metro-cuadrado-de-los-argentinos-aAZOQ5O80NeL" target="_blank" rel="noopener">Bullrich pidió “atender mucho el metro cuadrado” de los argentinos para no terminar “como Macri”</a><div class="baj">En una entrevista televisiva, la jefa del bloque de senadores de La Libertad Avanza reclamó escuchar las demandas cotidianas de las familias, las PyMES y los distintos sectores productivos para que el rumbo económico se sienta en la vida diaria. Leer más</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Senado" data-tipo="Negociación política" data-medio="Ámbito" data-texto="patricia bullrich advirtió sobre el riesgo de terminar &#34;como mauricio macri&#34; y pidió escuchar a la sociedad la jefa del bloque libertario en el senado reclamó atender las dificultades económicas de familias y empresas y analizó el armado opositor para 2027. ">
+        <td class="tema-col"></td>
+        <td class="num">10:32</td>
+        <td>Ámbito</td>
+        <td><a href="https://www.ambito.com/politica/patricia-bullrich-advirtio-el-riesgo-terminar-como-macri-y-pidio-escuchar-la-sociedad-n6355574" target="_blank" rel="noopener">Patricia Bullrich advirtió sobre el riesgo de terminar &#34;como Mauricio Macri&#34; y pidió escuchar a la sociedad</a><div class="baj">La jefa del bloque libertario en el Senado reclamó atender las dificultades económicas de familias y empresas y analizó el armado opositor para 2027.</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Proyecto" data-medio="La Nación" data-texto="hablemos de libertad: el control que el gobierno no tolera los autores alertan sobre los riesgos que se ocultan detrás del proyecto de ley oficialista sobre las empresas que operan en malvinas ">
+        <td class="tema-col"><b>9</b> · 1 medio</td>
+        <td class="num">00:18</td>
+        <td>La Nación</td>
+        <td><a href="https://www.lanacion.com.ar/politica/hablemos-de-libertad-el-control-que-el-gobierno-no-tolera-nid15122026/" target="_blank" rel="noopener">Hablemos de libertad: el control que el Gobierno no tolera</a><div class="baj">Los autores alertan sobre los riesgos que se ocultan detrás del proyecto de ley oficialista sobre las empresas que operan en Malvinas</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Otro" data-medio="Perfil" data-texto="el senado distinguirá al diario democracia de junín por sus 95 años de trayectoria la cámara alta entregará un diploma de honor al medio bonaerense, a propuesta del senador maximiliano abad. la ceremonia se realizará este miércoles 16 de diciembre en el palacio legislativo. leer más ">
+        <td class="tema-col"><b>10</b> · 1 medio</td>
+        <td class="num">23:14</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/sociedad/el-senado-distinguira-al-diario-democracia-de-junin-por-sus-95-anos-de-trayectoria-alZ1w5p5GVim" target="_blank" rel="noopener">El Senado distinguirá al diario Democracia de Junín por sus 95 años de trayectoria</a><div class="baj">La Cámara alta entregará un Diploma de Honor al medio bonaerense, a propuesta del senador Maximiliano Abad. La ceremonia se realizará este miércoles 16 de diciembre en el Palacio Legislativo. Leer más</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Proyecto" data-medio="Parlamentario.com" data-texto="buscan que la ciudad adhiera a la ley nacional contra la ludopatía y las apuestas online la diputada porteña victoria freire presentó un proyecto para reforzar la prevención de las adicciones al juego, establecer controles sobre las plataformas digitales y proteger especialmente a niños y adolescentes. la iniciativa contempla campañas educativas, restricciones a la publicidad y… ">
+        <td class="tema-col"><b>11</b> · 1 medio</td>
+        <td class="num">22:40</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/14/buscan-que-la-ciudad-adhiera-a-la-ley-nacional-contra-la-ludopatia-y-las-apuestas-online/" target="_blank" rel="noopener">Buscan que la Ciudad adhiera a la ley nacional contra la ludopatía y las apuestas online</a><div class="baj">La diputada porteña Victoria Freire presentó un proyecto para reforzar la prevención de las adicciones al juego, establecer controles sobre las plataformas digitales y proteger especialmente a niños y adolescentes. La iniciativa contempla campañas educativas, restricciones a la publicidad y…</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Proyecto" data-medio="Clarín" data-texto="un proyecto de ley busca abrir una vía hacia la green card para inmigrantes con antiguas órdenes de deportación  ">
+        <td class="tema-col"><b>12</b> · 1 medio</td>
+        <td class="num">21:28</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/estados-unidos/proyecto-ley-busca-abrir-via-green-card-inmigrantes-antiguas-ordenes-deportacion_0_xFrquPteNC.html" target="_blank" rel="noopener">Un proyecto de ley busca abrir una vía hacia la green card para inmigrantes con antiguas órdenes de deportación</a></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Otro" data-medio="C5N" data-texto="javier milei respeta el esquema de la ley 27.399 y se viene un doble fin de semana largo  ley 27.399">
+        <td class="tema-col"><b>13</b> · 1 medio<br>Ley 27.399</td>
+        <td class="num">21:00</td>
+        <td>C5N</td>
+        <td><a href="https://www.c5n.com/sociedad/javier-milei-respeta-el-esquema-la-ley-27399-y-se-viene-un-doble-fin-semana-largo-n257057" target="_blank" rel="noopener">Javier Milei respeta el esquema de la Ley 27.399 y se viene un doble fin de semana largo</a></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Otro" data-medio="LN+" data-texto="artemis ii: reid wiseman habló sobre el futuro de la nasa y las próximas exploraciones tras su regreso a la tierra, donald trump le entregó a cada tripulante una medalla medalla de honor espacial del congreso, durante una ceremonia en el centro espacial jonhson de houston ">
+        <td class="tema-col"><b>14</b> · 1 medio</td>
+        <td class="num">20:59</td>
+        <td>LN+</td>
+        <td><a href="https://www.lanacion.com.ar/el-mundo/artemis-ii-reid-wiseman-hablo-sobre-el-futuro-de-la-nasa-y-las-proximas-exploraciones-nid14122026/" target="_blank" rel="noopener">Artemis II: Reid Wiseman habló sobre el futuro de la NASA y las próximas exploraciones</a><div class="baj">Tras su regreso a la Tierra, Donald Trump le entregó a cada tripulante una medalla Medalla de Honor Espacial del Congreso, durante una ceremonia en el Centro Espacial Jonhson de Houston</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Negociación política" data-medio="Clarín" data-texto="la uatre resiste la intervención y el oficialismo ganó las elecciones con el 98% de los votos josé voytenco fue reelecto como secretario general, en el congreso ordinario gremial que se realizó en chaco. el ex funcionario de la secretaría de trabajo de la nación designado por un juez federal, no pudo asumir en el sindicato de trabajadores rurales. ">
+        <td class="tema-col"><b>15</b> · 1 medio</td>
+        <td class="num">20:48</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/politica/uatre-resiste-intervencion-oficialismo-gano-elecciones-98-votos_0_GbfNNuGb5V.html" target="_blank" rel="noopener">La UATRE resiste la intervención y el oficialismo ganó las elecciones con el 98% de los votos</a><div class="baj">José Voytenco fue reelecto como secretario general, en el congreso ordinario gremial que se realizó en Chaco. El ex funcionario de la Secretaría de Trabajo de la Nación designado por un juez federal, no pudo asumir en el sindicato de trabajadores rurales.</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Otro" data-medio="Página/12" data-texto="el gobierno apura leyes en el congreso: “lo hacen porque el año que viene va a ser muy malo”  ">
+        <td class="tema-col"><b>16</b> · 1 medio</td>
+        <td class="num">19:58</td>
+        <td>Página/12</td>
+        <td><a href="https://www.pagina12.com.ar/2026/12/14/el-gobierno-apura-leyes-en-el-congreso-lo-hacen-porque-el-ano-que-viene-va-a-ser-muy-malo/" target="_blank" rel="noopener">El gobierno apura leyes en el Congreso: “Lo hacen porque el año que viene va a ser muy malo”</a></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Otro" data-medio="Parlamentario.com" data-texto="murió néstor perl, exdiputado nacional y exgobernador de chubut el histórico dirigente peronista falleció a los 86 años. había llegado al congreso con el retorno de la democracia, en 1983, y participó en importantes debates legislativos de aquella etapa. gobernó su provincia entre 1987 y 1990. la entrada murió néstor perl, exdiputado nacional y exgobernador de… ">
+        <td class="tema-col"><b>17</b> · 1 medio</td>
+        <td class="num">19:24</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/14/murio-nestor-perl-exdiputado-nacional-y-exgobernador-de-chubut/" target="_blank" rel="noopener">Murió Néstor Perl, exdiputado nacional y exgobernador de Chubut</a><div class="baj">El histórico dirigente peronista falleció a los 86 años. Había llegado al Congreso con el retorno de la democracia, en 1983, y participó en importantes debates legislativos de aquella etapa. Gobernó su provincia entre 1987 y 1990. La entrada Murió Néstor Perl, exdiputado nacional y exgobernador de…</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Otro" data-medio="Parlamentario.com" data-texto="con la presencia de un funcionario de seguridad, convocaron a la bicameral de inteligencia el encuentro se llevará a cabo en el anexo de la cámara de senadores. será la cuarte reunión en lo que va del 2026. el temario no se dio a conocer, pero fuentes adelantaron algunos ítems que serán conversados. la entrada con la presencia de un funcionario de seguridad, convocaron a la bicameral de… ">
+        <td class="tema-col"><b>18</b> · 1 medio</td>
+        <td class="num">18:40</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/14/con-la-presencia-de-un-funcionario-de-seguridad-convocaron-a-la-bicameral-de-inteligencia/" target="_blank" rel="noopener">Con la presencia de un funcionario de Seguridad, convocaron a la Bicameral de Inteligencia</a><div class="baj">El encuentro se llevará a cabo en el Anexo de la Cámara de Senadores. Será la cuarte reunión en lo que va del 2026. El temario no se dio a conocer, pero fuentes adelantaron algunos ítems que serán conversados. La entrada Con la presencia de un funcionario de Seguridad, convocaron a la Bicameral de…</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Proyecto" data-medio="Parlamentario.com" data-texto="el senado fortalece la capacitación parlamentaria federal con más de 6.000 inscripciones durante 2026 la iniciativa impulsada por la vicepresidenta victoria villarruel busca ampliar el acceso a la formación legislativa en todo el país. el plan federal superó las 4.000 inscripciones, mientras que la diplomatura universitaria registró un importante crecimiento. la entrada el senado fortalece la… ">
+        <td class="tema-col"><b>19</b> · 1 medio</td>
+        <td class="num">17:50</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/14/el-senado-fortalece-la-capacitacion-parlamentaria-federal-con-mas-de-6-000-inscripciones-durante-2026/" target="_blank" rel="noopener">El Senado fortalece la capacitación parlamentaria federal con más de 6.000 inscripciones durante 2026</a><div class="baj">La iniciativa impulsada por la vicepresidenta Victoria Villarruel busca ampliar el acceso a la formación legislativa en todo el país. El Plan Federal superó las 4.000 inscripciones, mientras que la diplomatura universitaria registró un importante crecimiento. La entrada El Senado fortalece la…</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Otro" data-medio="Letra P" data-texto="el senado bonaerense ya analiza los pliegos judiciales enviados por axel kicillof  ">
+        <td class="tema-col"><b>20</b> · 1 medio</td>
+        <td class="num">17:16</td>
+        <td>Letra P</td>
+        <td><a href="https://www.letrap.com.ar/conurbano/el-senado-bonaerense-ya-analiza-los-pliegos-judiciales-enviados-axel-kicillof-n5428981" target="_blank" rel="noopener">El Senado bonaerense ya analiza los pliegos judiciales enviados por Axel Kicillof</a></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Otro" data-medio="El Cronista" data-texto="por la ley de sucesiones, los hijos pueden reclamar una parte de la herencia aunque los padres los excluyan del testamento esta protección se conoce como legítima hereditaria y está contemplada en la ley 26.994. ley 26.994">
+        <td class="tema-col"><b>21</b> · 1 medio<br>Ley 26.994</td>
+        <td class="num">17:00</td>
+        <td>El Cronista</td>
+        <td><a href="https://www.cronista.com/informacion-gral/por-la-ley-de-sucesiones-los-hijos-pueden-reclamar-una-parte-de-la-herencia-aunque-los-padres-los-excluyan-del-testamento/" target="_blank" rel="noopener">Por la Ley de Sucesiones, los hijos pueden reclamar una parte de la herencia aunque los padres los excluyan del testamento</a><div class="baj">Esta protección se conoce como legítima hereditaria y está contemplada en la Ley 26.994.</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Negociación política" data-medio="Parlamentario.com" data-texto="hechos pide al gobernador kicillof atender “las prioridades” en el área de salud para senador opositor marcelo &#34;chubi&#34; leguizamón el problema no es “la escasez de fondos, sino las pésimas prioridades, la mala planificación y el despilfarro de los recursos existentes”. la entrada hechos pide al gobernador kicillof atender “las prioridades” en el área de salud se publicó primero… ">
+        <td class="tema-col"><b>22</b> · 1 medio</td>
+        <td class="num">16:43</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/14/hechos-pide-al-gobernador-kicillof-atender-las-prioridades-en-el-area-de-salud/" target="_blank" rel="noopener">Hechos pide al gobernador Kicillof atender “las prioridades” en el área de Salud</a><div class="baj">Para senador opositor Marcelo &#34;Chubi&#34; Leguizamón el problema no es “la escasez de fondos, sino las pésimas prioridades, la mala planificación y el despilfarro de los recursos existentes”. La entrada Hechos pide al gobernador Kicillof atender “las prioridades” en el área de Salud se publicó primero…</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Proyecto" data-medio="TN" data-texto="el senado tratará un proyecto contra la violencia sexual digital y la creación de imágenes íntimas con ia  ">
+        <td class="tema-col"><b>23</b> · 1 medio</td>
+        <td class="num">15:43</td>
+        <td>TN</td>
+        <td><a href="https://tn.com.ar/politica/2026/12/14/el-senado-tratara-un-proyecto-para-castigar-la-violencia-sexual-digital-y-las-imagenes-falsas-creadas-con-ia/" target="_blank" rel="noopener">El Senado tratará un proyecto contra la violencia sexual digital y la creación de imágenes íntimas con IA</a></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Negociación política" data-medio="Parlamentario.com" data-texto="acuerdos cierra el año con una audiencia en la que expondrán una veintena de candidatos al poder judicial la comisión del senado encargada de analizar pliegos judiciales y diplomáticos fue citada para este viernes, a partir de las 10. la entrada acuerdos cierra el año con una audiencia en la que expondrán una veintena de candidatos al poder judicial se publicó primero en parlamentario . ">
+        <td class="tema-col"><b>24</b> · 1 medio</td>
+        <td class="num">15:29</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/14/acuerdos-cierra-el-ano-con-una-audiencia-en-la-que-expondran-una-veintena-de-candidatos-al-poder-judicial/" target="_blank" rel="noopener">Acuerdos cierra el año con una audiencia en la que expondrán una veintena de candidatos al Poder Judicial</a><div class="baj">La comisión del Senado encargada de analizar pliegos judiciales y diplomáticos fue citada para este viernes, a partir de las 10. La entrada Acuerdos cierra el año con una audiencia en la que expondrán una veintena de candidatos al Poder Judicial se publicó primero en Parlamentario .</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Otro" data-medio="Perfil" data-texto="de marcela pagano a milei: &#34;me preocupa tu salud mental&#34; en redes sociales, tras ser cuestionada por participar en un encuentro con diplomáticos brasileños, la legisladora disparó contra el presidente. leer más ">
+        <td class="tema-col"><b>25</b> · 1 medio</td>
+        <td class="num">14:41</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/de-marcela-pagano-a-milei-me-preocupa-tu-salud-mental-awgWs6Q7OCAH" target="_blank" rel="noopener">De Marcela Pagano a Milei: &#34;Me preocupa tu salud mental&#34;</a><div class="baj">En redes sociales, tras ser cuestionada por participar en un encuentro con diplomáticos brasileños, la legisladora disparó contra el Presidente. Leer más</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Otro" data-medio="Perfil" data-texto="lilia lemoine y santiago oría encabezan el operativo clamor de karina milei la diputada y el cineasta presidencial multiplicaron los elogios a la secretaria general de la presidencia tras su desembarco en la provincia de córdoba. leer más ">
+        <td class="tema-col"><b>26</b> · 1 medio</td>
+        <td class="num">13:34</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/lilia-lemoine-y-santiago-oria-encabezan-el-operativo-clamor-de-karina-milei-atK1I2H9Azq7" target="_blank" rel="noopener">Lilia Lemoine y Santiago Oría encabezan el operativo clamor de Karina Milei</a><div class="baj">La diputada y el cineasta presidencial multiplicaron los elogios a la secretaria general de la Presidencia tras su desembarco en la provincia de Córdoba. Leer más</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Sesión" data-medio="Ámbito" data-texto="el presupuesto 2027 bonaerense se acerca al recinto en diputados y el endeudamiento sigue sin los votos  presupuesto 2027">
+        <td class="tema-col"><b>27</b> · 1 medio<br>Presupuesto 2027</td>
+        <td class="num">12:27</td>
+        <td>Ámbito</td>
+        <td><a href="https://www.ambito.com/ambito-nacional/el-presupuesto-2027-bonaerense-se-acerca-al-recinto-diputados-y-el-endeudamiento-sigue-los-votos-n6355627" target="_blank" rel="noopener">El Presupuesto 2027 bonaerense se acerca al recinto en Diputados y el endeudamiento sigue sin los votos</a></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Proyecto" data-medio="Parlamentario.com" data-texto="pérez esquivel fue homenajeado en diputados durante la presentación de un libro sobre delitos de lesa humanidad el premio nobel de la paz participó de una actividad impulsada por el diputado santiago roberto, en la que se presentó una obra de jorge meza sobre el terrorismo de estado en la provincia de buenos aires. durante el encuentro también se reconoció su trayectoria en defensa de los derechos humanos… ">
+        <td class="tema-col"><b>28</b> · 1 medio</td>
+        <td class="num">12:26</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/14/perez-esquivel-fue-homenajeado-en-diputados-durante-la-presentacion-de-un-libro-sobre-delitos-de-lesa-humanidad/" target="_blank" rel="noopener">Pérez Esquivel fue homenajeado en Diputados durante la presentación de un libro sobre delitos de lesa humanidad</a><div class="baj">El Premio Nobel de la Paz participó de una actividad impulsada por el diputado Santiago Roberto, en la que se presentó una obra de Jorge Meza sobre el terrorismo de Estado en la provincia de Buenos Aires. Durante el encuentro también se reconoció su trayectoria en defensa de los derechos humanos…</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Ambas" data-tipo="Veto / DNU" data-medio="Parlamentario.com" data-texto="se reúne la bicameral de trámite legislativo para tratar una serie de dnu judicializados en una reunión convocada para este martes a las 16, la comisión abordará decretos referidos a hormonización de menores, reforma migratoria y extinción de dominio. la entrada se reúne la bicameral de trámite legislativo para tratar una serie de dnu judicializados se publicó primero en parlamentario . ">
+        <td class="tema-col"><b>29</b> · 1 medio</td>
+        <td class="num">11:45</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/14/se-reune-la-bicameral-de-tramite-legislativo-para-tratar-una-serie-de-dnu-judicializados/" target="_blank" rel="noopener">Se reúne la Bicameral de Trámite Legislativo para tratar una serie de DNU judicializados</a><div class="baj">En una reunión convocada para este martes a las 16, la comisión abordará decretos referidos a hormonización de menores, reforma migratoria y extinción de dominio. La entrada Se reúne la Bicameral de Trámite Legislativo para tratar una serie de DNU judicializados se publicó primero en Parlamentario .</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Veto / DNU</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Otro" data-medio="Parlamentario.com" data-texto="anabel fernández sagasti bautizó a su hijo y compartió su emoción en las redes la senadora mendocina celebró la ceremonia religiosa acompañada por familiares y amigos. a través de un mensaje, agradeció al sacerdote que ofició la misa y expresó su felicidad por este momento tan especial. la entrada anabel fernández sagasti bautizó a su hijo y compartió su emoción en las redes… ">
+        <td class="tema-col"><b>30</b> · 1 medio</td>
+        <td class="num">11:10</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/14/anabel-fernandez-sagasti-bautizo-a-su-hijo-y-compartio-su-emocion-en-las-redes/" target="_blank" rel="noopener">Anabel Fernández Sagasti bautizó a su hijo y compartió su emoción en las redes</a><div class="baj">La senadora mendocina celebró la ceremonia religiosa acompañada por familiares y amigos. A través de un mensaje, agradeció al sacerdote que ofició la misa y expresó su felicidad por este momento tan especial. La entrada Anabel Fernández Sagasti bautizó a su hijo y compartió su emoción en las redes…</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Negociación política" data-medio="Perfil" data-texto="día 1099: milei juega solo frente a una oposición fragmentada y sin estrategia común, el oficialismo busca recuperar iniciativa con su agenda de leyes, los acuerdos con los gobernadores y la apuesta a los mercados. leer más ">
+        <td class="tema-col"><b>31</b> · 1 medio</td>
+        <td class="num">11:09</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/modo-fontevecchia/dia-1099-milei-juega-solo-an2MM7f4A4pm" target="_blank" rel="noopener">Día 1099: Milei juega solo</a><div class="baj">Frente a una oposición fragmentada y sin estrategia común, el oficialismo busca recuperar iniciativa con su agenda de leyes, los acuerdos con los gobernadores y la apuesta a los mercados. Leer más</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Otro" data-medio="La Nación" data-texto="el pj jujeño cerró su disputa interna con una resolución que celebró cristina kirchner la junta electoral partidaria bajó la lista de la senadora carolina moisés y proclamó ganadora a la de rubén rivarola; la senadora dijo que “tomaron el partido”; desde 2023, el sello estaba intervenido ">
+        <td class="tema-col"><b>32</b> · 1 medio</td>
+        <td class="num">11:06</td>
+        <td>La Nación</td>
+        <td><a href="https://www.lanacion.com.ar/politica/el-pj-jujeno-cerro-su-disputa-interna-con-una-resolucion-que-celebro-cristina-kirchner-nid14122026/" target="_blank" rel="noopener">El PJ jujeño cerró su disputa interna con una resolución que celebró Cristina Kirchner</a><div class="baj">La Junta Electoral partidaria bajó la lista de la senadora Carolina Moisés y proclamó ganadora a la de Rubén Rivarola; la senadora dijo que “tomaron el partido”; desde 2023, el sello estaba intervenido</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Otro" data-medio="Parlamentario.com" data-texto="figueroa eligió a la senadora julieta corroza como candidata a vicegobernadora de neuquén la legisladora nacional acompañará al mandatario provincial en su intento de reelección el próximo 14 de febrero. si la fórmula resulta vencedora, deberá dejar su banca en la cámara alta, que ocuparía el actual jefe de gabinete neuquino, juan luis ousset. la entrada figueroa eligió a la senadora… ">
+        <td class="tema-col"><b>33</b> · 1 medio</td>
+        <td class="num">10:17</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/14/figueroa-eligio-a-la-senadora-julieta-corroza-como-candidata-a-vicegobernadora-de-neuquen/" target="_blank" rel="noopener">Figueroa eligió a la senadora Julieta Corroza como candidata a vicegobernadora de Neuquén</a><div class="baj">La legisladora nacional acompañará al mandatario provincial en su intento de reelección el próximo 14 de febrero. Si la fórmula resulta vencedora, deberá dejar su banca en la Cámara alta, que ocuparía el actual jefe de Gabinete neuquino, Juan Luis Ousset. La entrada Figueroa eligió a la senadora…</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Otro" data-medio="Parlamentario.com" data-texto="villafruela celebró la reforma del procedimiento de faltas de la ciudad la diputada de vamos por más (vxm) aseguró que &#34;esta reforma simplifica el procedimiento&#34; y precisó que de esta manera se está &#34;modernizando el procedimiento de faltas para tener un sistema más ágil, eficiente y con reglas claras&#34;. la entrada villafruela celebró la reforma del procedimiento de… ">
+        <td class="tema-col"><b>34</b> · 1 medio</td>
+        <td class="num">08:01</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/14/villafruela-celebro-la-reforma-del-procedimiento-de-faltas-de-la-ciudad/" target="_blank" rel="noopener">Villafruela celebró la reforma del procedimiento de Faltas de la Ciudad</a><div class="baj">La diputada de Vamos por Más (VxM) aseguró que &#34;esta reforma simplifica el procedimiento&#34; y precisó que de esta manera se está &#34;modernizando el procedimiento de faltas para tener un sistema más ágil, eficiente y con reglas claras&#34;. La entrada Villafruela celebró la reforma del procedimiento de…</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Negociación política" data-medio="elDiarioAR" data-texto="el acuerdo con estados unidos enciende alarmas por la ley de semillas, la protección de datos y la soberanía el proyecto compromete al país en áreas clave de la economía, la ciencia y la política exterior. especialistas advierten sobre sus consecuencias y hay dudas hasta de legisladores de la ucr y el pro. el texto impulsado por javier milei y su gabinete genera controversias con distintos sectores por la… ">
+        <td class="tema-col"><b>35</b> · 1 medio</td>
+        <td class="num">05:53</td>
+        <td>elDiarioAR</td>
+        <td><a href="https://www.eldiarioar.com/politica/acuerdo-estados-unidos-enciende-alarmas-ley-semillas-proteccion-datos-soberania_1_13731496.html" target="_blank" rel="noopener">El acuerdo con Estados Unidos enciende alarmas por la ley de semillas, la protección de datos y la soberanía</a><div class="baj">El proyecto compromete al país en áreas clave de la economía, la ciencia y la política exterior. Especialistas advierten sobre sus consecuencias y hay dudas hasta de legisladores de la UCR y el PRO. El texto impulsado por Javier Milei y su gabinete genera controversias con distintos sectores por la…</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Negociación política</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+
+<footer id="fuentes">
+  <div class="panel">
+    <b>Fuentes.</b> Corrida del 2026-12-15 a las 01:55 hs (hora argentina) ·
+    <span class="estado-ok">20 respondieron bien</span> · <span class="estado-mal">1 no respondieron</span>.
+    <ul>
+<li><span class="estado-mal">✕</span> <b>Boletín Oficial</b>: no se leyó ningún ítem (¿cambió el formato?)</li>    </ul>
+<div class="meta" style="margin-top:6px">X/Twitter: no se consultó (desactivado en cuentas_x.yaml).</div>  </div>
+</footer>
+</div>
+<div id="tip" role="tooltip"></div>
+
+<script>
+(function () {
+  // Tooltip para barras y columnas
+  var tip = document.getElementById('tip');
+  document.addEventListener('mousemove', function (ev) {
+    var el = ev.target.closest('[data-tip]');
+    if (!el) { tip.style.opacity = 0; return; }
+    tip.textContent = el.getAttribute('data-tip');
+    var x = Math.min(ev.clientX + 12, window.innerWidth - tip.offsetWidth - 8);
+    tip.style.left = x + 'px';
+    tip.style.top = (ev.clientY + 14) + 'px';
+    tip.style.opacity = 1;
+  });
+
+  // Filtros de la tabla
+  var filas = Array.prototype.slice.call(document.querySelectorAll('#tabla tbody tr'));
+  var campos = { camara: document.getElementById('f-camara'), tipo: document.getElementById('f-tipo'),
+                 medio: document.getElementById('f-medio') };
+  var texto = document.getElementById('f-texto');
+  var cuenta = document.getElementById('cuenta');
+  function quitarTildes(s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+  function aplicar() {
+    var q = quitarTildes(texto.value.trim().toLowerCase());
+    var visibles = 0;
+    filas.forEach(function (tr) {
+      var ok = Object.keys(campos).every(function (k) { return !campos[k].value || tr.dataset[k] === campos[k].value; });
+      if (ok && q) ok = quitarTildes(tr.dataset.texto).indexOf(q) !== -1;
+      tr.hidden = !ok;
+      if (ok) visibles++;
+    });
+    cuenta.textContent = 'Mostrando ' + visibles + ' de ' + filas.length + ' notas';
+  }
+  Object.keys(campos).forEach(function (k) { campos[k].addEventListener('change', aplicar); });
+  texto.addEventListener('input', aplicar);
+  aplicar();
+})();
+</script>
+</body>
+</html>
