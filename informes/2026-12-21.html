@@ -1,0 +1,1083 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Congreso · 2026-12-21</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e; --muted: #6d6b65;
+  --grid: #e1e0d9; --axis: #c3c2b7; --ring: rgba(11,11,11,.10); --wash: #f0efec;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --deemph: #aeaca4;
+  --link: #1c5cab; --good: #006300; --critical: #d03b3b; --warning-ink: #8a5a00;
+  --sesion-bg: #eef4fc;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --ink: #ffffff; --ink-2: #c3c2b7; --muted: #9a988f;
+    --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,.10); --wash: #262624;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --deemph: #4a4945;
+    --link: #86b6ef; --good: #0ca30c; --critical: #e66767; --warning-ink: #fab219;
+    --sesion-bg: #17263a;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d; --surface: #1a1a19; --ink: #ffffff; --ink-2: #c3c2b7; --muted: #9a988f;
+  --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,.10); --wash: #262624;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --deemph: #4a4945;
+  --link: #86b6ef; --good: #0ca30c; --critical: #e66767; --warning-ink: #fab219;
+  --sesion-bg: #17263a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 24px 16px 48px; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; margin-bottom: 20px; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+h1 { font-size: 26px; margin: 2px 0 0; font-weight: 650; }
+h2 { font-size: 13px; font-weight: 650; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); margin: 32px 0 12px; }
+.meta { color: var(--ink-2); font-size: 13px; }
+.panel { background: var(--surface); border-radius: 12px; box-shadow: 0 0 0 1px var(--ring); }
+
+/* KPIs */
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.kpi { padding: 14px 16px; }
+.kpi .lbl { font-size: 13px; color: var(--ink-2); }
+.kpi .val { font-size: 34px; font-weight: 650; line-height: 1.15; margin-top: 2px; }
+.kpi .sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.kpi .sub.up { color: var(--good); }
+.kpi.alerta .val { color: var(--critical); }
+.icono { display: inline-block; width: 1em; text-align: center; }
+
+/* Tarjetas top */
+.top { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+.card { padding: 14px 16px 12px; display: flex; flex-direction: column; gap: 8px; }
+.card.primero { grid-column: 1 / -1; }
+.card-head { display: flex; align-items: center; gap: 10px; }
+.puesto { width: 26px; height: 26px; border-radius: 50%; background: var(--wash); display: grid; place-items: center;
+  font-weight: 650; font-size: 13px; color: var(--ink-2); flex: none; }
+.cobertura { font-size: 13px; color: var(--ink-2); display: flex; align-items: center; gap: 8px; }
+.cobertura b { font-size: 20px; color: var(--ink); font-weight: 650; }
+.pips { display: inline-flex; gap: 2px; }
+.pips i { width: 8px; height: 8px; border-radius: 2px; background: var(--s1); display: block; }
+.card h3 { margin: 0; font-size: 17px; line-height: 1.3; font-weight: 600; }
+.card.primero h3 { font-size: 21px; }
+.card h3 a { color: var(--ink); }
+.card p.bajada { margin: 0; color: var(--ink-2); font-size: 14px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--wash); color: var(--ink-2);
+  display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.chip.proyecto { box-shadow: inset 0 0 0 1px var(--axis); background: transparent; color: var(--ink); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex: none; display: inline-block; }
+.dot.c1 { background: var(--s1); } .dot.c2 { background: var(--s2); } .dot.c3 { background: var(--s3); }
+.medios { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; margin-top: auto;
+  padding-top: 8px; border-top: 1px solid var(--grid); }
+
+/* Agenda */
+.agenda { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+.dia { padding: 12px 14px; }
+.dia h4 { margin: 0 0 8px; font-size: 14px; font-weight: 650; display: flex; gap: 8px; align-items: center; }
+.hoy-tag { font-size: 11px; font-weight: 650; text-transform: uppercase; letter-spacing: .05em; background: var(--s1); color: #fff;
+  padding: 1px 6px; border-radius: 4px; }
+.ev { display: grid; grid-template-columns: 44px 1fr; gap: 2px 8px; padding: 6px 0; border-top: 1px solid var(--grid); font-size: 13.5px; }
+.ev:first-of-type { border-top: 0; }
+.ev .hora { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.ev .tit { font-weight: 550; display: flex; gap: 6px; align-items: baseline; }
+.ev .tit .dot { transform: translateY(-1px); }
+.ev .det { grid-column: 2; color: var(--ink-2); font-size: 12.5px; }
+.ev.sesion { background: var(--sesion-bg); margin: 0 -8px; padding: 8px; border-radius: 8px; border-top: 0; }
+.ev.sesion .tit { font-weight: 700; }
+.ev.suspendida .tit span.t { text-decoration: line-through; color: var(--muted); }
+.tag { font-size: 11px; font-weight: 650; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2); }
+.tag.warn { color: var(--warning-ink); }
+details summary { cursor: pointer; color: var(--muted); font-size: 12px; list-style: none; }
+details summary::-webkit-details-marker { display: none; }
+details[open] summary { margin-bottom: 2px; }
+.vacio { color: var(--muted); font-size: 13.5px; padding: 12px 14px; }
+
+/* Gráficos */
+.graficos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.graf { padding: 14px 16px 16px; }
+.graf.ancho { grid-column: 1 / -1; }
+.graf h3 { margin: 0; font-size: 15px; font-weight: 600; }
+.graf .nota { font-size: 12.5px; color: var(--muted); margin: 2px 0 12px; }
+.leyenda { display: flex; gap: 14px; font-size: 12.5px; color: var(--ink-2); margin: -4px 0 10px; }
+.leyenda span { display: inline-flex; align-items: center; gap: 6px; }
+.key-bar { width: 14px; height: 8px; border-radius: 2px; background: var(--s1); }
+.key-tick { width: 2px; height: 14px; background: var(--ink); }
+.barras { display: grid; grid-template-columns: minmax(90px, 34%) 1fr; gap: 4px 10px; align-items: center; }
+.barras .lbl { font-size: 13px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.track { position: relative; height: 22px; display: flex; align-items: center; border-left: 1px solid var(--axis); }
+.bar { height: 16px; background: var(--s1); border-radius: 0 4px 4px 0; min-width: 2px; }
+.track .v { font-size: 12.5px; color: var(--ink-2); margin-left: 6px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tick { position: absolute; top: 1px; bottom: 1px; width: 2px; background: var(--ink); border-radius: 1px;
+  box-shadow: 0 0 0 2px var(--surface); }
+.columnas { display: flex; align-items: flex-end; gap: 2px; height: 150px; border-bottom: 1px solid var(--axis); padding: 18px 0 0; }
+.col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; position: relative; }
+.col .c { width: 100%; max-width: 24px; background: var(--deemph); border-radius: 4px 4px 0 0; min-height: 2px; }
+.col.hoy .c { background: var(--s1); }
+.col .cap { font-size: 12.5px; font-weight: 650; margin-bottom: 4px; }
+.col.sin-datos .c { background: transparent; box-shadow: inset 0 0 0 1px var(--grid); height: 100%; border-radius: 4px 4px 0 0; }
+.ejes { display: flex; gap: 2px; margin-top: 6px; }
+.ejes span { flex: 1; text-align: center; font-size: 11.5px; color: var(--muted); }
+.ejes span.hoy { color: var(--ink); font-weight: 650; }
+[data-tip] { cursor: default; }
+#tip { position: fixed; pointer-events: none; z-index: 10; background: var(--ink); color: var(--surface); font-size: 12.5px;
+  padding: 6px 9px; border-radius: 6px; max-width: 320px; opacity: 0; transition: opacity .08s; }
+
+/* Tabla */
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--grid); }
+.filtros select, .filtros input { font: inherit; font-size: 13.5px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--axis);
+  background: var(--surface); color: var(--ink); }
+.filtros input { flex: 1; min-width: 160px; }
+.filtros .cuenta { font-size: 12.5px; color: var(--muted); margin-left: auto; }
+.tabla-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th { text-align: left; font-size: 12px; font-weight: 600; color: var(--muted); padding: 8px 10px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+td { padding: 8px 10px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+td.num { font-variant-numeric: tabular-nums; color: var(--ink-2); white-space: nowrap; }
+td .baj { color: var(--ink-2); font-size: 12.5px; margin-top: 2px; }
+tr.inicio-tema td { border-top: 2px solid var(--axis); }
+td.tema-col { color: var(--ink-2); font-size: 12.5px; min-width: 150px; }
+tr[hidden] { display: none; }
+
+/* X y pie */
+.tuits { padding: 4px 14px; }
+.tuit { padding: 8px 0; border-top: 1px solid var(--grid); font-size: 13.5px; }
+.tuit:first-child { border-top: 0; }
+footer { margin-top: 32px; font-size: 13px; color: var(--ink-2); }
+footer .panel { padding: 12px 14px; }
+footer ul { margin: 6px 0 0; padding-left: 18px; }
+footer li { margin: 2px 0; overflow-wrap: anywhere; }
+.estado-ok { color: var(--good); font-weight: 600; }
+.estado-mal { color: var(--critical); font-weight: 600; }
+
+@media (max-width: 760px) {
+  .kpis { grid-template-columns: 1fr 1fr; }
+  .graficos { grid-template-columns: 1fr; }
+  .top, .agenda { grid-template-columns: 1fr; }
+  h1 { font-size: 22px; }
+  .kpi .val { font-size: 28px; }
+}
+@media print {
+  .filtros, #tip { display: none; }
+  body { background: #fff; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div>
+    <div class="eyebrow">Monitor del Congreso</div>
+    <h1>Lunes 21 de diciembre de 2026</h1>
+  </div>
+  <div class="meta"><a href="archivo.html">Días anteriores</a> · Corrida 14:49 hs · 21/21 fuentes respondieron</div>
+</header>
+
+<section class="kpis" aria-label="Resumen">
+  <div class="panel kpi">
+    <div class="lbl">Notas sobre el Congreso</div>
+    <div class="val">64</div>
+      <div class="sub ">▼ -26% vs. promedio de 7 días (86)</div>
+  </div>
+  <div class="panel kpi"><div class="lbl">Temas</div><div class="val">28</div>
+    <div class="sub">9 cubiertos por 2+ medios</div></div>
+  <div class="panel kpi"><div class="lbl">Medios con cobertura</div><div class="val">14</div>
+    <div class="sub">incluye fuentes oficiales</div></div>
+  <div class="panel kpi "><div class="lbl">Fuentes caídas</div>
+    <div class="val">0</div>
+    <div class="sub"><span class="estado-ok">✓</span> todas respondieron</div></div>
+</section>
+
+<h2>Lo más cubierto</h2>
+<section class="top">
+  <article class="panel card primero">
+    <div class="card-head">
+      <span class="puesto">1</span>
+      <span class="cobertura"><b>7</b> medios
+        <span class="pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+· 10 notas</span>
+    </div>
+    <h3><a href="https://www.infobae.com/politica/2026/12/21/senado-libertarios-hacen-cuentas-de-cara-a-la-ultima-sesion-por-el-acuerdo-comercial-con-los-estados-unidos/" target="_blank" rel="noopener">Senado: libertarios hacen cuentas de cara a la última sesión por el acuerdo comercial con los Estados Unidos</a></h3>
+<p class="bajada">&#34;Vamos a salir bien&#34;, afirmaron desde el oficialismo. En tanto, aliados deslizaron que el número &#34;está bien justo, si es que está&#34;. Diputados dictaminaría hoy los cambios al Presupuesto 2027 y al Súper RIGI para llevarlos mañana al recinto. Ambas Cámaras trabajarán en simultáneo</p>    <div class="chips">
+      <span class="chip"><span class="dot c3"></span>Ambas</span>
+      <span class="chip">Negociación política</span>
+<span class="chip proyecto">Presupuesto 2027</span>    </div>
+    <div class="medios">
+<a href="https://www.infobae.com/politica/2026/12/21/senado-libertarios-hacen-cuentas-de-cara-a-la-ultima-sesion-por-el-acuerdo-comercial-con-los-estados-unidos/" target="_blank" rel="noopener" title="Senado: libertarios hacen cuentas de cara a la última sesión por el acuerdo comercial con los Estados Unidos">Infobae ↗</a><a href="https://www.ambito.com/politica/el-senado-sesiona-votar-el-acuerdo-comercial-eeuu-pese-advertencias-la-oposicion-n6358213" target="_blank" rel="noopener" title="El Senado sesiona para votar el acuerdo comercial con EEUU, pese a advertencias de la oposición">Ámbito ↗</a><a href="https://www.parlamentario.com/2026/12/21/diputados-adelanto-la-sesion-y-amplio-el-temario-para-el-cierre-del-ano-legislativo/" target="_blank" rel="noopener" title="Diputados adelantó la sesión y amplió el temario para el cierre del año legislativo">Parlamentario.com ↗</a><a href="https://www.perfil.com/politica/el-gobierno-defiende-en-diputados-un-paquete-de-acuerdos-sobre-patentes-en-medio-del-polemico-acuerdo-con-ee.uu.-aoWsl6s98CAS" target="_blank" rel="noopener" title="El Gobierno defiende en Diputados un paquete de acuerdos sobre patentes en medio del polémico acuerdo con EE.UU.">Perfil ↗</a><a href="https://www.lanacion.com.ar/politica/el-gobierno-acelera-en-el-senado-el-acuerdo-con-estados-unidos-pero-posterga-la-ley-de-malvinas-nid21122026/" target="_blank" rel="noopener" title="El Gobierno acelera en el Senado el acuerdo con Estados Unidos, pero posterga la ley de Malvinas">La Nación ↗</a><a href="https://www.parlamentario.com/2026/12/21/diputados-trata-en-comisiones-los-temas-aprobados-por-el-senado-para-llevarlos-al-recinto-este-martes/" target="_blank" rel="noopener" title="Diputados trata en comisiones los temas aprobados por el Senado para llevarlos al recinto este martes">Parlamentario.com ↗</a><a href="https://www.lanacion.com.ar/politica/el-gobierno-acelera-en-diputados-para-sancionar-el-presupuesto-2027-antes-de-la-navidad-nid21122026/" target="_blank" rel="noopener" title="El Gobierno acelera en Diputados para sancionar el presupuesto 2027 antes de la Navidad">La Nación ↗</a><a href="https://www.eldiarioar.com/politica/congreso-prepara-supermartes-ambas-camaras-votan-acuerdo-ee-uu-presupuesto-super-rigi_1_13750703.html" target="_blank" rel="noopener" title="El Congreso se prepara para un “supermartes” en ambas cámaras: votan el acuerdo con EE.UU., Presupuesto y Súper RIGI">elDiarioAR ↗</a><a href="https://www.perfil.com/politica/el-gobierno-cierra-el-ano-con-cadena-nacional-dos-entrevistas-y-el-presupuesto-en-diputados-aZBDm3A6BU6M" target="_blank" rel="noopener" title="Javier Milei termina el año con cadena nacional, dos entrevistas y busca cerrar el Presupuesto en Diputados">Perfil ↗</a><a href="https://www.clarin.com/politica/partidos/oficialismo-busca-cerrar-paquete-extraordinarias-jornada-doble-sesion_0_BXsGTJJbRk.html" target="_blank" rel="noopener" title="El oficialismo busca cerrar el paquete de extraordinarias con una jornada de doble sesión">Clarín ↗</a>    </div>
+  </article>
+  <article class="panel card ">
+    <div class="card-head">
+      <span class="puesto">2</span>
+      <span class="cobertura"><b>5</b> medios
+        <span class="pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+· 15 notas</span>
+    </div>
+    <h3><a href="https://www.boletinoficial.gob.ar/detalleAviso/primera/352070/20261221" target="_blank" rel="noopener">Ley 27835: Modificación.</a></h3>
+<p class="bajada">Ley De Impuesto Al Valor Agregado</p>    <div class="chips">
+      <span class="chip"><span class="dot c3"></span>Ambas</span>
+      <span class="chip">Negociación política</span>
+<span class="chip proyecto">Ley 27.834</span>    </div>
+    <div class="medios">
+<a href="https://www.boletinoficial.gob.ar/detalleAviso/primera/352070/20261221" target="_blank" rel="noopener" title="Ley 27835: Modificación.">Boletín Oficial ↗</a><a href="https://www.pagina12.com.ar/2026/12/21/aldo-leiva-la-gente-no-se-da-cuenta-de-lo-peligrosa-que-es-la-ley-malvinas/" target="_blank" rel="noopener" title="Aldo Leiva: “La gente no se da cuenta de lo peligrosa que es la Ley Malvinas”">Página/12 ↗</a><a href="https://www.parlamentario.com/2026/12/21/fue-promulgada-la-ley-que-castiga-el-vandalismo-rural/" target="_blank" rel="noopener" title="Fue promulgada la ley que castiga el vandalismo rural">Parlamentario.com ↗</a><a href="https://www.parlamentario.com/2026/12/21/se-oficializo-la-ley-que-rebaja-el-iva-para-la-fecula-de-mandioca-y-sus-derivados/" target="_blank" rel="noopener" title="Se oficializó la ley que rebaja el IVA para la fécula de mandioca y sus derivados">Parlamentario.com ↗</a><a href="https://www.parlamentario.com/2026/12/21/se-promulgo-la-ley-de-prevencion-de-la-ludopatia-y-regulacion-de-apuestas-en-linea/" target="_blank" rel="noopener" title="Se promulgó la Ley de Prevención de la Ludopatía y Regulación de Apuestas en Línea">Parlamentario.com ↗</a><a href="https://www.perfil.com/politica/el-gobierno-nacional-promulgo-la-ley-de-ludopatia-y-comenzara-a-regir-a-partir-del-martes-22-de-diciembre-aZzxW2H61gbW" target="_blank" rel="noopener" title="El Gobierno nacional promulgó la Ley de ludopatía y comenzará a regir a partir del martes 22 de diciembre">Perfil ↗</a><a href="https://www.lanacion.com.ar/politica/el-gobierno-oficializo-la-ley-sobre-la-prevencion-de-ludopatia-regularizacion-de-juegos-de-azar-y-nid21122026/" target="_blank" rel="noopener" title="El Gobierno promulgó la ley sobre la prevención de ludopatía, regularización de juegos de azar y apuestas en línea">La Nación ↗</a><a href="https://www.boletinoficial.gob.ar/detalleAviso/primera/352069/20261221" target="_blank" rel="noopener" title="Ley 27834: Disposiciones.">Boletín Oficial ↗</a><a href="https://www.boletinoficial.gob.ar/detalleAviso/primera/352071/20261221" target="_blank" rel="noopener" title="Ley 27836: Transferencia.">Boletín Oficial ↗</a><a href="https://www.boletinoficial.gob.ar/detalleAviso/primera/352072/20261221" target="_blank" rel="noopener" title="Ley 27837: Modificación.">Boletín Oficial ↗</a><a href="https://www.boletinoficial.gob.ar/detalleAviso/primera/352073/20261221" target="_blank" rel="noopener" title="Ley 27838: Aprobación.">Boletín Oficial ↗</a><a href="https://www.boletinoficial.gob.ar/detalleAviso/primera/352074/20261221" target="_blank" rel="noopener" title="Ley 27839: Aprobación.">Boletín Oficial ↗</a><a href="https://www.boletinoficial.gob.ar/detalleAviso/primera/352075/20261221" target="_blank" rel="noopener" title="Ley 27840: Aprobación.">Boletín Oficial ↗</a><a href="https://www.boletinoficial.gob.ar/detalleAviso/primera/352076/20261221" target="_blank" rel="noopener" title="Ley 27841: Aprobación.">Boletín Oficial ↗</a><a href="https://www.boletinoficial.gob.ar/detalleAviso/primera/352077/20261221" target="_blank" rel="noopener" title="Ley 27842: Día Nacional en Honor al Almirante Guillermo Brown.">Boletín Oficial ↗</a>    </div>
+  </article>
+  <article class="panel card ">
+    <div class="card-head">
+      <span class="puesto">3</span>
+      <span class="cobertura"><b>4</b> medios
+        <span class="pips" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+</span>
+    </div>
+    <h3><a href="https://www.cronista.com/economia-politica/milei-cierra-el-ano-con-un-agasajo-en-olivos-cadena-nacional-y-brindis-con-el-gabinete/" target="_blank" rel="noopener">Milei cierra el año con un agasajo en Olivos, cadena nacional y brindis con el Gabinete</a></h3>
+<p class="bajada">El Presidente compartirá esta noche una cena en la Quinta con los diputados y senadores de La Libertad Avanza, y mañana grabará con sus ministros el mensaje de balance que se emitirá a las 20.30. La cadena coincide con la doble sesión en la que el Congreso vota el Presupuesto 2027 y el acuerdo…</p>    <div class="chips">
+      <span class="chip"><span class="dot c3"></span>Ambas</span>
+      <span class="chip">Sesión</span>
+<span class="chip proyecto">Presupuesto 2027</span>    </div>
+    <div class="medios">
+<a href="https://www.cronista.com/economia-politica/milei-cierra-el-ano-con-un-agasajo-en-olivos-cadena-nacional-y-brindis-con-el-gabinete/" target="_blank" rel="noopener" title="Milei cierra el año con un agasajo en Olivos, cadena nacional y brindis con el Gabinete">El Cronista ↗</a><a href="https://www.infobae.com/politica/2026/12/21/despues-de-grabar-la-cadena-nacional-javier-milei-reunira-a-todo-el-gabinete-en-la-casa-rosada/" target="_blank" rel="noopener" title="Después de grabar la cadena nacional, Javier Milei reunirá a todo el Gabinete en la Casa Rosada">Infobae ↗</a><a href="https://tn.com.ar/politica/2026/12/21/el-gobierno-encara-una-semana-de-definiciones-en-el-congreso-mientras-crece-la-expectativa-por-la-cadena-nacional/" target="_blank" rel="noopener" title="El Gobierno encara una semana de definiciones en el Congreso, mientras crece la expectativa por la cadena nacional">TN ↗</a><a href="https://www.c5n.com/politica/javier-milei-hablara-cadena-nacional-esta-semana-mientras-el-congreso-se-alista-definir-leyes-clave-n257656" target="_blank" rel="noopener" title="Javier Milei hablará por cadena nacional esta semana, mientras el Congreso se alista para definir leyes clave">C5N ↗</a>    </div>
+  </article>
+  <article class="panel card ">
+    <div class="card-head">
+      <span class="puesto">4</span>
+      <span class="cobertura"><b>3</b> medios
+        <span class="pips" aria-hidden="true"><i></i><i></i><i></i></span>
+</span>
+    </div>
+    <h3><a href="https://www.parlamentario.com/2026/12/21/nuevos-departamentos-judiciales-debaten-una-reforma-del-mapa-judicial/" target="_blank" rel="noopener">Nuevos Departamentos Judiciales: debaten una reforma del mapa judicial</a></h3>
+<p class="bajada">Distintos proyectos de ley que conforman &#34;una reforma general&#34; impulsados por legisladores del oficialismo y la oposición proponen crear nuevos departamentos judiciales, modificar jurisdicciones y unificar estructuras existentes. La entrada Nuevos Departamentos Judiciales: debaten una reforma del…</p>    <div class="chips">
+      <span class="chip"><span class="dot "></span>Sin determinar</span>
+      <span class="chip">Negociación política</span>
+    </div>
+    <div class="medios">
+<a href="https://www.parlamentario.com/2026/12/21/nuevos-departamentos-judiciales-debaten-una-reforma-del-mapa-judicial/" target="_blank" rel="noopener" title="Nuevos Departamentos Judiciales: debaten una reforma del mapa judicial">Parlamentario.com ↗</a><a href="https://www.letrap.com.ar/politica/santa-cruz-arrancara-el-ano-ley-electoral-claudio-vidal-demora-el-veto-la-reforma-la-oposicion-n5429164" target="_blank" rel="noopener" title="Santa Cruz arrancará el año sin ley electoral: Claudio Vidal demora el veto a la reforma de la oposición">Letra P ↗</a><a href="https://www.pagina12.com.ar/2026/12/21/llaryora-baraja-una-reforma-electoral-para-arrinconar-a-la-oposicion/" target="_blank" rel="noopener" title="Llaryora baraja una reforma electoral para arrinconar a la oposición">Página/12 ↗</a>    </div>
+  </article>
+  <article class="panel card ">
+    <div class="card-head">
+      <span class="puesto">5</span>
+      <span class="cobertura"><b>3</b> medios
+        <span class="pips" aria-hidden="true"><i></i><i></i><i></i></span>
+</span>
+    </div>
+    <h3><a href="https://www.ambito.com/politica/murio-juan-pablo-baylac-vocero-oficial-la-presidencia-fernando-la-rua-n6358107" target="_blank" rel="noopener">Murió Juan Pablo Baylac, vocero oficial de la presidencia de Fernando De la Rúa</a></h3>
+<p class="bajada">El dirigente radical falleció a los 76 años en su domicilio de Bahía Blanca. Fue cuatro veces diputado nacional y portavoz del gobierno de la Alianza.</p>    <div class="chips">
+      <span class="chip"><span class="dot c1"></span>Diputados</span>
+      <span class="chip">Otro</span>
+    </div>
+    <div class="medios">
+<a href="https://www.ambito.com/politica/murio-juan-pablo-baylac-vocero-oficial-la-presidencia-fernando-la-rua-n6358107" target="_blank" rel="noopener" title="Murió Juan Pablo Baylac, vocero oficial de la presidencia de Fernando De la Rúa">Ámbito ↗</a><a href="https://www.lanacion.com.ar/politica/murio-juan-pablo-baylac-el-vocero-oficial-de-la-presidencia-de-de-la-rua-nid21122026/" target="_blank" rel="noopener" title="Murió Juan Pablo Baylac, el vocero oficial de la presidencia de De la Rúa">La Nación ↗</a><a href="https://www.infobae.com/politica/2026/12/21/murio-juan-pablo-baylac-historico-dirigente-radical-que-fue-vocero-de-fernando-de-la-rua-durante-la-crisis-de-2001/" target="_blank" rel="noopener" title="Murió Juan Pablo Baylac, histórico dirigente radical que fue vocero de Fernando de la Rúa durante la crisis de 2001">Infobae ↗</a>    </div>
+  </article>
+</section>
+
+<h2>Agenda legislativa</h2>
+<section class="agenda">
+  <div class="panel dia">
+    <h4><span class="hoy-tag">Hoy</span>Lunes 21 de diciembre</h4>
+    <div class="ev comision ">
+      <span class="hora">15:00</span>
+      <span class="tit"><span class="dot c1" title="Diputados"></span>
+        <span class="t">Relaciones exteriores y culto</span>
+</span>
+      <div class="det">
+<details><summary>Diputados · Sala 1 - Anexo &#34;A&#34; · ver temario</summary>INVITADO. Fue invitado el Secretario de Desregulación de la Nación. Proyectos de ley sobre Fortalecimiento de la Alianza Estratégica República Argentina – Estados Unidos. Ver citación · <a href="https://www.hcdn.gob.ar/_ext/parlamentaria.hcdn.gob.ar/comisiones/reuniones/1431/archivo/NT7BPAM288PFMX25.pdf" target="_blank" rel="noopener">citación</a></details>
+      </div>
+    </div>
+    <div class="ev comision ">
+      <span class="hora">16:00</span>
+      <span class="tit"><span class="dot c1" title="Diputados"></span>
+        <span class="t">Presupuesto y hacienda</span>
+</span>
+      <div class="det">
+<details><summary>Diputados · Anexo &#34;C&#34; - 2° piso · ver temario</summary>Proyecto de ley de fecha 15 de septiembre de 2026, de Presupuesto General de la Administración nacional para el Ejercicio Fiscal del año 2027. Consideración de las modificaciones introducidas por el Honorable Senado. · <a href="https://www.hcdn.gob.ar/_ext/parlamentaria.hcdn.gob.ar/comisiones/reuniones/1432/archivo/BGH0F8VGZ4NVQZKM.pdf" target="_blank" rel="noopener">citación</a></details>
+      </div>
+    </div>
+    <div class="ev comision ">
+      <span class="hora">17:30</span>
+      <span class="tit"><span class="dot c1" title="Diputados"></span>
+        <span class="t">Plenario: Presupuesto y hacienda, Industria, Ciencia, Tecnologia e innovacion productiva</span>
+</span>
+      <div class="det">
+<details><summary>Diputados · Anexo &#34;C&#34; - 2° piso REUNIÓN CONJUNTA · ver temario</summary>Proyecto de ley por el cual se establece un Régimen de Incentivo para Grandes Inversiones en nuevas industrias (“Súper RIGI”). Consideración de las modificaciones introducidas por el Honorable Senado. · <a href="https://www.hcdn.gob.ar/_ext/parlamentaria.hcdn.gob.ar/comisiones/reuniones/1430/archivo/07XCCPB48DW4G6TD.pdf" target="_blank" rel="noopener">citación</a></details>
+      </div>
+    </div>
+  </div>
+  <div class="panel dia">
+    <h4>Martes 22 de diciembre</h4>
+    <div class="ev sesion ">
+      <span class="hora">12:00</span>
+      <span class="tit"><span class="dot c2" title="Senado"></span>
+        <span class="t">Senado · Sesión extraordinaria</span>
+</span>
+      <div class="det">
+Temario: se tratará lo dispuesto en el DR 244/26.      </div>
+    </div>
+    <div class="ev sesion ">
+      <span class="hora">14:00</span>
+      <span class="tit"><span class="dot c1" title="Diputados"></span>
+        <span class="t">Diputados · Sesión especial</span>
+</span>
+      <div class="det">
+A SOLICITUD DEL DIPUTADO GABRIEL BORNORONI Y OTROS DIPUTADOS Atento a la solicitud presentada por los diputados firmantes del pedido de Sesión Especial se han incorporado diversos expedientes al temario quedando…<details><summary>ver temario completo</summary>A SOLICITUD DEL DIPUTADO GABRIEL BORNORONI Y OTROS DIPUTADOS Atento a la solicitud presentada por los diputados firmantes del pedido de Sesión Especial se han incorporado diversos expedientes al temario quedando conformado de la siguiente manera y se ha establecido, de acuerdo a lo solicitado, la sesión para el 22 de diciembre a las 14:00 horas: - Expediente 0013-JGM-2026. Proyecto de Ley de fecha 15 de septiembre de 2026, de Presupuesto General de la Administración Nacional para el Ejercicio Fiscal del año 2027. Consideración de las modificaciones introducidas por el Honorable Senado. - Expediente 0005-PE-2026. Proyecto de Ley por el cual se establece un Régimen de Incentivo para Grandes Inversiones en Nuevas Industrias (&#34;Súper RIGI&#34;). Consideración de las modificaciones introducidas por…</details>      </div>
+    </div>
+    <div class="ev comision ">
+      <span class="hora">09:00</span>
+      <span class="tit"><span class="dot c1" title="Diputados"></span>
+        <span class="t">Defensa del consumidor, Del usuario y de la competencia</span>
+</span>
+      <div class="det">
+<details><summary>Diputados · Sala 1 - Anexo &#34;A&#34; - Informativa · ver temario</summary>INVITADOS Fueron invitados especialistas y representantes de organizaciones a fin de abordar el impacto que podrían tener los procesos de privatizaciones y licitaciones en curso. Ver citación · <a href="https://www.hcdn.gob.ar/_ext/parlamentaria.hcdn.gob.ar/comisiones/reuniones/1429/archivo/VMFEJ87MNEA9GEXT.pdf" target="_blank" rel="noopener">citación</a></details>
+      </div>
+    </div>
+    <div class="ev comision ">
+      <span class="hora">11:00</span>
+      <span class="tit"><span class="dot c1" title="Diputados"></span>
+        <span class="t">Bicameral de supervisión parlamentaria de la oficina de presupuesto del congreso de la nación (Ley 27.343)</span>
+</span>
+      <div class="det">
+<details><summary>Diputados · Salón de las Mujeres - Palacio Legislativo - H. Senado · ver temario</summary>TEMAS VARIOS. Solicitudes e informes relacionados al funcionamiento de la Oficina de Presupuesto del Congreso (OPC). · <a href="https://www.hcdn.gob.ar/_ext/parlamentaria.hcdn.gob.ar/comisiones/reuniones/1433/archivo/F74MPSATKBVWBK7B.pdf" target="_blank" rel="noopener">citación</a></details>
+      </div>
+    </div>
+  </div>
+</section>
+<p class="meta" style="margin-top:8px"><span class="dot c1"></span> Diputados &nbsp; <span class="dot c2"></span> Senado &nbsp; <span class="dot c3"></span> Ambas / bicameral</p>
+
+<h2>Volumen</h2>
+<section class="graficos">
+  <div class="panel graf">
+    <h3>Notas sobre el Congreso por día</h3>
+    <div class="nota">Hoy contra los 7 días anteriores · promedio 86</div>
+    <div class="columnas" role="img" aria-label="Notas por día, últimos 8 días">
+      <div class="col  "
+           data-tip="Lu 14: 29 notas">
+        <div class="c" style="height: 15.9%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Ma 15: 70 notas">
+        <div class="c" style="height: 38.5%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Mi 16: 95 notas">
+        <div class="c" style="height: 52.2%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Ju 17: 182 notas">
+        <div class="c" style="height: 100.0%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Vi 18: 141 notas">
+        <div class="c" style="height: 77.5%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Sá 19: 60 notas">
+        <div class="c" style="height: 33.0%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Do 20: 28 notas">
+        <div class="c" style="height: 15.4%"></div>
+      </div>
+      <div class="col hoy "
+           data-tip="Lu 21: 64 notas">
+<span class="cap">64</span>        <div class="c" style="height: 35.2%"></div>
+      </div>
+    </div>
+    <div class="ejes"><span class="">Lu 14</span><span class="">Ma 15</span><span class="">Mi 16</span><span class="">Ju 17</span><span class="">Vi 18</span><span class="">Sá 19</span><span class="">Do 20</span><span class="hoy">Hoy</span></div>
+  </div>
+
+  <div class="panel graf">
+    <h3>Notas por medio</h3>
+    <div class="nota">Hoy, con el promedio diario de los 7 días anteriores</div>
+<div class="leyenda"><span><i class="key-bar"></i>Hoy</span><span><i class="key-tick"></i>Promedio 7 días</span></div>    <div class="barras">
+      <span class="lbl" title="Perfil">Perfil</span>
+      <span class="track" data-tip="Perfil: 11 hoy · promedio 12.7">
+        <span class="bar" style="width: 86.5%"></span><span class="v">11</span>
+<span class="tick" style="left: calc(100.0% - 1px)"></span>      </span>
+      <span class="lbl" title="Parlamentario.com">Parlamentario.com</span>
+      <span class="track" data-tip="Parlamentario.com: 9 hoy · promedio 11.4">
+        <span class="bar" style="width: 70.8%"></span><span class="v">9</span>
+<span class="tick" style="left: calc(89.9% - 1px)"></span>      </span>
+      <span class="lbl" title="Boletín Oficial">Boletín Oficial</span>
+      <span class="track" data-tip="Boletín Oficial: 9 hoy · promedio 0.6">
+        <span class="bar" style="width: 70.8%"></span><span class="v">9</span>
+<span class="tick" style="left: calc(4.5% - 1px)"></span>      </span>
+      <span class="lbl" title="La Nación">La Nación</span>
+      <span class="track" data-tip="La Nación: 8 hoy · promedio 7.4">
+        <span class="bar" style="width: 62.9%"></span><span class="v">8</span>
+<span class="tick" style="left: calc(58.4% - 1px)"></span>      </span>
+      <span class="lbl" title="Infobae">Infobae</span>
+      <span class="track" data-tip="Infobae: 7 hoy · promedio 7.3">
+        <span class="bar" style="width: 55.1%"></span><span class="v">7</span>
+<span class="tick" style="left: calc(57.3% - 1px)"></span>      </span>
+      <span class="lbl" title="Clarín">Clarín</span>
+      <span class="track" data-tip="Clarín: 6 hoy · promedio 10.7">
+        <span class="bar" style="width: 47.2%"></span><span class="v">6</span>
+<span class="tick" style="left: calc(84.3% - 1px)"></span>      </span>
+      <span class="lbl" title="Página/12">Página/12</span>
+      <span class="track" data-tip="Página/12: 3 hoy · promedio 4.9">
+        <span class="bar" style="width: 23.6%"></span><span class="v">3</span>
+<span class="tick" style="left: calc(38.2% - 1px)"></span>      </span>
+      <span class="lbl" title="El Cronista">El Cronista</span>
+      <span class="track" data-tip="El Cronista: 3 hoy · promedio 3.1">
+        <span class="bar" style="width: 23.6%"></span><span class="v">3</span>
+<span class="tick" style="left: calc(24.7% - 1px)"></span>      </span>
+      <span class="lbl" title="Ámbito">Ámbito</span>
+      <span class="track" data-tip="Ámbito: 2 hoy · promedio 6.3">
+        <span class="bar" style="width: 15.7%"></span><span class="v">2</span>
+<span class="tick" style="left: calc(49.4% - 1px)"></span>      </span>
+      <span class="lbl" title="elDiarioAR">elDiarioAR</span>
+      <span class="track" data-tip="elDiarioAR: 2 hoy · promedio 3.1">
+        <span class="bar" style="width: 15.7%"></span><span class="v">2</span>
+<span class="tick" style="left: calc(24.7% - 1px)"></span>      </span>
+      <span class="lbl" title="TN">TN</span>
+      <span class="track" data-tip="TN: 1 hoy · promedio 5.6">
+        <span class="bar" style="width: 7.9%"></span><span class="v">1</span>
+<span class="tick" style="left: calc(43.8% - 1px)"></span>      </span>
+      <span class="lbl" title="C5N">C5N</span>
+      <span class="track" data-tip="C5N: 1 hoy · promedio 3.1">
+        <span class="bar" style="width: 7.9%"></span><span class="v">1</span>
+<span class="tick" style="left: calc(24.7% - 1px)"></span>      </span>
+      <span class="lbl" title="Letra P">Letra P</span>
+      <span class="track" data-tip="Letra P: 1 hoy · promedio 3.7">
+        <span class="bar" style="width: 7.9%"></span><span class="v">1</span>
+<span class="tick" style="left: calc(29.2% - 1px)"></span>      </span>
+      <span class="lbl" title="La Política Online">La Política Online</span>
+      <span class="track" data-tip="La Política Online: 1 hoy · promedio 1.0">
+        <span class="bar" style="width: 7.9%"></span><span class="v">1</span>
+<span class="tick" style="left: calc(7.9% - 1px)"></span>      </span>
+    </div>
+  </div>
+
+  <div class="panel graf ancho">
+    <h3>Notas por tema</h3>
+    <div class="nota">Los 10 temas con más cobertura · el número entre paréntesis es la cantidad de medios</div>
+    <div class="barras">
+      <span class="lbl" title="Senado: libertarios hacen cuentas de cara a la última sesión por el acuerdo comercial con los Estados Unidos">1. Senado: libertarios hacen cuentas de cara a la última sesión por el acuerdo comercial con los Estados Unidos</span>
+      <span class="track" data-tip="Senado: libertarios hacen cuentas de cara a la última sesión por el acuerdo comercial con los Estados Unidos — 10 notas, 7 medios">
+        <span class="bar" style="width: 66.7%"></span><span class="v">10 (7)</span>
+      </span>
+      <span class="lbl" title="Ley 27835: Modificación.">2. Ley 27835: Modificación.</span>
+      <span class="track" data-tip="Ley 27835: Modificación. — 15 notas, 5 medios">
+        <span class="bar" style="width: 100.0%"></span><span class="v">15 (5)</span>
+      </span>
+      <span class="lbl" title="Milei cierra el año con un agasajo en Olivos, cadena nacional y brindis con el Gabinete">3. Milei cierra el año con un agasajo en Olivos, cadena nacional y brindis con el Gabinete</span>
+      <span class="track" data-tip="Milei cierra el año con un agasajo en Olivos, cadena nacional y brindis con el Gabinete — 4 notas, 4 medios">
+        <span class="bar" style="width: 26.7%"></span><span class="v">4 (4)</span>
+      </span>
+      <span class="lbl" title="Nuevos Departamentos Judiciales: debaten una reforma del mapa judicial">4. Nuevos Departamentos Judiciales: debaten una reforma del mapa judicial</span>
+      <span class="track" data-tip="Nuevos Departamentos Judiciales: debaten una reforma del mapa judicial — 3 notas, 3 medios">
+        <span class="bar" style="width: 20.0%"></span><span class="v">3 (3)</span>
+      </span>
+      <span class="lbl" title="Murió Juan Pablo Baylac, vocero oficial de la presidencia de Fernando De la Rúa">5. Murió Juan Pablo Baylac, vocero oficial de la presidencia de Fernando De la Rúa</span>
+      <span class="track" data-tip="Murió Juan Pablo Baylac, vocero oficial de la presidencia de Fernando De la Rúa — 3 notas, 3 medios">
+        <span class="bar" style="width: 20.0%"></span><span class="v">3 (3)</span>
+      </span>
+      <span class="lbl" title="Axel Kicillof criticó el acuerdo estratégico de Milei con Estados Unidos que se vota en el Senado: &#34;Es un pacto de vasallaje&#34;">6. Axel Kicillof criticó el acuerdo estratégico de Milei con Estados Unidos que se vota en el Senado: &#34;Es un pacto de vasallaje&#34;</span>
+      <span class="track" data-tip="Axel Kicillof criticó el acuerdo estratégico de Milei con Estados Unidos que se vota en el Senado: &#34;Es un pacto de vasallaje&#34; — 3 notas, 2 medios">
+        <span class="bar" style="width: 20.0%"></span><span class="v">3 (2)</span>
+      </span>
+      <span class="lbl" title="Santiago Caputo presiona a Bullrich para que la ley Malvinas salga antes de fin de año">7. Santiago Caputo presiona a Bullrich para que la ley Malvinas salga antes de fin de año</span>
+      <span class="track" data-tip="Santiago Caputo presiona a Bullrich para que la ley Malvinas salga antes de fin de año — 3 notas, 2 medios">
+        <span class="bar" style="width: 20.0%"></span><span class="v">3 (2)</span>
+      </span>
+      <span class="lbl" title="Tolosa Paz anunció su candidatura para la gobernación de la provincia de Buenos Aires y ratificó su apoyo a las PASO">8. Tolosa Paz anunció su candidatura para la gobernación de la provincia de Buenos Aires y ratificó su apoyo a las PASO</span>
+      <span class="track" data-tip="Tolosa Paz anunció su candidatura para la gobernación de la provincia de Buenos Aires y ratificó su apoyo a las PASO — 2 notas, 2 medios">
+        <span class="bar" style="width: 13.3%"></span><span class="v">2 (2)</span>
+      </span>
+      <span class="lbl" title="Reapareció Monzó y pronosticó el surgimiento de una &#34;alternativa nacional&#34; de centro que compita en las elecciones presidenciales">9. Reapareció Monzó y pronosticó el surgimiento de una &#34;alternativa nacional&#34; de centro que compita en las elecciones presidenciales</span>
+      <span class="track" data-tip="Reapareció Monzó y pronosticó el surgimiento de una &#34;alternativa nacional&#34; de centro que compita en las elecciones presidenciales — 2 notas, 2 medios">
+        <span class="bar" style="width: 13.3%"></span><span class="v">2 (2)</span>
+      </span>
+      <span class="lbl" title="Victoria Villarruel atendió a Lilia Lemoine: &#34;Mentirosa y demandada&#34;">10. Victoria Villarruel atendió a Lilia Lemoine: &#34;Mentirosa y demandada&#34;</span>
+      <span class="track" data-tip="Victoria Villarruel atendió a Lilia Lemoine: &#34;Mentirosa y demandada&#34; — 1 nota, 1 medio">
+        <span class="bar" style="width: 6.7%"></span><span class="v">1 (1)</span>
+      </span>
+    </div>
+  </div>
+</section>
+
+<h2>Todas las notas</h2>
+<section class="panel">
+  <div class="filtros">
+    <select id="f-camara" aria-label="Cámara"><option value="">Todas las cámaras</option><option>Diputados</option><option>Senado</option><option>Ambas</option><option>Sin determinar</option></select>
+    <select id="f-tipo" aria-label="Tipo"><option value="">Todos los tipos</option><option>Comisión</option><option>Negociación política</option><option>Otro</option><option>Proyecto</option><option>Sesión</option><option>Veto / DNU</option></select>
+    <select id="f-medio" aria-label="Medio"><option value="">Todos los medios</option><option>Boletín Oficial</option><option>C5N</option><option>Clarín</option><option>El Cronista</option><option>Infobae</option><option>La Nación</option><option>La Política Online</option><option>Letra P</option><option>Parlamentario.com</option><option>Perfil</option><option>Página/12</option><option>TN</option><option>elDiarioAR</option><option>Ámbito</option></select>
+    <input id="f-texto" type="search" placeholder="Buscar en títulos…" aria-label="Buscar">
+    <span class="cuenta" id="cuenta"></span>
+  </div>
+  <div class="tabla-wrap">
+  <table id="tabla">
+    <thead><tr><th>Tema</th><th>Hora</th><th>Medio</th><th>Nota</th><th>Cámara</th><th>Tipo</th></tr></thead>
+    <tbody>
+      <tr class="" data-camara="Ambas" data-tipo="Negociación política" data-medio="Infobae" data-texto="senado: libertarios hacen cuentas de cara a la última sesión por el acuerdo comercial con los estados unidos &#34;vamos a salir bien&#34;, afirmaron desde el oficialismo. en tanto, aliados deslizaron que el número &#34;está bien justo, si es que está&#34;. diputados dictaminaría hoy los cambios al presupuesto 2027 y al súper rigi para llevarlos mañana al recinto. ambas cámaras trabajarán en simultáneo presupuesto 2027">
+        <td class="tema-col"><b>1</b> · 7 medios<br>Presupuesto 2027</td>
+        <td class="num">07:41</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/12/21/senado-libertarios-hacen-cuentas-de-cara-a-la-ultima-sesion-por-el-acuerdo-comercial-con-los-estados-unidos/" target="_blank" rel="noopener">Senado: libertarios hacen cuentas de cara a la última sesión por el acuerdo comercial con los Estados Unidos</a><div class="baj">&#34;Vamos a salir bien&#34;, afirmaron desde el oficialismo. En tanto, aliados deslizaron que el número &#34;está bien justo, si es que está&#34;. Diputados dictaminaría hoy los cambios al Presupuesto 2027 y al Súper RIGI para llevarlos mañana al recinto. Ambas Cámaras trabajarán en simultáneo</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Negociación política" data-medio="Ámbito" data-texto="el senado sesiona para votar el acuerdo comercial con eeuu, pese a advertencias de la oposición se trata del arti, por sus siglas en inglés, que había sido pospuesto en la última sesión que celebró la cámara alta. la oposición enciende las alarmas por la letra chica del texto e intelectuales advierten que es “un tratado de sujeción” y que representa &#34;la sesión total de soberanía&#34;. ¿qué puede… presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">14:36</td>
+        <td>Ámbito</td>
+        <td><a href="https://www.ambito.com/politica/el-senado-sesiona-votar-el-acuerdo-comercial-eeuu-pese-advertencias-la-oposicion-n6358213" target="_blank" rel="noopener">El Senado sesiona para votar el acuerdo comercial con EEUU, pese a advertencias de la oposición</a><div class="baj">Se trata del ARTI, por sus siglas en inglés, que había sido pospuesto en la última sesión que celebró la Cámara alta. La oposición enciende las alarmas por la letra chica del texto e intelectuales advierten que es “un tratado de sujeción” y que representa &#34;la sesión total de soberanía&#34;. ¿Qué puede…</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Negociación política" data-medio="Parlamentario.com" data-texto="diputados adelantó la sesión y amplió el temario para el cierre del año legislativo la cámara baja sesionará este martes desde las 14, una hora antes de lo previsto, y sumó cinco tratados internacionales vinculados con la alianza estratégica con estados unidos. el presupuesto 2027, el súper rigi y otros tres proyectos completan una agenda que el oficialismo aspira a convertir en… presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">14:19</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/21/diputados-adelanto-la-sesion-y-amplio-el-temario-para-el-cierre-del-ano-legislativo/" target="_blank" rel="noopener">Diputados adelantó la sesión y amplió el temario para el cierre del año legislativo</a><div class="baj">La Cámara baja sesionará este martes desde las 14, una hora antes de lo previsto, y sumó cinco tratados internacionales vinculados con la alianza estratégica con Estados Unidos. El Presupuesto 2027, el Súper RIGI y otros tres proyectos completan una agenda que el oficialismo aspira a convertir en…</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Negociación política" data-medio="Perfil" data-texto="el gobierno defiende en diputados un paquete de acuerdos sobre patentes en medio del polémico acuerdo con ee.uu. el secretario de desregulación expondrá a las 15 sobre cinco convenios de marcas y patentes. el acuerdo comercial, el punto más resistido, se define este martes en la cámara alta. leer más presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">12:41</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/el-gobierno-defiende-en-diputados-un-paquete-de-acuerdos-sobre-patentes-en-medio-del-polemico-acuerdo-con-ee.uu.-aoWsl6s98CAS" target="_blank" rel="noopener">El Gobierno defiende en Diputados un paquete de acuerdos sobre patentes en medio del polémico acuerdo con EE.UU.</a><div class="baj">El secretario de Desregulación expondrá a las 15 sobre cinco convenios de marcas y patentes. El acuerdo comercial, el punto más resistido, se define este martes en la Cámara alta. Leer más</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Negociación política" data-medio="La Nación" data-texto="el gobierno acelera en el senado el acuerdo con estados unidos, pero posterga la ley de malvinas el oficialismo convocó a una sesión para este martes en la que solo se tratará el acuerdo con la administración de trump; gestiones de funcionarios y del embajador lamelas presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">11:52</td>
+        <td>La Nación</td>
+        <td><a href="https://www.lanacion.com.ar/politica/el-gobierno-acelera-en-el-senado-el-acuerdo-con-estados-unidos-pero-posterga-la-ley-de-malvinas-nid21122026/" target="_blank" rel="noopener">El Gobierno acelera en el Senado el acuerdo con Estados Unidos, pero posterga la ley de Malvinas</a><div class="baj">El oficialismo convocó a una sesión para este martes en la que solo se tratará el acuerdo con la administración de Trump; gestiones de funcionarios y del embajador Lamelas</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Negociación política" data-medio="Parlamentario.com" data-texto="diputados trata en comisiones los temas aprobados por el senado para llevarlos al recinto este martes se reúnen las respectivas comisiones que abordarán tratados internacionales, el presupuesto 2027 y el súper rigi. la entrada diputados trata en comisiones los temas aprobados por el senado para llevarlos al recinto este martes se publicó primero en parlamentario . presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">09:45</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/21/diputados-trata-en-comisiones-los-temas-aprobados-por-el-senado-para-llevarlos-al-recinto-este-martes/" target="_blank" rel="noopener">Diputados trata en comisiones los temas aprobados por el Senado para llevarlos al recinto este martes</a><div class="baj">Se reúnen las respectivas comisiones que abordarán tratados internacionales, el Presupuesto 2027 y el Súper RIGI. La entrada Diputados trata en comisiones los temas aprobados por el Senado para llevarlos al recinto este martes se publicó primero en Parlamentario .</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Negociación política" data-medio="La Nación" data-texto="el gobierno acelera en diputados para sancionar el presupuesto 2027 antes de la navidad el oficialismo convocó a tres reuniones de comisión para el lunes y a una sesión especial para el martes; buscará aprobar los cambios introducidos por el senado al presupuesto 2027 y al súper rigi, entre otras iniciativas presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">09:35</td>
+        <td>La Nación</td>
+        <td><a href="https://www.lanacion.com.ar/politica/el-gobierno-acelera-en-diputados-para-sancionar-el-presupuesto-2027-antes-de-la-navidad-nid21122026/" target="_blank" rel="noopener">El Gobierno acelera en Diputados para sancionar el presupuesto 2027 antes de la Navidad</a><div class="baj">El oficialismo convocó a tres reuniones de comisión para el lunes y a una sesión especial para el martes; buscará aprobar los cambios introducidos por el Senado al presupuesto 2027 y al Súper RIGI, entre otras iniciativas</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Negociación política" data-medio="elDiarioAR" data-texto="el congreso se prepara para un “supermartes” en ambas cámaras: votan el acuerdo con ee.uu., presupuesto y súper rigi el senado levantará el telón al mediodía para retomar la tarea que quedó pendiente el jueves pasado, cuando se aprobaron cinco tratados internacionales en el marco del proyecto de ley de fortalecimiento de la alianza estratégica república argentina–ee.uu., pero busca avanzar con el acuerdo de… presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">09:04</td>
+        <td>elDiarioAR</td>
+        <td><a href="https://www.eldiarioar.com/politica/congreso-prepara-supermartes-ambas-camaras-votan-acuerdo-ee-uu-presupuesto-super-rigi_1_13750703.html" target="_blank" rel="noopener">El Congreso se prepara para un “supermartes” en ambas cámaras: votan el acuerdo con EE.UU., Presupuesto y Súper RIGI</a><div class="baj">El Senado levantará el telón al mediodía para retomar la tarea que quedó pendiente el jueves pasado, cuando se aprobaron cinco tratados internacionales en el marco del proyecto de Ley de Fortalecimiento de la Alianza Estratégica República Argentina–EE.UU., pero busca avanzar con el Acuerdo de…</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Negociación política" data-medio="Perfil" data-texto="javier milei termina el año con cadena nacional, dos entrevistas y busca cerrar el presupuesto en diputados el presidente hablará al país el martes a las 20.30 en un mensaje de fin de año y dará dos entrevistas en vivo, una de ellas con pedro rosemblat. a su vez, el senado tratará el acuerdo comercial con estados unidos y diputados buscará cerrar el presupuesto 2027 y el súper rigi. leer más presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">20:48</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/el-gobierno-cierra-el-ano-con-cadena-nacional-dos-entrevistas-y-el-presupuesto-en-diputados-aZBDm3A6BU6M" target="_blank" rel="noopener">Javier Milei termina el año con cadena nacional, dos entrevistas y busca cerrar el Presupuesto en Diputados</a><div class="baj">El Presidente hablará al país el martes a las 20.30 en un mensaje de fin de año y dará dos entrevistas en vivo, una de ellas con Pedro Rosemblat. A su vez, el Senado tratará el acuerdo comercial con Estados Unidos y Diputados buscará cerrar el Presupuesto 2027 y el Súper RIGI. Leer más</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Negociación política" data-medio="Clarín" data-texto="el oficialismo busca cerrar el paquete de extraordinarias con una jornada de doble sesión  presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">17:05</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/politica/partidos/oficialismo-busca-cerrar-paquete-extraordinarias-jornada-doble-sesion_0_BXsGTJJbRk.html" target="_blank" rel="noopener">El oficialismo busca cerrar el paquete de extraordinarias con una jornada de doble sesión</a></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Ambas" data-tipo="Negociación política" data-medio="Boletín Oficial" data-texto="ley 27835: modificación. ley de impuesto al valor agregado ley 27.834">
+        <td class="tema-col"><b>2</b> · 5 medios<br>Ley 27.834</td>
+        <td class="num">00:00</td>
+        <td>Boletín Oficial</td>
+        <td><a href="https://www.boletinoficial.gob.ar/detalleAviso/primera/352070/20261221" target="_blank" rel="noopener">Ley 27835: Modificación.</a><div class="baj">Ley De Impuesto Al Valor Agregado</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Negociación política" data-medio="Página/12" data-texto="aldo leiva: “la gente no se da cuenta de lo peligrosa que es la ley malvinas” el diputado nacional advirtió por los peligros de la normativa que busca aprobar el oficialismo. ley 27.834">
+        <td class="tema-col"></td>
+        <td class="num">12:09</td>
+        <td>Página/12</td>
+        <td><a href="https://www.pagina12.com.ar/2026/12/21/aldo-leiva-la-gente-no-se-da-cuenta-de-lo-peligrosa-que-es-la-ley-malvinas/" target="_blank" rel="noopener">Aldo Leiva: “La gente no se da cuenta de lo peligrosa que es la Ley Malvinas”</a><div class="baj">El diputado nacional advirtió por los peligros de la normativa que busca aprobar el oficialismo.</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Negociación política" data-medio="Parlamentario.com" data-texto="fue promulgada la ley que castiga el vandalismo rural la modificación al código penal para castigar intrusiones y destrozos en establecimientos rurales se oficializó este lunes mediante la ley 27.837. la entrada fue promulgada la ley que castiga el vandalismo rural se publicó primero en parlamentario . ley 27.834">
+        <td class="tema-col"></td>
+        <td class="num">11:16</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/21/fue-promulgada-la-ley-que-castiga-el-vandalismo-rural/" target="_blank" rel="noopener">Fue promulgada la ley que castiga el vandalismo rural</a><div class="baj">La modificación al Código Penal para castigar intrusiones y destrozos en establecimientos rurales se oficializó este lunes mediante la Ley 27.837. La entrada Fue promulgada la ley que castiga el vandalismo rural se publicó primero en Parlamentario .</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Negociación política" data-medio="Parlamentario.com" data-texto="se oficializó la ley que rebaja el iva para la fécula de mandioca y sus derivados la norma fue publicada este lunes en el boletín oficial. comenzará a regir el 1ro. de febrero de 2027. la entrada se oficializó la ley que rebaja el iva para la fécula de mandioca y sus derivados se publicó primero en parlamentario . ley 27.834">
+        <td class="tema-col"></td>
+        <td class="num">11:14</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/21/se-oficializo-la-ley-que-rebaja-el-iva-para-la-fecula-de-mandioca-y-sus-derivados/" target="_blank" rel="noopener">Se oficializó la ley que rebaja el IVA para la fécula de mandioca y sus derivados</a><div class="baj">La norma fue publicada este lunes en el Boletín Oficial. Comenzará a regir el 1ro. de febrero de 2027. La entrada Se oficializó la ley que rebaja el IVA para la fécula de mandioca y sus derivados se publicó primero en Parlamentario .</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Negociación política" data-medio="Parlamentario.com" data-texto="se promulgó la ley de prevención de la ludopatía y regulación de apuestas en línea la norma fue sancionada por unanimidad en el senado el pasado 26 de noviembre, a poco de perder estado parlamentario y luego de una fuerte campaña y presión de la iglesia, que se intensificó con el paso del papa león xiv por el país. la entrada se promulgó la ley de prevención de la ludopatía y… ley 27.834">
+        <td class="tema-col"></td>
+        <td class="num">10:29</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/21/se-promulgo-la-ley-de-prevencion-de-la-ludopatia-y-regulacion-de-apuestas-en-linea/" target="_blank" rel="noopener">Se promulgó la Ley de Prevención de la Ludopatía y Regulación de Apuestas en Línea</a><div class="baj">La norma fue sancionada por unanimidad en el Senado el pasado 26 de noviembre, a poco de perder estado parlamentario y luego de una fuerte campaña y presión de la Iglesia, que se intensificó con el paso del Papa León XIV por el país. La entrada Se promulgó la Ley de Prevención de la Ludopatía y…</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Negociación política" data-medio="Perfil" data-texto="el gobierno nacional promulgó la ley de ludopatía y comenzará a regir a partir del martes 22 de diciembre la norma oficializada este lunes 21 de diciembre en el boletín oficial entra en vigencia este martes 22 de diciembre, tras haber sido sancionada por unanimidad en el senado con 72 votos a favor. leer más ley 27.834">
+        <td class="tema-col"></td>
+        <td class="num">04:56</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/el-gobierno-nacional-promulgo-la-ley-de-ludopatia-y-comenzara-a-regir-a-partir-del-martes-22-de-diciembre-aZzxW2H61gbW" target="_blank" rel="noopener">El Gobierno nacional promulgó la Ley de ludopatía y comenzará a regir a partir del martes 22 de diciembre</a><div class="baj">La norma oficializada este lunes 21 de diciembre en el Boletín Oficial entra en vigencia este martes 22 de diciembre, tras haber sido sancionada por unanimidad en el Senado con 72 votos a favor. Leer más</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Negociación política" data-medio="La Nación" data-texto="el gobierno promulgó la ley sobre la prevención de ludopatía, regularización de juegos de azar y apuestas en línea el poder ejecutivo puso en marcha la ley 27.834 aprobada por el congreso, que establece la prohibición de los menores a las apuestas, restringe la publicidad y endurece las penas a quienes realizan esta actividad de forma ilegal ley 27.834">
+        <td class="tema-col"></td>
+        <td class="num">03:04</td>
+        <td>La Nación</td>
+        <td><a href="https://www.lanacion.com.ar/politica/el-gobierno-oficializo-la-ley-sobre-la-prevencion-de-ludopatia-regularizacion-de-juegos-de-azar-y-nid21122026/" target="_blank" rel="noopener">El Gobierno promulgó la ley sobre la prevención de ludopatía, regularización de juegos de azar y apuestas en línea</a><div class="baj">El Poder Ejecutivo puso en marcha la Ley 27.834 aprobada por el Congreso, que establece la prohibición de los menores a las apuestas, restringe la publicidad y endurece las penas a quienes realizan esta actividad de forma ilegal</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Negociación política" data-medio="Boletín Oficial" data-texto="ley 27834: disposiciones. prevención de ludopatía y regulación de juegos de azar y apuestas en línea ley 27.834">
+        <td class="tema-col"></td>
+        <td class="num">00:00</td>
+        <td>Boletín Oficial</td>
+        <td><a href="https://www.boletinoficial.gob.ar/detalleAviso/primera/352069/20261221" target="_blank" rel="noopener">Ley 27834: Disposiciones.</a><div class="baj">Prevención De Ludopatía Y Regulación De Juegos De Azar Y Apuestas En Línea</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Negociación política" data-medio="Boletín Oficial" data-texto="ley 27836: transferencia. inmuebles ley 27.834">
+        <td class="tema-col"></td>
+        <td class="num">00:00</td>
+        <td>Boletín Oficial</td>
+        <td><a href="https://www.boletinoficial.gob.ar/detalleAviso/primera/352071/20261221" target="_blank" rel="noopener">Ley 27836: Transferencia.</a><div class="baj">Inmuebles</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Negociación política" data-medio="Boletín Oficial" data-texto="ley 27837: modificación. código penal de la nación ley 27.834">
+        <td class="tema-col"></td>
+        <td class="num">00:00</td>
+        <td>Boletín Oficial</td>
+        <td><a href="https://www.boletinoficial.gob.ar/detalleAviso/primera/352072/20261221" target="_blank" rel="noopener">Ley 27837: Modificación.</a><div class="baj">Código Penal De La Nación</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Negociación política" data-medio="Boletín Oficial" data-texto="ley 27838: aprobación. acuerdos ley 27.834">
+        <td class="tema-col"></td>
+        <td class="num">00:00</td>
+        <td>Boletín Oficial</td>
+        <td><a href="https://www.boletinoficial.gob.ar/detalleAviso/primera/352073/20261221" target="_blank" rel="noopener">Ley 27838: Aprobación.</a><div class="baj">Acuerdos</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Negociación política" data-medio="Boletín Oficial" data-texto="ley 27839: aprobación. protocolos ley 27.834">
+        <td class="tema-col"></td>
+        <td class="num">00:00</td>
+        <td>Boletín Oficial</td>
+        <td><a href="https://www.boletinoficial.gob.ar/detalleAviso/primera/352074/20261221" target="_blank" rel="noopener">Ley 27839: Aprobación.</a><div class="baj">Protocolos</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Negociación política" data-medio="Boletín Oficial" data-texto="ley 27840: aprobación. acuerdos ley 27.834">
+        <td class="tema-col"></td>
+        <td class="num">00:00</td>
+        <td>Boletín Oficial</td>
+        <td><a href="https://www.boletinoficial.gob.ar/detalleAviso/primera/352075/20261221" target="_blank" rel="noopener">Ley 27840: Aprobación.</a><div class="baj">Acuerdos</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Negociación política" data-medio="Boletín Oficial" data-texto="ley 27841: aprobación. convenio ley 27.834">
+        <td class="tema-col"></td>
+        <td class="num">00:00</td>
+        <td>Boletín Oficial</td>
+        <td><a href="https://www.boletinoficial.gob.ar/detalleAviso/primera/352076/20261221" target="_blank" rel="noopener">Ley 27841: Aprobación.</a><div class="baj">Convenio</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Negociación política" data-medio="Boletín Oficial" data-texto="ley 27842: día nacional en honor al almirante guillermo brown. conmemoraciones ley 27.834">
+        <td class="tema-col"></td>
+        <td class="num">00:00</td>
+        <td>Boletín Oficial</td>
+        <td><a href="https://www.boletinoficial.gob.ar/detalleAviso/primera/352077/20261221" target="_blank" rel="noopener">Ley 27842: Día Nacional en Honor al Almirante Guillermo Brown.</a><div class="baj">Conmemoraciones</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Ambas" data-tipo="Sesión" data-medio="El Cronista" data-texto="milei cierra el año con un agasajo en olivos, cadena nacional y brindis con el gabinete el presidente compartirá esta noche una cena en la quinta con los diputados y senadores de la libertad avanza, y mañana grabará con sus ministros el mensaje de balance que se emitirá a las 20.30. la cadena coincide con la doble sesión en la que el congreso vota el presupuesto 2027 y el acuerdo… presupuesto 2027">
+        <td class="tema-col"><b>3</b> · 4 medios<br>Presupuesto 2027</td>
+        <td class="num">14:42</td>
+        <td>El Cronista</td>
+        <td><a href="https://www.cronista.com/economia-politica/milei-cierra-el-ano-con-un-agasajo-en-olivos-cadena-nacional-y-brindis-con-el-gabinete/" target="_blank" rel="noopener">Milei cierra el año con un agasajo en Olivos, cadena nacional y brindis con el Gabinete</a><div class="baj">El Presidente compartirá esta noche una cena en la Quinta con los diputados y senadores de La Libertad Avanza, y mañana grabará con sus ministros el mensaje de balance que se emitirá a las 20.30. La cadena coincide con la doble sesión en la que el Congreso vota el Presupuesto 2027 y el acuerdo…</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Sesión" data-medio="Infobae" data-texto="después de grabar la cadena nacional, javier milei reunirá a todo el gabinete en la casa rosada el presidente grabará su mensaje este martes a las 16:00, con la presencia de todos sus ministros, y luego encabezará un brindis de fin de año. solo martín menem y patricia bullrich podrían faltar por sesiones en sus respectivas cámaras presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">14:10</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/12/21/despues-de-grabar-la-cadena-nacional-javier-milei-reunira-a-todo-el-gabinete-en-la-casa-rosada/" target="_blank" rel="noopener">Después de grabar la cadena nacional, Javier Milei reunirá a todo el Gabinete en la Casa Rosada</a><div class="baj">El Presidente grabará su mensaje este martes a las 16:00, con la presencia de todos sus ministros, y luego encabezará un brindis de fin de año. Solo Martín Menem y Patricia Bullrich podrían faltar por sesiones en sus respectivas Cámaras</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Sesión" data-medio="TN" data-texto="el gobierno encara una semana de definiciones en el congreso, mientras crece la expectativa por la cadena nacional  presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">05:49</td>
+        <td>TN</td>
+        <td><a href="https://tn.com.ar/politica/2026/12/21/el-gobierno-encara-una-semana-de-definiciones-en-el-congreso-mientras-crece-la-expectativa-por-la-cadena-nacional/" target="_blank" rel="noopener">El Gobierno encara una semana de definiciones en el Congreso, mientras crece la expectativa por la cadena nacional</a></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Sesión" data-medio="C5N" data-texto="javier milei hablará por cadena nacional esta semana, mientras el congreso se alista para definir leyes clave  presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">21:32</td>
+        <td>C5N</td>
+        <td><a href="https://www.c5n.com/politica/javier-milei-hablara-cadena-nacional-esta-semana-mientras-el-congreso-se-alista-definir-leyes-clave-n257656" target="_blank" rel="noopener">Javier Milei hablará por cadena nacional esta semana, mientras el Congreso se alista para definir leyes clave</a></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Negociación política" data-medio="Parlamentario.com" data-texto="nuevos departamentos judiciales: debaten una reforma del mapa judicial distintos proyectos de ley que conforman &#34;una reforma general&#34; impulsados por legisladores del oficialismo y la oposición proponen crear nuevos departamentos judiciales, modificar jurisdicciones y unificar estructuras existentes. la entrada nuevos departamentos judiciales: debaten una reforma del… ">
+        <td class="tema-col"><b>4</b> · 3 medios</td>
+        <td class="num">13:17</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/21/nuevos-departamentos-judiciales-debaten-una-reforma-del-mapa-judicial/" target="_blank" rel="noopener">Nuevos Departamentos Judiciales: debaten una reforma del mapa judicial</a><div class="baj">Distintos proyectos de ley que conforman &#34;una reforma general&#34; impulsados por legisladores del oficialismo y la oposición proponen crear nuevos departamentos judiciales, modificar jurisdicciones y unificar estructuras existentes. La entrada Nuevos Departamentos Judiciales: debaten una reforma del…</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Sin determinar" data-tipo="Negociación política" data-medio="Letra P" data-texto="santa cruz arrancará el año sin ley electoral: claudio vidal demora el veto a la reforma de la oposición  ">
+        <td class="tema-col"></td>
+        <td class="num">12:23</td>
+        <td>Letra P</td>
+        <td><a href="https://www.letrap.com.ar/politica/santa-cruz-arrancara-el-ano-ley-electoral-claudio-vidal-demora-el-veto-la-reforma-la-oposicion-n5429164" target="_blank" rel="noopener">Santa Cruz arrancará el año sin ley electoral: Claudio Vidal demora el veto a la reforma de la oposición</a></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Sin determinar" data-tipo="Negociación política" data-medio="Página/12" data-texto="llaryora baraja una reforma electoral para arrinconar a la oposición la legislatura aprobaría este martes una reforma que acorta de 90 a 60 días el plazo previo mínimo para la convocatoria a elecciones. el gobernador podría poner en aprietos a una oposición que todavía no resuelve las tensiones entre bornoroni, juez y de loredo. ">
+        <td class="tema-col"></td>
+        <td class="num">11:43</td>
+        <td>Página/12</td>
+        <td><a href="https://www.pagina12.com.ar/2026/12/21/llaryora-baraja-una-reforma-electoral-para-arrinconar-a-la-oposicion/" target="_blank" rel="noopener">Llaryora baraja una reforma electoral para arrinconar a la oposición</a><div class="baj">La Legislatura aprobaría este martes una reforma que acorta de 90 a 60 días el plazo previo mínimo para la convocatoria a elecciones. El gobernador podría poner en aprietos a una oposición que todavía no resuelve las tensiones entre Bornoroni, Juez y De Loredo.</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Otro" data-medio="Ámbito" data-texto="murió juan pablo baylac, vocero oficial de la presidencia de fernando de la rúa el dirigente radical falleció a los 76 años en su domicilio de bahía blanca. fue cuatro veces diputado nacional y portavoz del gobierno de la alianza. ">
+        <td class="tema-col"><b>5</b> · 3 medios</td>
+        <td class="num">10:30</td>
+        <td>Ámbito</td>
+        <td><a href="https://www.ambito.com/politica/murio-juan-pablo-baylac-vocero-oficial-la-presidencia-fernando-la-rua-n6358107" target="_blank" rel="noopener">Murió Juan Pablo Baylac, vocero oficial de la presidencia de Fernando De la Rúa</a><div class="baj">El dirigente radical falleció a los 76 años en su domicilio de Bahía Blanca. Fue cuatro veces diputado nacional y portavoz del gobierno de la Alianza.</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Otro" data-medio="La Nación" data-texto="murió juan pablo baylac, el vocero oficial de la presidencia de de la rúa tenía 76 años, fue cuatro veces diputado nacional y dirigente de la ucr; estuvo a cargo de la comunicación oficial durante los últimos seis meses de la gestión ">
+        <td class="tema-col"></td>
+        <td class="num">10:53</td>
+        <td>La Nación</td>
+        <td><a href="https://www.lanacion.com.ar/politica/murio-juan-pablo-baylac-el-vocero-oficial-de-la-presidencia-de-de-la-rua-nid21122026/" target="_blank" rel="noopener">Murió Juan Pablo Baylac, el vocero oficial de la presidencia de De la Rúa</a><div class="baj">Tenía 76 años, fue cuatro veces diputado nacional y dirigente de la UCR; estuvo a cargo de la comunicación oficial durante los últimos seis meses de la gestión</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Otro" data-medio="Infobae" data-texto="murió juan pablo baylac, histórico dirigente radical que fue vocero de fernando de la rúa durante la crisis de 2001 tenía 76 años y fue tres veces diputado nacional por la ucr. lo encontraron sin vida en su casa en las afueras de bahía blanca, un día después de que se cumplieran 25 años de la renuncia del ex presidente, a quien acompañó hasta que abandonó la casa rosada en helicóptero ">
+        <td class="tema-col"></td>
+        <td class="num">10:18</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/12/21/murio-juan-pablo-baylac-historico-dirigente-radical-que-fue-vocero-de-fernando-de-la-rua-durante-la-crisis-de-2001/" target="_blank" rel="noopener">Murió Juan Pablo Baylac, histórico dirigente radical que fue vocero de Fernando de la Rúa durante la crisis de 2001</a><div class="baj">Tenía 76 años y fue tres veces diputado nacional por la UCR. Lo encontraron sin vida en su casa en las afueras de Bahía Blanca, un día después de que se cumplieran 25 años de la renuncia del ex presidente, a quien acompañó hasta que abandonó la Casa Rosada en helicóptero</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Negociación política" data-medio="Clarín" data-texto="axel kicillof criticó el acuerdo estratégico de milei con estados unidos que se vota en el senado: &#34;es un pacto de vasallaje&#34; el gobernador bonaerense sostuvo que es un &#34;trueque&#34; a cambio de la renovación del swap anunciada en la semana. ">
+        <td class="tema-col"><b>6</b> · 2 medios</td>
+        <td class="num">11:50</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/politica/axel-kicillof-critico-acuerdo-estrategico-milei-estados-unidos-vota-senado-pacto-vasallaje_0_9aop0PnurJ.html" target="_blank" rel="noopener">Axel Kicillof criticó el acuerdo estratégico de Milei con Estados Unidos que se vota en el Senado: &#34;Es un pacto de vasallaje&#34;</a><div class="baj">El gobernador bonaerense sostuvo que es un &#34;trueque&#34; a cambio de la renovación del swap anunciada en la semana.</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Senado" data-tipo="Negociación política" data-medio="Perfil" data-texto="“un pacto de vasallaje”: kicillof cuestionó el acuerdo de milei con estados unidos que se vota en el senado el gobernador bonaerense cuestionó la iniciativa que se tratará este martes en el congreso, después de que su discusión, prevista inicialmente para la semana pasada, fuera postergada por falta de apoyos. leer más ">
+        <td class="tema-col"></td>
+        <td class="num">13:45</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/un-pacto-de-vasallaje-kicillof-cuestiono-el-acuerdo-de-milei-con-estados-unidos-que-se-vota-en-el-senado-aragJ8J0bVLW" target="_blank" rel="noopener">“Un pacto de vasallaje”: Kicillof cuestionó el acuerdo de Milei con Estados Unidos que se vota en el Senado</a><div class="baj">El gobernador bonaerense cuestionó la iniciativa que se tratará este martes en el Congreso, después de que su discusión, prevista inicialmente para la semana pasada, fuera postergada por falta de apoyos. Leer más</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Senado" data-tipo="Negociación política" data-medio="Perfil" data-texto="juliana di tullio criticó el acuerdo con ee.uu.: &#34;en vez del virrey cisneros vamos a tener al virrey lamelas&#34; la senadora nacional bonaerense advirtió que el acuerdo con estados unidos que debate el senado implica una pérdida de soberanía y un vínculo de &#34;sujeción&#34;, denunció presiones de la embajada estadounidense sobre legisladores radicales y adelantó que, de aprobarse, la oposición lo impugnará en la… ">
+        <td class="tema-col"></td>
+        <td class="num">13:42</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/modo-fontevecchia/juliana-di-tullio-critico-el-acuerdo-con-ee.uu-en-vez-del-virrey-cisneros-vamos-a-tener-al-virrey-lamelas-au3U52s7lgQj" target="_blank" rel="noopener">Juliana Di Tullio criticó el acuerdo con EE.UU.: &#34;En vez del virrey Cisneros vamos a tener al virrey Lamelas&#34;</a><div class="baj">La senadora nacional bonaerense advirtió que el acuerdo con Estados Unidos que debate el Senado implica una pérdida de soberanía y un vínculo de &#34;sujeción&#34;, denunció presiones de la embajada estadounidense sobre legisladores radicales y adelantó que, de aprobarse, la oposición lo impugnará en la…</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Negociación política" data-medio="La Política Online" data-texto="santiago caputo presiona a bullrich para que la ley malvinas salga antes de fin de año la jefa del bloque libertario ya avisó que el proyecto queda para 2027. el asesor le recordó que ya tienen 42 votos para sancionarlo ahora. ">
+        <td class="tema-col"><b>7</b> · 2 medios</td>
+        <td class="num">11:45</td>
+        <td>La Política Online</td>
+        <td><a href="https://www.lapoliticaonline.com/politica/santiago-caputo-presiona-a-bullrich-para-que-la-ley-malvinas-salga-antes-de-fin-de-ano/" target="_blank" rel="noopener">Santiago Caputo presiona a Bullrich para que la ley Malvinas salga antes de fin de año</a><div class="baj">La jefa del bloque libertario ya avisó que el proyecto queda para 2027. El asesor le recordó que ya tienen 42 votos para sancionarlo ahora.</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Senado" data-tipo="Negociación política" data-medio="Clarín" data-texto="el futuro de patricia bullrich: entre su relación con milei, el desafío electoral de 2027 y la construcción desde el senado  ">
+        <td class="tema-col"></td>
+        <td class="num">07:00</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/politica/futuro-patricia-bullrich-relacion-milei-desafio-electoral-2027-construccion-senado_0_7EivaVUBo5.html" target="_blank" rel="noopener">El futuro de Patricia Bullrich: entre su relación con Milei, el desafío electoral de 2027 y la construcción desde el Senado</a></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Senado" data-tipo="Negociación política" data-medio="Clarín" data-texto="sin quórum de los aliados, patricia bullrich patea la ley malvinas para febrero  ">
+        <td class="tema-col"></td>
+        <td class="num">16:55</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/politica/quorum-aliados-patricia-bullrich-patea-ley-malvinas-febrero_0_9UaRqy9c2Q.html" target="_blank" rel="noopener">Sin quórum de los aliados, Patricia Bullrich patea la Ley Malvinas para febrero</a></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Negociación política" data-medio="Parlamentario.com" data-texto="tolosa paz anunció su candidatura para la gobernación de la provincia de buenos aires y ratificó su apoyo a las paso la diputada nacional cuestionó la gestión de javier milei y sostuvo que “la provincia de buenos aires es la más afectada de las políticas públicas y del industricidio”. así, aseguró que el peronismo “tiene la madurez política para sacar al país delante de este desastre”. la entrada tolosa paz… ">
+        <td class="tema-col"><b>8</b> · 2 medios</td>
+        <td class="num">13:18</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/21/tolosa-paz-anuncio-su-candidatura-para-la-gobernacion-de-la-provincia-de-buenos-aires-y-ratifico-su-apoyo-a-las-paso/" target="_blank" rel="noopener">Tolosa Paz anunció su candidatura para la gobernación de la provincia de Buenos Aires y ratificó su apoyo a las PASO</a><div class="baj">La diputada nacional cuestionó la gestión de Javier Milei y sostuvo que “la provincia de Buenos Aires es la más afectada de las políticas públicas y del industricidio”. Así, aseguró que el peronismo “tiene la madurez política para sacar al país delante de este desastre”. La entrada Tolosa Paz…</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Negociación política" data-medio="Clarín" data-texto="victoria tolosa paz confirmó que será candidata a gobernadora en la provincia de buenos aires la diputada anticipó que lanzará su postulación desde peronismo federal, el espacio que integra desde mayo. ">
+        <td class="tema-col"></td>
+        <td class="num">09:57</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/politica/victoria-tolosa-paz-confirmo-candidata-gobernadora-provincia-buenos-aires_0_nrOVdCtCvM.html" target="_blank" rel="noopener">Victoria Tolosa Paz confirmó que será candidata a gobernadora en la Provincia de Buenos Aires</a><div class="baj">La diputada anticipó que lanzará su postulación desde Peronismo Federal, el espacio que integra desde mayo.</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Proyecto" data-medio="Infobae" data-texto="reapareció monzó y pronosticó el surgimiento de una &#34;alternativa nacional&#34; de centro que compita en las elecciones presidenciales el expresidente de la cámara de diputados dijo que apuesta por una propuesta moderada que pueda captar a quienes rechazan los extremos políticos. dijo que la suspensión de las paso “es un tiro en los pies&#34; para el gobierno ">
+        <td class="tema-col"><b>9</b> · 2 medios</td>
+        <td class="num">16:17</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/12/20/reaparecio-monzo-y-pronostico-el-surgimiento-de-una-alternativa-nacional-de-centro-que-compita-en-las-elecciones-presidenciales/" target="_blank" rel="noopener">Reapareció Monzó y pronosticó el surgimiento de una &#34;alternativa nacional&#34; de centro que compita en las elecciones presidenciales</a><div class="baj">El expresidente de la Cámara de Diputados dijo que apuesta por una propuesta moderada que pueda captar a quienes rechazan los extremos políticos. Dijo que la suspensión de las PASO “es un tiro en los pies&#34; para el gobierno</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Proyecto" data-medio="Perfil" data-texto="monzó afirmó que suspender las paso fue “un tiro en los pies” el expresidente de diputados proyectó un armado con gobernadores e intendentes lejos de milei y del pj, y advirtió que el balotaje ya es un hecho. leer más ">
+        <td class="tema-col"></td>
+        <td class="num">13:05</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/nea/monzo-afirmo-que-suspender-las-paso-fue-un-tiro-en-los-pies-auRHa9I2PiqH" target="_blank" rel="noopener">Monzó afirmó que suspender las PASO fue “un tiro en los pies”</a><div class="baj">El expresidente de Diputados proyectó un armado con gobernadores e intendentes lejos de Milei y del PJ, y advirtió que el balotaje ya es un hecho. Leer más</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Otro" data-medio="Perfil" data-texto="victoria villarruel atendió a lilia lemoine: &#34;mentirosa y demandada&#34; la vicepresidenta celebró que su asesor mario “pato” russo lleve a la justicia a la diputada libertaria por sus dichos sobre un acto en gerli en 2022. leer más ">
+        <td class="tema-col"><b>10</b> · 1 medio</td>
+        <td class="num">14:45</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/victoria-villarruel-atendio-a-lilia-lemoine-mentirosa-y-demandada-aOfJP7r38W4n" target="_blank" rel="noopener">Victoria Villarruel atendió a Lilia Lemoine: &#34;Mentirosa y demandada&#34;</a><div class="baj">La vicepresidenta celebró que su asesor Mario “Pato” Russo lleve a la Justicia a la diputada libertaria por sus dichos sobre un acto en Gerli en 2022. Leer más</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Comisión" data-medio="El Cronista" data-texto="por dictamen de la efsa: el té verde en infusión es generalmente seguro para el hígado, incluso con un consumo alto las autoridades europeas establecen diferentes precauciones para quienes consumen complementos alimenticios con extractos concentrados de esta planta. ">
+        <td class="tema-col"><b>11</b> · 1 medio</td>
+        <td class="num">14:45</td>
+        <td>El Cronista</td>
+        <td><a href="https://www.cronista.com/espana/actualidad-es/por-dictamen-de-la-efsa-el-te-verde-en-infusion-es-generalmente-seguro-para-el-higado-incluso-con-un-consumo-alto/" target="_blank" rel="noopener">Por dictamen de la EFSA: el té verde en infusión es generalmente seguro para el hígado, incluso con un consumo alto</a><div class="baj">Las autoridades europeas establecen diferentes precauciones para quienes consumen complementos alimenticios con extractos concentrados de esta planta.</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Comisión</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Otro" data-medio="Perfil" data-texto="luis juez: &#34;el gobierno tiene todo el derecho a definir su candidato en córdoba&#34; el senador nacional respaldó la decisión de javier milei de impulsar a gabriel bornoroni como candidato en córdoba, aunque aclaró que la definición deberá discutirse dentro de la alianza opositora. &#34;lo importante es que construyamos una alternativa sólida&#34;, sostuvo. leer más ">
+        <td class="tema-col"><b>12</b> · 1 medio</td>
+        <td class="num">14:12</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/modo-fontevecchia/luis-juez-el-gobierno-tiene-todo-el-derecho-a-definir-su-candidato-en-cordoba-aDVV30c7tWkK" target="_blank" rel="noopener">Luis Juez: &#34;El Gobierno tiene todo el derecho a definir su candidato en Córdoba&#34;</a><div class="baj">El senador nacional respaldó la decisión de Javier Milei de impulsar a Gabriel Bornoroni como candidato en Córdoba, aunque aclaró que la definición deberá discutirse dentro de la alianza opositora. &#34;Lo importante es que construyamos una alternativa sólida&#34;, sostuvo. Leer más</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Negociación política" data-medio="Perfil" data-texto="con la mira en 2027, pilar ramírez envió una señal sobre el avance libertario en caba la jefa del bloque porteño difundió un video junto a los 13 legisladores de su espacio para repasar la agenda parlamentaria de 2026. leer más ">
+        <td class="tema-col"><b>13</b> · 1 medio</td>
+        <td class="num">13:52</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/con-la-mira-en-2027-pilar-ramirez-envio-una-senal-sobre-el-avance-libertario-en-caba-atyfK9Z2WRzy" target="_blank" rel="noopener">Con la mira en 2027, Pilar Ramírez envió una señal sobre el avance libertario en CABA</a><div class="baj">La jefa del bloque porteño difundió un video junto a los 13 legisladores de su espacio para repasar la agenda parlamentaria de 2026. Leer más</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Negociación política" data-medio="Perfil" data-texto="castagneto sobre el peronismo: &#34;si no hay acuerdo, tendríamos que ir a una interna abierta&#34; &#34;no nos tenemos que amontonar. lo que tenemos que tener es un proyecto y tener la convicción firme de que eso lo podemos llevar adelante&#34;, sostuvo el diputado. leer más ">
+        <td class="tema-col"><b>14</b> · 1 medio</td>
+        <td class="num">13:48</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/nea/castagneto-sobre-el-peronismo-si-no-hay-acuerdo-tendriamos-que-ir-a-una-interna-abierta-abWaS8i5QjeH" target="_blank" rel="noopener">Castagneto sobre el peronismo: &#34;Si no hay acuerdo, tendríamos que ir a una interna abierta&#34;</a><div class="baj">&#34;No nos tenemos que amontonar. Lo que tenemos que tener es un proyecto y tener la convicción firme de que eso lo podemos llevar adelante&#34;, sostuvo el diputado. Leer más</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Sesión" data-medio="El Cronista" data-texto="impulsan la apertura a buques extranjeros en la última sesión: qué cambia para el cabotaje diputados tratará mañana la reforma del régimen de marina mercante. el ejecutivo confía en reunir los votos necesarios, mientras los gremios mantienen sus cuestionamientos por el impacto sobre el empleo nacional y la soberanía ">
+        <td class="tema-col"><b>15</b> · 1 medio</td>
+        <td class="num">13:27</td>
+        <td>El Cronista</td>
+        <td><a href="https://www.cronista.com/economia-politica/cabotaje-el-gobierno-busca-avanzar-con-la-apertura-a-buques-extranjeros-en-la-ultima-sesion-del-ano/" target="_blank" rel="noopener">Impulsan la apertura a buques extranjeros en la última sesión: qué cambia para el cabotaje</a><div class="baj">Diputados tratará mañana la reforma del régimen de marina mercante. El Ejecutivo confía en reunir los votos necesarios, mientras los gremios mantienen sus cuestionamientos por el impacto sobre el empleo nacional y la soberanía</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Comisión" data-medio="elDiarioAR" data-texto="causa adorni: se definió el juez que quedó a cargo de la investigación por presunta evasión fiscal el expediente quedó en manos del juzgado en lo penal económico n°7, subrogado por el juez javier lópez biscayart. según el dictamen que el fiscal emitió en noviembre, las pruebas recabadas en la investigación no permiten respaldar que el exfuncionario se haya enriquecido durante su paso por la… ">
+        <td class="tema-col"><b>16</b> · 1 medio</td>
+        <td class="num">12:28</td>
+        <td>elDiarioAR</td>
+        <td><a href="https://www.eldiarioar.com/politica/causa-adorni-definio-juez-quedo-cargo-investigacion-presunta-evasion-fiscal_1_13751592.html" target="_blank" rel="noopener">Causa Adorni: se definió el juez que quedó a cargo de la investigación por presunta evasión fiscal</a><div class="baj">El expediente quedó en manos del Juzgado en lo Penal Económico N°7, subrogado por el juez Javier López Biscayart. Según el dictamen que el fiscal emitió en noviembre, las pruebas recabadas en la investigación no permiten respaldar que el exfuncionario se haya enriquecido durante su paso por la…</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Comisión</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Ambas" data-tipo="Proyecto" data-medio="La Nación" data-texto="pensión vitalicia para travestis y trans víctimas de violencia: qué se sabe del proyecto del kirchnerismo en la legislatura bonaerense la iniciativa obtuvo media sanción en diputados y deberá ser tratada por el senado; contempla una reparación económica, cobertura de ioma y compatibilidad con otros ingresos, mientras la oposición cuestiona su impacto fiscal ">
+        <td class="tema-col"><b>17</b> · 1 medio</td>
+        <td class="num">12:15</td>
+        <td>La Nación</td>
+        <td><a href="https://www.lanacion.com.ar/politica/pension-vitalicia-para-travestis-y-trans-victimas-de-violencia-que-se-sabe-del-proyecto-del-nid21122026/" target="_blank" rel="noopener">Pensión vitalicia para travestis y trans víctimas de violencia: qué se sabe del proyecto del kirchnerismo en la Legislatura bonaerense</a><div class="baj">La iniciativa obtuvo media sanción en Diputados y deberá ser tratada por el Senado; contempla una reparación económica, cobertura de IOMA y compatibilidad con otros ingresos, mientras la oposición cuestiona su impacto fiscal</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Negociación política" data-medio="La Nación" data-texto="carlos bianco acusó a milei de “comprar” en el congreso la suspensión de las paso el ministro de gobierno bonaerense se refirió a las concesiones económicas que cedió el presidente para lograr el apoyo de aliados y citó una publicación de la nacion ">
+        <td class="tema-col"><b>18</b> · 1 medio</td>
+        <td class="num">12:12</td>
+        <td>La Nación</td>
+        <td><a href="https://www.lanacion.com.ar/politica/carlos-bianco-acuso-a-milei-de-comprar-en-el-congreso-la-suspension-de-las-paso-nid21122026/" target="_blank" rel="noopener">Carlos Bianco acusó a Milei de “comprar” en el Congreso la suspensión de las PASO</a><div class="baj">El ministro de Gobierno bonaerense se refirió a las concesiones económicas que cedió el Presidente para lograr el apoyo de aliados y citó una publicación de LA NACION</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Otro" data-medio="Parlamentario.com" data-texto="piden repudiar los despidos en distintas áreas del gobierno porteño se trata de una propuesta de amanda martín (fit), quien alertó que los trabajadores fueron notificados mediante llamados telefónicos y mensajes, en vísperas de fin de año. la entrada piden repudiar los despidos en distintas áreas del gobierno porteño se publicó primero en parlamentario . ">
+        <td class="tema-col"><b>19</b> · 1 medio</td>
+        <td class="num">11:54</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/21/piden-repudiar-los-despidos-en-distintas-areas-del-gobierno-porteno/" target="_blank" rel="noopener">Piden repudiar los despidos en distintas áreas del Gobierno porteño</a><div class="baj">Se trata de una propuesta de Amanda Martín (FIT), quien alertó que los trabajadores fueron notificados mediante llamados telefónicos y mensajes, en vísperas de fin de año. La entrada Piden repudiar los despidos en distintas áreas del Gobierno porteño se publicó primero en Parlamentario .</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Veto / DNU" data-medio="La Nación" data-texto="fuerte debate en malvinas para reclamar que se impida exhibir banderas argentinas en las islas una reunión pública expresó la molestia de los locales por la difusión de fotos en sitios de combate; autoridades de la asamblea y la justicia aclararon que la constitución local no permite vetar los símbolos de un país en particular ">
+        <td class="tema-col"><b>20</b> · 1 medio</td>
+        <td class="num">10:41</td>
+        <td>La Nación</td>
+        <td><a href="https://www.lanacion.com.ar/politica/fuerte-debate-en-malvinas-para-reclamar-que-se-impida-exhibir-banderas-argentinas-en-las-islas-nid21122026/" target="_blank" rel="noopener">Fuerte debate en Malvinas para reclamar que se impida exhibir banderas argentinas en las islas</a><div class="baj">Una reunión pública expresó la molestia de los locales por la difusión de fotos en sitios de combate; autoridades de la Asamblea y la Justicia aclararon que la constitución local no permite vetar los símbolos de un país en particular</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Veto / DNU</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Otro" data-medio="Infobae" data-texto="hay más de 1.000 juicios laborales contra el estado por despidos de ex empleados por $47.000 millones los datos surgen de un anexo del informe al senado presentado por diego santilli, analizado por infobae. incluye el detalle de las demandas por desvinculaciones en la apn entre enero de 2024 y noviembre último ">
+        <td class="tema-col"><b>21</b> · 1 medio</td>
+        <td class="num">03:43</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/12/21/hay-mas-de-1000-juicios-laborales-contra-el-estado-por-despidos-de-ex-empleados-por-47000-millones/" target="_blank" rel="noopener">Hay más de 1.000 juicios laborales contra el Estado por despidos de ex empleados por $47.000 millones</a><div class="baj">Los datos surgen de un Anexo del informe al Senado presentado por Diego Santilli, analizado por Infobae. Incluye el detalle de las demandas por desvinculaciones en la APN entre enero de 2024 y noviembre último</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Negociación política" data-medio="Infobae" data-texto="los próximos pases del gobierno: cierre de año con fuerte exposición, giras de verano y un nuevo llamado a extraordinarias la mesa política no se reunirá esta semana y ya no habrá encuentros hasta el 2027. mientras tanto, javier milei encara el último tramo con importantes apariciones públicas y en el oficialismo ya dan por hecho que en febrero volverá la actividad parlamentaria para resolver lo que quede pendiente ">
+        <td class="tema-col"><b>22</b> · 1 medio</td>
+        <td class="num">03:43</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/12/21/los-proximos-pases-del-gobierno-cierre-de-ano-con-fuerte-exposicion-giras-de-verano-y-un-nuevo-llamado-a-extraordinarias/" target="_blank" rel="noopener">Los próximos pases del Gobierno: cierre de año con fuerte exposición, giras de verano y un nuevo llamado a extraordinarias</a><div class="baj">La mesa política no se reunirá esta semana y ya no habrá encuentros hasta el 2027. Mientras tanto, Javier Milei encara el último tramo con importantes apariciones públicas y en el oficialismo ya dan por hecho que en febrero volverá la actividad parlamentaria para resolver lo que quede pendiente</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Otro" data-medio="Página/12" data-texto="la discusión por las reelecciones los cuatro casos de los mandatarios del norte grande. disputas judiciales, pedidos de auxilio a la casa rosada y colaboración en el congreso. ">
+        <td class="tema-col"><b>23</b> · 1 medio</td>
+        <td class="num">00:01</td>
+        <td>Página/12</td>
+        <td><a href="https://www.pagina12.com.ar/2026/12/20/aferrados-al-sillon-de-la-gobernacion/" target="_blank" rel="noopener">La discusión por las reelecciones</a><div class="baj">Los cuatro casos de los mandatarios del Norte Grande. Disputas judiciales, pedidos de auxilio a la Casa Rosada y colaboración en el Congreso.</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Proyecto" data-medio="Parlamentario.com" data-texto="proponen duplicar a $300.000 millones los incentivos fiscales para inversiones en la ciudad la legisladora maría del pilar ramírez presentó un proyecto para ampliar el régimen de promoción de inversiones productivas, elevar los beneficios sobre ingresos brutos y actualizar anualmente el cupo según la inflación. la iniciativa llega después de que se presentaran 35 proyectos por más de 220… ">
+        <td class="tema-col"><b>24</b> · 1 medio</td>
+        <td class="num">22:51</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/20/proponen-duplicar-a-300-000-millones-los-incentivos-fiscales-para-inversiones-en-la-ciudad/" target="_blank" rel="noopener">Proponen duplicar a $300.000 millones los incentivos fiscales para inversiones en la Ciudad</a><div class="baj">La legisladora María del Pilar Ramírez presentó un proyecto para ampliar el régimen de promoción de inversiones productivas, elevar los beneficios sobre Ingresos Brutos y actualizar anualmente el cupo según la inflación. La iniciativa llega después de que se presentaran 35 proyectos por más de 220…</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Otro" data-medio="Clarín" data-texto="senador demócrata dice que trump necesita permiso del congreso para acción militar en cuba  ">
+        <td class="tema-col"><b>25</b> · 1 medio</td>
+        <td class="num">21:40</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/estados-unidos/senador-democrata-dice-que-trump-necesita-permiso-del-congreso-para-accion-militar-en-cuba_0_PvVXTHbRkr.html" target="_blank" rel="noopener">Senador demócrata dice que Trump necesita permiso del Congreso para acción militar en Cuba</a></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Negociación política" data-medio="La Nación" data-texto="presupuesto 2027: el gobierno concedió $2,6 billones a aliados y gobernadores a cambio suspender las paso y otras reformas la suba del gasto no alterará el resultado superavitario estimado para el año próximo; habrá más recursos para universidades, discapacidad y exenciones impositivas presupuesto 2027">
+        <td class="tema-col"><b>26</b> · 1 medio<br>Presupuesto 2027</td>
+        <td class="num">21:35</td>
+        <td>La Nación</td>
+        <td><a href="https://www.lanacion.com.ar/politica/presupuesto-2027-el-gobierno-concedio-26-billones-a-aliados-y-gobernadores-a-cambio-suspender-las-nid20122026/" target="_blank" rel="noopener">Presupuesto 2027: el Gobierno concedió $2,6 billones a aliados y gobernadores a cambio suspender las PASO y otras reformas</a><div class="baj">La suba del gasto no alterará el resultado superavitario estimado para el año próximo; habrá más recursos para universidades, discapacidad y exenciones impositivas</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Negociación política" data-medio="Infobae" data-texto="círculo rojo: gestiones reservadas para cfk, récord de pliegos y conexiones detrás de la política judicial la ex presidenta cambió su estrategia y habilitó conversaciones de dirigentes que derivaron en el cambio en sus restricciones de prisión domiciliaria. el silencio del gobierno y los 300 pliegos del senado. relaciones cruzadas. negociaciones de verano en pba ">
+        <td class="tema-col"><b>27</b> · 1 medio</td>
+        <td class="num">20:52</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/12/20/circulo-rojo-gestiones-reservadas-para-cfk-record-de-pliegos-y-conexiones-detras-de-la-politica-judicial/" target="_blank" rel="noopener">Círculo rojo: gestiones reservadas para CFK, récord de pliegos y conexiones detrás de la política judicial</a><div class="baj">La ex presidenta cambió su estrategia y habilitó conversaciones de dirigentes que derivaron en el cambio en sus restricciones de prisión domiciliaria. El silencio del Gobierno y los 300 pliegos del Senado. Relaciones cruzadas. Negociaciones de verano en PBA</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Negociación política" data-medio="Perfil" data-texto="ritondo advirtió que lacunza no podrá ser candidato del pro si hay acuerdo con la libertad avanza el jefe del bloque de diputados del partido sostuvo que la mayoría de la conducción no acompaña la candidatura presidencial del exministro de economía. además, respaldó a diego santilli en la provincia y la reelección de jorge macri en la ciudad. leer más ">
+        <td class="tema-col"><b>28</b> · 1 medio</td>
+        <td class="num">15:58</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/ritondo-advirtio-que-lacunza-no-podra-ser-candidato-del-pro-si-hay-acuerdo-con-la-libertad-avanza-amPK56v3QwOU" target="_blank" rel="noopener">Ritondo advirtió que Lacunza no podrá ser candidato del PRO si hay acuerdo con La Libertad Avanza</a><div class="baj">El jefe del bloque de diputados del partido sostuvo que la mayoría de la conducción no acompaña la candidatura presidencial del exministro de Economía. Además, respaldó a Diego Santilli en la Provincia y la reelección de Jorge Macri en la Ciudad. Leer más</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+
+<footer id="fuentes">
+  <div class="panel">
+    <b>Fuentes.</b> Corrida del 2026-12-21 a las 14:49 hs (hora argentina) ·
+    <span class="estado-ok">21 respondieron bien</span>.
+<div class="meta" style="margin-top:6px">X/Twitter: no se consultó (desactivado en cuentas_x.yaml).</div>  </div>
+</footer>
+</div>
+<div id="tip" role="tooltip"></div>
+
+<script>
+(function () {
+  // Tooltip para barras y columnas
+  var tip = document.getElementById('tip');
+  document.addEventListener('mousemove', function (ev) {
+    var el = ev.target.closest('[data-tip]');
+    if (!el) { tip.style.opacity = 0; return; }
+    tip.textContent = el.getAttribute('data-tip');
+    var x = Math.min(ev.clientX + 12, window.innerWidth - tip.offsetWidth - 8);
+    tip.style.left = x + 'px';
+    tip.style.top = (ev.clientY + 14) + 'px';
+    tip.style.opacity = 1;
+  });
+
+  // Filtros de la tabla
+  var filas = Array.prototype.slice.call(document.querySelectorAll('#tabla tbody tr'));
+  var campos = { camara: document.getElementById('f-camara'), tipo: document.getElementById('f-tipo'),
+                 medio: document.getElementById('f-medio') };
+  var texto = document.getElementById('f-texto');
+  var cuenta = document.getElementById('cuenta');
+  function quitarTildes(s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+  function aplicar() {
+    var q = quitarTildes(texto.value.trim().toLowerCase());
+    var visibles = 0;
+    filas.forEach(function (tr) {
+      var ok = Object.keys(campos).every(function (k) { return !campos[k].value || tr.dataset[k] === campos[k].value; });
+      if (ok && q) ok = quitarTildes(tr.dataset.texto).indexOf(q) !== -1;
+      tr.hidden = !ok;
+      if (ok) visibles++;
+    });
+    cuenta.textContent = 'Mostrando ' + visibles + ' de ' + filas.length + ' notas';
+  }
+  Object.keys(campos).forEach(function (k) { campos[k].addEventListener('change', aplicar); });
+  texto.addEventListener('input', aplicar);
+  aplicar();
+})();
+</script>
+</body>
+</html>
