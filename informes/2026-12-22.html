@@ -1,0 +1,1253 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Congreso · 2026-12-22</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e; --muted: #6d6b65;
+  --grid: #e1e0d9; --axis: #c3c2b7; --ring: rgba(11,11,11,.10); --wash: #f0efec;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --deemph: #aeaca4;
+  --link: #1c5cab; --good: #006300; --critical: #d03b3b; --warning-ink: #8a5a00;
+  --sesion-bg: #eef4fc;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --ink: #ffffff; --ink-2: #c3c2b7; --muted: #9a988f;
+    --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,.10); --wash: #262624;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --deemph: #4a4945;
+    --link: #86b6ef; --good: #0ca30c; --critical: #e66767; --warning-ink: #fab219;
+    --sesion-bg: #17263a;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d; --surface: #1a1a19; --ink: #ffffff; --ink-2: #c3c2b7; --muted: #9a988f;
+  --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,.10); --wash: #262624;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --deemph: #4a4945;
+  --link: #86b6ef; --good: #0ca30c; --critical: #e66767; --warning-ink: #fab219;
+  --sesion-bg: #17263a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 24px 16px 48px; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; margin-bottom: 20px; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+h1 { font-size: 26px; margin: 2px 0 0; font-weight: 650; }
+h2 { font-size: 13px; font-weight: 650; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); margin: 32px 0 12px; }
+.meta { color: var(--ink-2); font-size: 13px; }
+.panel { background: var(--surface); border-radius: 12px; box-shadow: 0 0 0 1px var(--ring); }
+
+/* KPIs */
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.kpi { padding: 14px 16px; }
+.kpi .lbl { font-size: 13px; color: var(--ink-2); }
+.kpi .val { font-size: 34px; font-weight: 650; line-height: 1.15; margin-top: 2px; }
+.kpi .sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.kpi .sub.up { color: var(--good); }
+.kpi.alerta .val { color: var(--critical); }
+.icono { display: inline-block; width: 1em; text-align: center; }
+
+/* Tarjetas top */
+.top { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+.card { padding: 14px 16px 12px; display: flex; flex-direction: column; gap: 8px; }
+.card.primero { grid-column: 1 / -1; }
+.card-head { display: flex; align-items: center; gap: 10px; }
+.puesto { width: 26px; height: 26px; border-radius: 50%; background: var(--wash); display: grid; place-items: center;
+  font-weight: 650; font-size: 13px; color: var(--ink-2); flex: none; }
+.cobertura { font-size: 13px; color: var(--ink-2); display: flex; align-items: center; gap: 8px; }
+.cobertura b { font-size: 20px; color: var(--ink); font-weight: 650; }
+.pips { display: inline-flex; gap: 2px; }
+.pips i { width: 8px; height: 8px; border-radius: 2px; background: var(--s1); display: block; }
+.card h3 { margin: 0; font-size: 17px; line-height: 1.3; font-weight: 600; }
+.card.primero h3 { font-size: 21px; }
+.card h3 a { color: var(--ink); }
+.card p.bajada { margin: 0; color: var(--ink-2); font-size: 14px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--wash); color: var(--ink-2);
+  display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.chip.proyecto { box-shadow: inset 0 0 0 1px var(--axis); background: transparent; color: var(--ink); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex: none; display: inline-block; }
+.dot.c1 { background: var(--s1); } .dot.c2 { background: var(--s2); } .dot.c3 { background: var(--s3); }
+.medios { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; margin-top: auto;
+  padding-top: 8px; border-top: 1px solid var(--grid); }
+
+/* Agenda */
+.agenda { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+.dia { padding: 12px 14px; }
+.dia h4 { margin: 0 0 8px; font-size: 14px; font-weight: 650; display: flex; gap: 8px; align-items: center; }
+.hoy-tag { font-size: 11px; font-weight: 650; text-transform: uppercase; letter-spacing: .05em; background: var(--s1); color: #fff;
+  padding: 1px 6px; border-radius: 4px; }
+.ev { display: grid; grid-template-columns: 44px 1fr; gap: 2px 8px; padding: 6px 0; border-top: 1px solid var(--grid); font-size: 13.5px; }
+.ev:first-of-type { border-top: 0; }
+.ev .hora { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.ev .tit { font-weight: 550; display: flex; gap: 6px; align-items: baseline; }
+.ev .tit .dot { transform: translateY(-1px); }
+.ev .det { grid-column: 2; color: var(--ink-2); font-size: 12.5px; }
+.ev.sesion { background: var(--sesion-bg); margin: 0 -8px; padding: 8px; border-radius: 8px; border-top: 0; }
+.ev.sesion .tit { font-weight: 700; }
+.ev.suspendida .tit span.t { text-decoration: line-through; color: var(--muted); }
+.tag { font-size: 11px; font-weight: 650; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2); }
+.tag.warn { color: var(--warning-ink); }
+details summary { cursor: pointer; color: var(--muted); font-size: 12px; list-style: none; }
+details summary::-webkit-details-marker { display: none; }
+details[open] summary { margin-bottom: 2px; }
+.vacio { color: var(--muted); font-size: 13.5px; padding: 12px 14px; }
+
+/* Gráficos */
+.graficos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.graf { padding: 14px 16px 16px; }
+.graf.ancho { grid-column: 1 / -1; }
+.graf h3 { margin: 0; font-size: 15px; font-weight: 600; }
+.graf .nota { font-size: 12.5px; color: var(--muted); margin: 2px 0 12px; }
+.leyenda { display: flex; gap: 14px; font-size: 12.5px; color: var(--ink-2); margin: -4px 0 10px; }
+.leyenda span { display: inline-flex; align-items: center; gap: 6px; }
+.key-bar { width: 14px; height: 8px; border-radius: 2px; background: var(--s1); }
+.key-tick { width: 2px; height: 14px; background: var(--ink); }
+.barras { display: grid; grid-template-columns: minmax(90px, 34%) 1fr; gap: 4px 10px; align-items: center; }
+.barras .lbl { font-size: 13px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.track { position: relative; height: 22px; display: flex; align-items: center; border-left: 1px solid var(--axis); }
+.bar { height: 16px; background: var(--s1); border-radius: 0 4px 4px 0; min-width: 2px; }
+.track .v { font-size: 12.5px; color: var(--ink-2); margin-left: 6px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tick { position: absolute; top: 1px; bottom: 1px; width: 2px; background: var(--ink); border-radius: 1px;
+  box-shadow: 0 0 0 2px var(--surface); }
+.columnas { display: flex; align-items: flex-end; gap: 2px; height: 150px; border-bottom: 1px solid var(--axis); padding: 18px 0 0; }
+.col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; position: relative; }
+.col .c { width: 100%; max-width: 24px; background: var(--deemph); border-radius: 4px 4px 0 0; min-height: 2px; }
+.col.hoy .c { background: var(--s1); }
+.col .cap { font-size: 12.5px; font-weight: 650; margin-bottom: 4px; }
+.col.sin-datos .c { background: transparent; box-shadow: inset 0 0 0 1px var(--grid); height: 100%; border-radius: 4px 4px 0 0; }
+.ejes { display: flex; gap: 2px; margin-top: 6px; }
+.ejes span { flex: 1; text-align: center; font-size: 11.5px; color: var(--muted); }
+.ejes span.hoy { color: var(--ink); font-weight: 650; }
+[data-tip] { cursor: default; }
+#tip { position: fixed; pointer-events: none; z-index: 10; background: var(--ink); color: var(--surface); font-size: 12.5px;
+  padding: 6px 9px; border-radius: 6px; max-width: 320px; opacity: 0; transition: opacity .08s; }
+
+/* Tabla */
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--grid); }
+.filtros select, .filtros input { font: inherit; font-size: 13.5px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--axis);
+  background: var(--surface); color: var(--ink); }
+.filtros input { flex: 1; min-width: 160px; }
+.filtros .cuenta { font-size: 12.5px; color: var(--muted); margin-left: auto; }
+.tabla-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th { text-align: left; font-size: 12px; font-weight: 600; color: var(--muted); padding: 8px 10px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+td { padding: 8px 10px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+td.num { font-variant-numeric: tabular-nums; color: var(--ink-2); white-space: nowrap; }
+td .baj { color: var(--ink-2); font-size: 12.5px; margin-top: 2px; }
+tr.inicio-tema td { border-top: 2px solid var(--axis); }
+td.tema-col { color: var(--ink-2); font-size: 12.5px; min-width: 150px; }
+tr[hidden] { display: none; }
+
+/* X y pie */
+.tuits { padding: 4px 14px; }
+.tuit { padding: 8px 0; border-top: 1px solid var(--grid); font-size: 13.5px; }
+.tuit:first-child { border-top: 0; }
+footer { margin-top: 32px; font-size: 13px; color: var(--ink-2); }
+footer .panel { padding: 12px 14px; }
+footer ul { margin: 6px 0 0; padding-left: 18px; }
+footer li { margin: 2px 0; overflow-wrap: anywhere; }
+.estado-ok { color: var(--good); font-weight: 600; }
+.estado-mal { color: var(--critical); font-weight: 600; }
+
+@media (max-width: 760px) {
+  .kpis { grid-template-columns: 1fr 1fr; }
+  .graficos { grid-template-columns: 1fr; }
+  .top, .agenda { grid-template-columns: 1fr; }
+  h1 { font-size: 22px; }
+  .kpi .val { font-size: 28px; }
+}
+@media print {
+  .filtros, #tip { display: none; }
+  body { background: #fff; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div>
+    <div class="eyebrow">Monitor del Congreso</div>
+    <h1>Martes 22 de diciembre de 2026</h1>
+  </div>
+  <div class="meta"><a href="archivo.html">Días anteriores</a> · Corrida 12:45 hs · 19/21 fuentes respondieron · <a href="#fuentes">2 caídas</a></div>
+</header>
+
+<section class="kpis" aria-label="Resumen">
+  <div class="panel kpi">
+    <div class="lbl">Notas sobre el Congreso</div>
+    <div class="val">87</div>
+      <div class="sub ">▼ -5% vs. promedio de 7 días (91)</div>
+  </div>
+  <div class="panel kpi"><div class="lbl">Temas</div><div class="val">30</div>
+    <div class="sub">5 cubiertos por 2+ medios</div></div>
+  <div class="panel kpi"><div class="lbl">Medios con cobertura</div><div class="val">15</div>
+    <div class="sub">incluye fuentes oficiales</div></div>
+  <div class="panel kpi alerta"><div class="lbl">Fuentes caídas</div>
+    <div class="val"><span class="icono" aria-hidden="true">!</span>2</div>
+    <div class="sub"><a href="#fuentes">ver cuáles</a></div></div>
+</section>
+
+<h2>Lo más cubierto</h2>
+<section class="top">
+  <article class="panel card primero">
+    <div class="card-head">
+      <span class="puesto">1</span>
+      <span class="cobertura"><b>14</b> medios
+        <span class="pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+· 26 notas</span>
+    </div>
+    <h3><a href="https://tn.com.ar/politica/2026/12/22/senado-se-postergo-la-sesion-en-la-que-se-iba-a-tratar-el-acuerdo-comercial-con-estados-unidos/" target="_blank" rel="noopener">Senado: se postergó la sesión en la que se iba a tratar el acuerdo comercial con Estados Unidos</a></h3>
+    <div class="chips">
+      <span class="chip"><span class="dot c2"></span>Senado</span>
+      <span class="chip">Negociación política</span>
+<span class="chip proyecto">Presupuesto 2027</span>    </div>
+    <div class="medios">
+<a href="https://tn.com.ar/politica/2026/12/22/senado-se-postergo-la-sesion-en-la-que-se-iba-a-tratar-el-acuerdo-comercial-con-estados-unidos/" target="_blank" rel="noopener" title="Senado: se postergó la sesión en la que se iba a tratar el acuerdo comercial con Estados Unidos">TN ↗</a><a href="https://www.clarin.com/politica/cayo-sesion-senado-oficialismo-junto-quorum-tratar-acuerdo-estados-unidos_0_2b0W3ckp4w.html" target="_blank" rel="noopener" title="Se cayó la sesión en el Senado: el oficialismo no juntó el quórum para tratar el acuerdo con Estados Unidos">Clarín ↗</a><a href="https://www.parlamentario.com/2026/12/22/se-cayo-la-sesion-del-senado-para-votar-el-tratado-con-estados-unidos/" target="_blank" rel="noopener" title="Se cayó la sesión del Senado para votar el tratado con Estados Unidos">Parlamentario.com ↗</a><a href="https://www.lanacion.com.ar/politica/el-acuerdo-comercial-con-estados-unidos-expertos-advierten-que-es-asimetrico-que-danara-el-mercosur-nid22122026/" target="_blank" rel="noopener" title="El acuerdo comercial con Estados Unidos: expertos advierten que es “asimétrico”, que dañará el Mercosur y condicionará el vínculo con China">La Nación ↗</a><a href="https://www.lapoliticaonline.com/politica/el-gobierno-no-logro-el-apoyo-de-los-aliados-y-se-cayo-la-sesion-por-el-acuerdo-con-estados-unidos/" target="_blank" rel="noopener" title="El gobierno no logró apoyo de los aliados y se cayó la sesión por el acuerdo con Estados Unidos">La Política Online ↗</a><a href="https://www.lanacion.com.ar/politica/el-gobierno-debio-postergar-en-el-senado-el-tratamiento-del-acuerdo-entre-la-argentina-y-estados-nid22122026/" target="_blank" rel="noopener" title="El Gobierno debió postergar en el Senado el tratamiento del acuerdo entre la Argentina y Estados Unidos">La Nación ↗</a><a href="https://www.infobae.com/politica/2026/12/22/senado-en-vivo-las-ultimas-noticias-sobre-el-debate-del-acuerdo-comercial-entre-argentina-y-estados-unidos/" target="_blank" rel="noopener" title="Senado, en vivo: el oficialismo no consiguió el quórum para tratar el acuerdo comercial entre Argentina y Estados Unidos">Infobae ↗</a><a href="https://www.cronista.com/economia-politica/se-cayo-la-sesion-en-el-senado-por-el-acuerdo-con-estados-unidos-la-presion-de-la-ucr-y-los-faltazos/" target="_blank" rel="noopener" title="Se cayó la sesión en el Senado por el acuerdo con Estados Unidos: no hay fecha para un nuevo tratamiento">El Cronista ↗</a><a href="https://www.pagina12.com.ar/2026/12/22/el-senado-debate-el-acuerdo-de-entrega-de-soberania-a-estados-unidos/" target="_blank" rel="noopener" title="El Senado debate el acuerdo de entrega de soberanía a Estados Unidos">Página/12 ↗</a><a href="https://www.cronista.com/economia-politica/sturzenegger-defendio-el-acuerdo-con-estados-unidos-es-algo-que-no-tiene-ningun-pais-del-mundo/" target="_blank" rel="noopener" title="Sturzenegger defendió el acuerdo con Estados Unidos: “Es algo que no tiene ningún país del mundo”">El Cronista ↗</a><a href="https://www.clarin.com/videos/axel-kicillof-critico-acuerdo-estrategico-milei-estados-unidos-vota-senado_3_wDSZcwPyar.html" target="_blank" rel="noopener" title="Axel Kicillof criticó el acuerdo estratégico de Milei con Estados Unidos que se vota en el Senado">Clarín ↗</a><a href="https://www.clarin.com/politica/senado-hoy-vivo-debate-votacion-acuerdo-comercial-argentina-estados-unidos_0_B03n2Abw0B.html" target="_blank" rel="noopener" title="Senado hoy, EN VIVO: el debate y la votación del acuerdo comercial entre Argentina y Estados Unidos">Clarín ↗</a><a href="https://www.ambito.com/politica/doble-sesion-el-congreso-el-gobierno-busca-avanzar-el-presupuesto-2027-y-el-acuerdo-comercial-eeuu-n6358449" target="_blank" rel="noopener" title="Senado: se levantó la sesión por el pacto comercial con EEUU por falta de acuerdos">Ámbito ↗</a><a href="https://www.eldiarioar.com/politica/lobby-detras-acuerdo-ee-uu-mineria-agronegocio-farmaceuticas-big-tech_1_13752410.html" target="_blank" rel="noopener" title="El lobby detrás del acuerdo con EE.UU.: minería, agronegocio, farmacéuticas y big tech">elDiarioAR ↗</a><a href="https://www.eldiarioar.com/politica/gobierno-acelera-alineamiento-trump-sesiona-blindar-acuerdo-ee-uu-congreso_1_13752420.html" target="_blank" rel="noopener" title="El Gobierno acelera el alineamiento con Trump y sesiona para blindar el acuerdo con EE.UU. en el Congreso">elDiarioAR ↗</a><a href="https://www.perfil.com/politica/del-alineamiento-a-la-subordinacion-que-esta-en-juego-para-argentina-en-el-acuerdo-con-ee.uu.-avuAa4r8QwiF" target="_blank" rel="noopener" title="Del alineamiento a la subordinación: qué está en juego para Argentina en el acuerdo con EE.UU.">Perfil ↗</a><a href="https://tn.com.ar/politica/2026/12/22/el-senado-se-encamina-hoy-a-darle-media-sancion-al-acuerdo-comercial-con-estados-unidos-pese-a-los-reparos-de-la-oposicion/" target="_blank" rel="noopener" title="El Senado se encamina hoy a darle media sanción al acuerdo comercial con Estados Unidos pese a los reparos de la oposición">TN ↗</a><a href="https://www.a24.com/politica/diputados-debate-el-presupuesto-2027-y-el-senado-busca-aprobar-el-acuerdo-comercial-estados-unidos-n1628159" target="_blank" rel="noopener" title="Diputados obtuvo dictamen para tratar el Presupuesto 2027, mientras el Senado debatirá el acuerdo comercial con Estados Unidos">A24 ↗</a><a href="https://www.parlamentario.com/2026/12/21/diputados-avanzaron-cinco-acuerdos-internacionales-con-estados-unidos-en-medio-de-criticas-de-la-oposicion/" target="_blank" rel="noopener" title="Diputados: avanzaron cinco acuerdos internacionales con Estados Unidos en medio de críticas de la oposición">Parlamentario.com ↗</a><a href="https://www.perfil.com/politica/el-senado-debate-el-pacto-con-trump-entre-las-criticas-opositoras-y-el-apuro-de-milei-aT0R00Q7q6br" target="_blank" rel="noopener" title="El Senado debate el pacto con Trump entre las críticas opositoras y el apuro de Milei">Perfil ↗</a><a href="https://www.parlamentario.com/2026/12/21/fuerza-suma-advierte-que-el-acuerdo-con-estados-unidos-pone-en-riesgo-la-soberania-argentina-y-exige-al-senado-que-lo-rechace/" target="_blank" rel="noopener" title="Fuerza Suma advierte que el acuerdo con Estados Unidos pone en riesgo la soberanía argentina y exige al Senado que lo rechace">Parlamentario.com ↗</a><a href="https://www.letrap.com.ar/congreso/acuerdo-estados-unidos-la-ucr-define-si-se-aprueba-el-senado-y-diputados-hay-fecha-la-sancion-n5429181" target="_blank" rel="noopener" title="Acuerdo con Estados Unidos: la UCR define si se aprueba en el Senado y en Diputados hay fecha para la sanción">Letra P ↗</a><a href="https://www.letrap.com.ar/conurbano/legislatura-bonaerense-acuerdos-tambalean-la-sesion-diputados-y-el-endeudamiento-axel-kicillof-n5429170" target="_blank" rel="noopener" title="Legislatura bonaerense: sin acuerdos, tambalean la sesión de Diputados y el endeudamiento de Axel Kicillof">Letra P ↗</a><a href="https://www.c5n.com/mundo/el-pp-llego-un-acuerdo-vox-presidir-el-congreso-diputados-y-el-senado-espana-n257717" target="_blank" rel="noopener" title="El PP llegó a un acuerdo con Vox para presidir el Congreso de Diputados y el Senado en España">C5N ↗</a><a href="https://www.lanacion.com.ar/politica/el-gobierno-acelera-en-el-senado-el-acuerdo-con-estados-unidos-pero-posterga-la-ley-de-malvinas-nid21122026/" target="_blank" rel="noopener" title="El Gobierno acelera en el Senado el acuerdo con Estados Unidos, pero posterga la ley de Malvinas">La Nación ↗</a><a href="https://www.perfil.com/politica/un-pacto-de-vasallaje-kicillof-cuestiono-el-acuerdo-de-milei-con-estados-unidos-que-se-vota-en-el-senado-aragJ8J0bVLW" target="_blank" rel="noopener" title="“Un pacto de vasallaje”: Kicillof cuestionó el acuerdo de Milei con Estados Unidos que se vota en el Senado">Perfil ↗</a>    </div>
+  </article>
+  <article class="panel card ">
+    <div class="card-head">
+      <span class="puesto">2</span>
+      <span class="cobertura"><b>11</b> medios
+        <span class="pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+· 22 notas</span>
+    </div>
+    <h3><a href="https://www.clarin.com/politica/diputados-hoy-vivo-votacion-presupuesto-2027-super-rigi_0_OGZrcZIvEO.html" target="_blank" rel="noopener">Diputados hoy, EN VIVO: la votación del Presupuesto 2027 y el Súper RIGI</a></h3>
+<p class="bajada">Tras la media sanción en el Senado con cambios por el acuerdo con las universidades, el Gobierno busca aprobar el Presupuesto. También confía en convertir en ley el régimen de incentivos para grandes inversiones. Comienza a la 14.</p>    <div class="chips">
+      <span class="chip"><span class="dot c3"></span>Ambas</span>
+      <span class="chip">Sesión</span>
+<span class="chip proyecto">Presupuesto 2027</span>    </div>
+    <div class="medios">
+<a href="https://www.clarin.com/politica/diputados-hoy-vivo-votacion-presupuesto-2027-super-rigi_0_OGZrcZIvEO.html" target="_blank" rel="noopener" title="Diputados hoy, EN VIVO: la votación del Presupuesto 2027 y el Súper RIGI">Clarín ↗</a><a href="https://www.parlamentario.com/2026/12/22/diputados-busca-cerrar-el-ano-con-la-sancion-del-presupuesto-2027-y-una-extensa-agenda/" target="_blank" rel="noopener" title="Diputados busca cerrar el año con la sanción del Presupuesto 2027 y una extensa agenda">Parlamentario.com ↗</a><a href="https://www.cronista.com/economia-politica/super-martes-en-el-congreso-diputados-tratara-el-presupuesto-2027-y-super-rigi-y-el-senado-el-acuerdo-con-eeuu/" target="_blank" rel="noopener" title="Sin quorum en el Senado, Diputados debatirá el Presupuesto 2027 y el Súper RIGI">El Cronista ↗</a><a href="https://www.lanacion.com.ar/politica/javier-milei-y-sus-medidas-en-vivo-nunca-negamos-que-hay-un-sector-que-no-la-esta-pasando-bien-dijo-nid22122026/" target="_blank" rel="noopener" title="Sesión en el Senado y Diputados, EN VIVO: presupuesto 2027, súper RIGI y acuerdo con EE.UU. en el día de la cadena nacional de Milei">La Nación ↗</a><a href="https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/" target="_blank" rel="noopener" title="Presupuesto 2027: punto por punto, qué dice el proyecto que podría aprobarse este martes">El Cronista ↗</a><a href="https://www.pagina12.com.ar/2026/12/22/el-gobierno-busca-avanzar-en-el-congreso-con-el-presupuesto-y-el-pacto-bilateral/" target="_blank" rel="noopener" title="El Gobierno busca avanzar en el Congreso con el Presupuesto y el pacto bilateral">Página/12 ↗</a><a href="https://www.c5n.com/politica/camara-diputados-sesion-presupuesto-super-rigi-22-diciembre-2026" target="_blank" rel="noopener" title="Sesión especial en Diputados: revisan los cambios del Senado al Presupuesto 2027 y debaten el Súper RIGI">C5N ↗</a><a href="https://www.clarin.com/politica/javier-milei-medidas-vivo-hora-habla-presidente-cadena-nacional-admitir-2026-ano-duro_0_uPrFHyEcGD.html" target="_blank" rel="noopener" title="Javier Milei, EN VIVO: a qué hora habla el Presidente en cadena nacional tras admitir que 2026 fue &#34;un año muy duro&#34;">Clarín ↗</a><a href="https://tn.com.ar/politica/2026/12/22/diputados-debate-el-presupuesto-2027-y-el-super-rigi-en-una-sesion-decisiva-para-el-gobierno/" target="_blank" rel="noopener" title="Diputados debate el Presupuesto 2027 y el super-RIGI en una sesión clave para el Gobierno">TN ↗</a><a href="https://www.perfil.com/politica/supermartes-en-el-congreso-el-gobierno-busca-sancionar-el-presupuesto-y-apura-el-acuerdo-con-estados-unidos-aRpT08g0rYLB" target="_blank" rel="noopener" title="Supermartes en el Congreso: el Gobierno busca sancionar el Presupuesto y apura el acuerdo con EE.UU.">Perfil ↗</a><a href="https://www.infobae.com/politica/2026/12/22/con-el-gobierno-expectante-la-camara-de-diputados-se-prepara-para-aprobar-el-presupuesto-2027-y-el-super-rigi/" target="_blank" rel="noopener" title="Con el Gobierno expectante, la Cámara de Diputados se prepara para aprobar el Presupuesto 2027 y el Súper RIGI">Infobae ↗</a><a href="https://www.infobae.com/politica/2026/12/22/el-gobierno-apuesta-a-coronar-los-acuerdos-en-el-congreso-frente-a-los-datos-adversos-de-la-realidad-economica/" target="_blank" rel="noopener" title="El Gobierno apuesta a coronar los acuerdos en el Congreso, frente a los datos adversos de la realidad económica">Infobae ↗</a><a href="https://www.parlamentario.com/2026/12/22/el-congreso-cierra-el-ano-con-una-maraton-legislativa-en-ambas-camaras/" target="_blank" rel="noopener" title="El Congreso cierra el año con una maratón legislativa en ambas cámaras">Parlamentario.com ↗</a><a href="https://www.letrap.com.ar/congreso/presupuesto-2027-y-super-rigi-la-libertad-avanza-ratifico-su-acuerdo-los-aliados-y-habra-doble-sancion-n5429190" target="_blank" rel="noopener" title="Presupuesto 2027 y Súper-RIGI: La Libertad Avanza ratificó su acuerdo con los aliados y habrá doble sanción">Letra P ↗</a><a href="https://tn.com.ar/politica/2026/12/21/presupuesto-universitario-la-uba-le-pidio-a-diputados-que-ratifique-el-acuerdo-del-senado-para-evitar-el-veto-de-milei/" target="_blank" rel="noopener" title="Presupuesto universitario: la UBA le pidió a la Cámara de Diputados que ratifique el acuerdo del Senado para evitar el veto de Milei">TN ↗</a><a href="https://www.parlamentario.com/2026/12/21/se-firmaron-los-cambios-del-super-rigi-e-ira-al-recinto-este-martes/" target="_blank" rel="noopener" title="Se firmaron los cambios del Súper RIGI e irá al recinto este martes">Parlamentario.com ↗</a><a href="https://www.lanacion.com.ar/politica/el-gobierno-consiguio-los-dictamenes-y-manana-buscara-convertir-en-ley-el-presupuesto-2027-y-el-nid21122026/" target="_blank" rel="noopener" title="El Gobierno consiguió los dictámenes y mañana buscará convertir en ley el presupuesto 2027 y el Súper RIGI">La Nación ↗</a><a href="https://www.a24.com/politica/financiamiento-universitario-yacobitti-pidio-diputados-ratificar-el-presupuesto-2027-votado-el-senado-n1628100" target="_blank" rel="noopener" title="Financiamiento universitario: Yacobitti pidió a Diputados ratificar el Presupuesto 2027 votado en el Senado">A24 ↗</a><a href="https://www.infobae.com/politica/2026/12/21/el-rector-de-la-uba-pidio-que-diputados-ratifique-el-presupuesto-con-el-aumento-en-el-financiamiento-universitario/" target="_blank" rel="noopener" title="El rector de la UBA pidió que Diputados ratifique el Presupuesto con el aumento en el financiamiento universitario">Infobae ↗</a><a href="https://www.parlamentario.com/2026/12/21/diputados-avalo-los-cambios-en-las-partidas-universitarias-del-presupuesto-2027/" target="_blank" rel="noopener" title="Diputados avaló los cambios en las partidas universitarias del Presupuesto 2027">Parlamentario.com ↗</a><a href="https://www.infobae.com/politica/2026/12/21/diputados-el-oficialismo-dictamino-el-presupuesto-2027-y-el-super-rigi-y-se-aprobaran-manana/" target="_blank" rel="noopener" title="Diputados: el oficialismo dictaminó el Presupuesto 2027 y el Súper RIGI y se aprobarán mañana">Infobae ↗</a><a href="https://www.parlamentario.com/2026/12/21/diputados-adelanto-la-sesion-y-amplio-el-temario-para-el-cierre-del-ano-legislativo/" target="_blank" rel="noopener" title="Diputados adelantó la sesión y amplió el temario para el cierre del año legislativo">Parlamentario.com ↗</a>    </div>
+  </article>
+  <article class="panel card ">
+    <div class="card-head">
+      <span class="puesto">3</span>
+      <span class="cobertura"><b>5</b> medios
+        <span class="pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+· 7 notas</span>
+    </div>
+    <h3><a href="https://www.parlamentario.com/2026/12/21/en-la-previa-de-dos-sesiones-clave-milei-reunio-a-su-tropa-de-legisladores/" target="_blank" rel="noopener">En la previa de dos sesiones clave, Milei reunió a su tropa de legisladores</a></h3>
+<p class="bajada">Diputados y senadores de La Libertad Avanza fueron convocados a una cena en la quinta de Olivos, organizada por Karina Milei. La entrada En la previa de dos sesiones clave, Milei reunió a su tropa de legisladores se publicó primero en Parlamentario .</p>    <div class="chips">
+      <span class="chip"><span class="dot c3"></span>Ambas</span>
+      <span class="chip">Sesión</span>
+    </div>
+    <div class="medios">
+<a href="https://www.parlamentario.com/2026/12/21/en-la-previa-de-dos-sesiones-clave-milei-reunio-a-su-tropa-de-legisladores/" target="_blank" rel="noopener" title="En la previa de dos sesiones clave, Milei reunió a su tropa de legisladores">Parlamentario.com ↗</a><a href="https://www.infobae.com/politica/2026/12/22/la-trastienda-de-la-cena-de-milei-con-los-legisladores-libertarios-en-la-quinta-de-olivos-menu-austero-y-una-arenga-final/" target="_blank" rel="noopener" title="La trastienda de la cena de Milei con los legisladores libertarios en la Quinta de Olivos: menú austero y una arenga final">Infobae ↗</a><a href="https://www.letrap.com.ar/politica/javier-milei-reunio-su-tropa-del-congreso-hubo-canticos-la-reeleccion-y-bullrich-se-fue-temprano-n5429194" target="_blank" rel="noopener" title="Javier Milei reunió a su tropa del Congreso: hubo cánticos por la reelección y Bullrich se fue temprano">Letra P ↗</a><a href="https://www.ambito.com/politica/javier-milei-cenara-legisladores-la-libertad-avanza-olivos-n6358391" target="_blank" rel="noopener" title="Javier Milei cenó con legisladores de La Libertad Avanza en Olivos">Ámbito ↗</a><a href="https://www.lanacion.com.ar/politica/milei-reune-a-sus-legisladores-en-una-cena-en-la-quinta-de-olivos-y-manana-brindara-con-el-gabinete-nid21122026/" target="_blank" rel="noopener" title="Milei reunió a sus legisladores en una cena en la quinta de Olivos y este martes hablará por cadena nacional">La Nación ↗</a><a href="https://www.infobae.com/politica/2026/12/21/milei-se-reune-con-los-diputados-y-senadores-de-la-libertad-avanza-antes-de-la-ultima-sesion-del-ano/" target="_blank" rel="noopener" title="Milei se reunió con los diputados y senadores de LLA: el pedido para buscar la reelección y el brindis de Karina">Infobae ↗</a><a href="https://www.infobae.com/politica/2026/12/21/despues-de-grabar-la-cadena-nacional-javier-milei-reunira-a-todo-el-gabinete-en-la-casa-rosada/" target="_blank" rel="noopener" title="Javier Milei reunirá hoy a todos los legisladores en Olivos y mañana encabezará un brindis con su Gabinete para cerrar el 2026">Infobae ↗</a>    </div>
+  </article>
+  <article class="panel card ">
+    <div class="card-head">
+      <span class="puesto">4</span>
+      <span class="cobertura"><b>5</b> medios
+        <span class="pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+</span>
+    </div>
+    <h3><a href="https://www.perfil.com/politica/el-gobierno-no-logro-quorum-para-votar-en-el-senado-el-cuestionado-acuerdo-comercial-con-estados-unidos-a5aq02L4yIfS" target="_blank" rel="noopener">El Gobierno no logró quórum para votar en el Senado el cuestionado acuerdo comercial con EE.UU.</a></h3>
+<p class="bajada">El oficialismo buscaba sesionar desde las 12 con el ARTI como único tema. Bullrich no consiguió apoyos del PRO, los radicales y los bloques provinciales. El peronismo reclama que hay asimetría en las obligaciones. con Washington Leer más</p>    <div class="chips">
+      <span class="chip"><span class="dot c2"></span>Senado</span>
+      <span class="chip">Sesión</span>
+    </div>
+    <div class="medios">
+<a href="https://www.perfil.com/politica/el-gobierno-no-logro-quorum-para-votar-en-el-senado-el-cuestionado-acuerdo-comercial-con-estados-unidos-a5aq02L4yIfS" target="_blank" rel="noopener" title="El Gobierno no logró quórum para votar en el Senado el cuestionado acuerdo comercial con EE.UU.">Perfil ↗</a><a href="https://www.c5n.com/politica/senado-sesion-debate-acuerdo-comercial-estados-unidos-22-diciembre-2026" target="_blank" rel="noopener" title="El Gobierno no consiguió el quorum en el Senado y postergó el debate del acuerdo comercial con EEUU">C5N ↗</a><a href="https://www.eldiarioar.com/politica/tambalea-sesion-acuerdo-comercial-eeuu_1_13754230.html" target="_blank" rel="noopener" title="Se cayó por falta de quórum la sesión por el acuerdo comercial con EEUU">elDiarioAR ↗</a><a href="https://www.infobae.com/politica/2026/12/22/con-dudas-por-el-quorum-el-senado-sesiona-para-votar-el-acuerdo-comercial-con-los-estados-unidos/" target="_blank" rel="noopener" title="Con dudas por el quórum, el Senado sesiona para votar el acuerdo comercial con los Estados Unidos">Infobae ↗</a><a href="https://www.ambito.com/politica/el-senado-sesiona-votar-el-acuerdo-comercial-eeuu-pese-advertencias-la-oposicion-n6358213" target="_blank" rel="noopener" title="El Senado sesiona para votar el acuerdo comercial con EEUU, pese a advertencias de la oposición">Ámbito ↗</a>    </div>
+  </article>
+  <article class="panel card ">
+    <div class="card-head">
+      <span class="puesto">5</span>
+      <span class="cobertura"><b>2</b> medios
+        <span class="pips" aria-hidden="true"><i></i><i></i></span>
+</span>
+    </div>
+    <h3><a href="https://www.parlamentario.com/2026/12/21/tolosa-paz-anuncio-su-candidatura-para-la-gobernacion-de-la-provincia-de-buenos-aires-y-ratifico-su-apoyo-a-las-paso/" target="_blank" rel="noopener">Tolosa Paz anunció su candidatura para la gobernación de la provincia de Buenos Aires y ratificó su apoyo a las PASO</a></h3>
+<p class="bajada">La diputada nacional cuestionó la gestión de Javier Milei y sostuvo que “la provincia de Buenos Aires es la más afectada de las políticas públicas y del industricidio”. Así, aseguró que el peronismo “tiene la madurez política para sacar al país delante de este desastre”. La entrada Tolosa Paz…</p>    <div class="chips">
+      <span class="chip"><span class="dot c1"></span>Diputados</span>
+      <span class="chip">Negociación política</span>
+    </div>
+    <div class="medios">
+<a href="https://www.parlamentario.com/2026/12/21/tolosa-paz-anuncio-su-candidatura-para-la-gobernacion-de-la-provincia-de-buenos-aires-y-ratifico-su-apoyo-a-las-paso/" target="_blank" rel="noopener" title="Tolosa Paz anunció su candidatura para la gobernación de la provincia de Buenos Aires y ratificó su apoyo a las PASO">Parlamentario.com ↗</a><a href="https://www.lanacion.com.ar/politica/victoria-tolosa-paz-lanzo-su-candidatura-a-gobernadora-por-la-provincia-de-buenos-aires-nid21122026/" target="_blank" rel="noopener" title="Victoria Tolosa Paz lanzó su candidatura a gobernadora por la provincia de Buenos Aires">La Nación ↗</a>    </div>
+  </article>
+</section>
+
+<h2>Agenda legislativa</h2>
+<section class="agenda">
+  <div class="panel dia">
+    <h4><span class="hoy-tag">Hoy</span>Martes 22 de diciembre</h4>
+    <div class="ev sesion ">
+      <span class="hora">12:00</span>
+      <span class="tit"><span class="dot c2" title="Senado"></span>
+        <span class="t">Senado · Sesión extraordinaria</span>
+</span>
+      <div class="det">
+Temario: se tratará lo dispuesto en el DR 244/26.      </div>
+    </div>
+    <div class="ev sesion ">
+      <span class="hora">14:00</span>
+      <span class="tit"><span class="dot c1" title="Diputados"></span>
+        <span class="t">Diputados · Sesión especial</span>
+</span>
+      <div class="det">
+A SOLICITUD DEL DIPUTADO GABRIEL BORNORONI Y OTROS DIPUTADOS Atento a la solicitud presentada por los diputados firmantes del pedido de Sesión Especial se han incorporado diversos expedientes al temario quedando…<details><summary>ver temario completo</summary>A SOLICITUD DEL DIPUTADO GABRIEL BORNORONI Y OTROS DIPUTADOS Atento a la solicitud presentada por los diputados firmantes del pedido de Sesión Especial se han incorporado diversos expedientes al temario quedando conformado de la siguiente manera y se ha establecido, de acuerdo a lo solicitado, la sesión para el 22 de diciembre a las 14:00 horas: - Expediente 0013-JGM-2026. Proyecto de Ley de fecha 15 de septiembre de 2026, de Presupuesto General de la Administración Nacional para el Ejercicio Fiscal del año 2027. Consideración de las modificaciones introducidas por el Honorable Senado. - Expediente 0005-PE-2026. Proyecto de Ley por el cual se establece un Régimen de Incentivo para Grandes Inversiones en Nuevas Industrias (&#34;Súper RIGI&#34;). Consideración de las modificaciones introducidas por…</details><span class="tag">· dato de una corrida anterior</span>      </div>
+    </div>
+    <div class="ev sesion ">
+      <span class="hora">15:00</span>
+      <span class="tit"><span class="dot c1" title="Diputados"></span>
+        <span class="t">Diputados · Sesión especial</span>
+</span>
+      <div class="det">
+A SOLICITUD DEL DIPUTADO GABRIEL BORNORONI Y OTROS DIPUTADOS A fin de considerar el siguiente temario: - Expediente 0013-JGM-2026. Proyecto de Ley de fecha 15 de septiembre de 2026, de Presupuesto General de la…<details><summary>ver temario completo</summary>A SOLICITUD DEL DIPUTADO GABRIEL BORNORONI Y OTROS DIPUTADOS A fin de considerar el siguiente temario: - Expediente 0013-JGM-2026. Proyecto de Ley de fecha 15 de septiembre de 2026, de Presupuesto General de la Administración Nacional para el Ejercicio Fiscal del año 2027. Consideración de las modificaciones introducidas por el Honorable Senado. - Expediente 0005-PE-2026. Proyecto de Ley por el cual se establece un Régimen de Incentivo para Grandes Inversiones en Nuevas Industrias (&#34;Súper RIGI&#34;). Consideración de las modificaciones introducidas por el Honorable Senado. - Orden del día 700. Régimen de Cabotaje, Marina Mercante y Admisión Temporaria. Establecimiento. - Orden del día 701. Ley de Combate contra el Juego Ilegal. - Orden del día 703. Marco Regulatorio del Mercado de Carbono…</details><span class="tag">· dato de una corrida anterior</span>      </div>
+    </div>
+    <div class="ev comision ">
+      <span class="hora">09:00</span>
+      <span class="tit"><span class="dot c1" title="Diputados"></span>
+        <span class="t">Defensa del consumidor, Del usuario y de la competencia</span>
+</span>
+      <div class="det">
+<details><summary>Diputados · Sala 1 - Anexo &#34;A&#34; - Informativa · ver temario</summary>INVITADOS Fueron invitados especialistas y representantes de organizaciones a fin de abordar el impacto que podrían tener los procesos de privatizaciones y licitaciones en curso. Ver citación · <a href="https://www.hcdn.gob.ar/_ext/parlamentaria.hcdn.gob.ar/comisiones/reuniones/1429/archivo/VMFEJ87MNEA9GEXT.pdf" target="_blank" rel="noopener">citación</a></details>
+<span class="tag">· dato de una corrida anterior</span>      </div>
+    </div>
+    <div class="ev comision ">
+      <span class="hora">11:00</span>
+      <span class="tit"><span class="dot c1" title="Diputados"></span>
+        <span class="t">Bicameral de supervisión parlamentaria de la oficina de presupuesto del congreso de la nación (Ley 27.343)</span>
+</span>
+      <div class="det">
+<details><summary>Diputados · Salón de las Mujeres - Palacio Legislativo - H. Senado · ver temario</summary>TEMAS VARIOS. Solicitudes e informes relacionados al funcionamiento de la Oficina de Presupuesto del Congreso (OPC). · <a href="https://www.hcdn.gob.ar/_ext/parlamentaria.hcdn.gob.ar/comisiones/reuniones/1433/archivo/F74MPSATKBVWBK7B.pdf" target="_blank" rel="noopener">citación</a></details>
+<span class="tag">· dato de una corrida anterior</span>      </div>
+    </div>
+  </div>
+</section>
+<p class="meta" style="margin-top:8px"><span class="dot c1"></span> Diputados &nbsp; <span class="dot c2"></span> Senado &nbsp; <span class="dot c3"></span> Ambas / bicameral</p>
+
+<h2>Volumen</h2>
+<section class="graficos">
+  <div class="panel graf">
+    <h3>Notas sobre el Congreso por día</h3>
+    <div class="nota">Hoy contra los 7 días anteriores · promedio 91</div>
+    <div class="columnas" role="img" aria-label="Notas por día, últimos 8 días">
+      <div class="col  "
+           data-tip="Ma 15: 70 notas">
+        <div class="c" style="height: 38.5%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Mi 16: 95 notas">
+        <div class="c" style="height: 52.2%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Ju 17: 182 notas">
+        <div class="c" style="height: 100.0%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Vi 18: 141 notas">
+        <div class="c" style="height: 77.5%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Sá 19: 60 notas">
+        <div class="c" style="height: 33.0%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Do 20: 28 notas">
+        <div class="c" style="height: 15.4%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Lu 21: 64 notas">
+        <div class="c" style="height: 35.2%"></div>
+      </div>
+      <div class="col hoy "
+           data-tip="Ma 22: 87 notas">
+<span class="cap">87</span>        <div class="c" style="height: 47.8%"></div>
+      </div>
+    </div>
+    <div class="ejes"><span class="">Ma 15</span><span class="">Mi 16</span><span class="">Ju 17</span><span class="">Vi 18</span><span class="">Sá 19</span><span class="">Do 20</span><span class="">Lu 21</span><span class="hoy">Hoy</span></div>
+  </div>
+
+  <div class="panel graf">
+    <h3>Notas por medio</h3>
+    <div class="nota">Hoy, con el promedio diario de los 7 días anteriores</div>
+<div class="leyenda"><span><i class="key-bar"></i>Hoy</span><span><i class="key-tick"></i>Promedio 7 días</span></div>    <div class="barras">
+      <span class="lbl" title="Perfil">Perfil</span>
+      <span class="track" data-tip="Perfil: 15 hoy · promedio 13.7">
+        <span class="bar" style="width: 100.0%"></span><span class="v">15</span>
+<span class="tick" style="left: calc(91.4% - 1px)"></span>      </span>
+      <span class="lbl" title="Parlamentario.com">Parlamentario.com</span>
+      <span class="track" data-tip="Parlamentario.com: 13 hoy · promedio 12.4">
+        <span class="bar" style="width: 86.7%"></span><span class="v">13</span>
+<span class="tick" style="left: calc(82.9% - 1px)"></span>      </span>
+      <span class="lbl" title="Infobae">Infobae</span>
+      <span class="track" data-tip="Infobae: 10 hoy · promedio 7.9">
+        <span class="bar" style="width: 66.7%"></span><span class="v">10</span>
+<span class="tick" style="left: calc(52.4% - 1px)"></span>      </span>
+      <span class="lbl" title="La Nación">La Nación</span>
+      <span class="track" data-tip="La Nación: 8 hoy · promedio 8.0">
+        <span class="bar" style="width: 53.3%"></span><span class="v">8</span>
+<span class="tick" style="left: calc(53.3% - 1px)"></span>      </span>
+      <span class="lbl" title="Clarín">Clarín</span>
+      <span class="track" data-tip="Clarín: 5 hoy · promedio 11.1">
+        <span class="bar" style="width: 33.3%"></span><span class="v">5</span>
+<span class="tick" style="left: calc(74.3% - 1px)"></span>      </span>
+      <span class="lbl" title="El Cronista">El Cronista</span>
+      <span class="track" data-tip="El Cronista: 5 hoy · promedio 3.4">
+        <span class="bar" style="width: 33.3%"></span><span class="v">5</span>
+<span class="tick" style="left: calc(22.9% - 1px)"></span>      </span>
+      <span class="lbl" title="Ámbito">Ámbito</span>
+      <span class="track" data-tip="Ámbito: 5 hoy · promedio 6.6">
+        <span class="bar" style="width: 33.3%"></span><span class="v">5</span>
+<span class="tick" style="left: calc(43.8% - 1px)"></span>      </span>
+      <span class="lbl" title="Letra P">Letra P</span>
+      <span class="track" data-tip="Letra P: 5 hoy · promedio 3.7">
+        <span class="bar" style="width: 33.3%"></span><span class="v">5</span>
+<span class="tick" style="left: calc(24.8% - 1px)"></span>      </span>
+      <span class="lbl" title="TN">TN</span>
+      <span class="track" data-tip="TN: 4 hoy · promedio 5.3">
+        <span class="bar" style="width: 26.7%"></span><span class="v">4</span>
+<span class="tick" style="left: calc(35.2% - 1px)"></span>      </span>
+      <span class="lbl" title="C5N">C5N</span>
+      <span class="track" data-tip="C5N: 4 hoy · promedio 3.1">
+        <span class="bar" style="width: 26.7%"></span><span class="v">4</span>
+<span class="tick" style="left: calc(21.0% - 1px)"></span>      </span>
+      <span class="lbl" title="La Política Online">La Política Online</span>
+      <span class="track" data-tip="La Política Online: 3 hoy · promedio 1.1">
+        <span class="bar" style="width: 20.0%"></span><span class="v">3</span>
+<span class="tick" style="left: calc(7.6% - 1px)"></span>      </span>
+      <span class="lbl" title="Página/12">Página/12</span>
+      <span class="track" data-tip="Página/12: 3 hoy · promedio 4.6">
+        <span class="bar" style="width: 20.0%"></span><span class="v">3</span>
+<span class="tick" style="left: calc(30.5% - 1px)"></span>      </span>
+      <span class="lbl" title="elDiarioAR">elDiarioAR</span>
+      <span class="track" data-tip="elDiarioAR: 3 hoy · promedio 3.4">
+        <span class="bar" style="width: 20.0%"></span><span class="v">3</span>
+<span class="tick" style="left: calc(22.9% - 1px)"></span>      </span>
+      <span class="lbl" title="A24">A24</span>
+      <span class="track" data-tip="A24: 3 hoy · promedio 2.6">
+        <span class="bar" style="width: 20.0%"></span><span class="v">3</span>
+<span class="tick" style="left: calc(17.1% - 1px)"></span>      </span>
+      <span class="lbl" title="Boletín Oficial">Boletín Oficial</span>
+      <span class="track" data-tip="Boletín Oficial: 1 hoy · promedio 1.6">
+        <span class="bar" style="width: 6.7%"></span><span class="v">1</span>
+<span class="tick" style="left: calc(10.5% - 1px)"></span>      </span>
+    </div>
+  </div>
+
+  <div class="panel graf ancho">
+    <h3>Notas por tema</h3>
+    <div class="nota">Los 10 temas con más cobertura · el número entre paréntesis es la cantidad de medios</div>
+    <div class="barras">
+      <span class="lbl" title="Senado: se postergó la sesión en la que se iba a tratar el acuerdo comercial con Estados Unidos">1. Senado: se postergó la sesión en la que se iba a tratar el acuerdo comercial con Estados Unidos</span>
+      <span class="track" data-tip="Senado: se postergó la sesión en la que se iba a tratar el acuerdo comercial con Estados Unidos — 26 notas, 14 medios">
+        <span class="bar" style="width: 100.0%"></span><span class="v">26 (14)</span>
+      </span>
+      <span class="lbl" title="Diputados hoy, EN VIVO: la votación del Presupuesto 2027 y el Súper RIGI">2. Diputados hoy, EN VIVO: la votación del Presupuesto 2027 y el Súper RIGI</span>
+      <span class="track" data-tip="Diputados hoy, EN VIVO: la votación del Presupuesto 2027 y el Súper RIGI — 22 notas, 11 medios">
+        <span class="bar" style="width: 84.6%"></span><span class="v">22 (11)</span>
+      </span>
+      <span class="lbl" title="En la previa de dos sesiones clave, Milei reunió a su tropa de legisladores">3. En la previa de dos sesiones clave, Milei reunió a su tropa de legisladores</span>
+      <span class="track" data-tip="En la previa de dos sesiones clave, Milei reunió a su tropa de legisladores — 7 notas, 5 medios">
+        <span class="bar" style="width: 26.9%"></span><span class="v">7 (5)</span>
+      </span>
+      <span class="lbl" title="El Gobierno no logró quórum para votar en el Senado el cuestionado acuerdo comercial con EE.UU.">4. El Gobierno no logró quórum para votar en el Senado el cuestionado acuerdo comercial con EE.UU.</span>
+      <span class="track" data-tip="El Gobierno no logró quórum para votar en el Senado el cuestionado acuerdo comercial con EE.UU. — 5 notas, 5 medios">
+        <span class="bar" style="width: 19.2%"></span><span class="v">5 (5)</span>
+      </span>
+      <span class="lbl" title="Tolosa Paz anunció su candidatura para la gobernación de la provincia de Buenos Aires y ratificó su apoyo a las PASO">5. Tolosa Paz anunció su candidatura para la gobernación de la provincia de Buenos Aires y ratificó su apoyo a las PASO</span>
+      <span class="track" data-tip="Tolosa Paz anunció su candidatura para la gobernación de la provincia de Buenos Aires y ratificó su apoyo a las PASO — 2 notas, 2 medios">
+        <span class="bar" style="width: 7.7%"></span><span class="v">2 (2)</span>
+      </span>
+      <span class="lbl" title="&#34;Integración sin subordinación&#34;: la UCR cuestionó el acuerdo con EE.UU. y choca con su senador Vischi, que pidió votarlo">6. &#34;Integración sin subordinación&#34;: la UCR cuestionó el acuerdo con EE.UU. y choca con su senador Vischi, que pidió votarlo</span>
+      <span class="track" data-tip="&#34;Integración sin subordinación&#34;: la UCR cuestionó el acuerdo con EE.UU. y choca con su senador Vischi, que pidió votarlo — 1 nota, 1 medio">
+        <span class="bar" style="width: 3.8%"></span><span class="v">1 (1)</span>
+      </span>
+      <span class="lbl" title="Desde el Pro celebraron la devolución de una propiedad usurpada por más de dos décadas">7. Desde el Pro celebraron la devolución de una propiedad usurpada por más de dos décadas</span>
+      <span class="track" data-tip="Desde el Pro celebraron la devolución de una propiedad usurpada por más de dos décadas — 1 nota, 1 medio">
+        <span class="bar" style="width: 3.8%"></span><span class="v">1 (1)</span>
+      </span>
+      <span class="lbl" title="Lo indica la Ley 27.360: los adultos mayores tienen derecho a un trato preferencial en la Justicia, con mayor urgencia si está en riesgo su salud o su vida">8. Lo indica la Ley 27.360: los adultos mayores tienen derecho a un trato preferencial en la Justicia, con mayor urgencia si está en riesgo su salud o su vida</span>
+      <span class="track" data-tip="Lo indica la Ley 27.360: los adultos mayores tienen derecho a un trato preferencial en la Justicia, con mayor urgencia si está en riesgo su salud o su vida — 1 nota, 1 medio">
+        <span class="bar" style="width: 3.8%"></span><span class="v">1 (1)</span>
+      </span>
+      <span class="lbl" title="Crece la tensión entre Cuba y EEUU: Miguel Díaz-Canel advierte sobre una invasión y el Congreso busca limitar a Donald Trump">9. Crece la tensión entre Cuba y EEUU: Miguel Díaz-Canel advierte sobre una invasión y el Congreso busca limitar a Donald Trump</span>
+      <span class="track" data-tip="Crece la tensión entre Cuba y EEUU: Miguel Díaz-Canel advierte sobre una invasión y el Congreso busca limitar a Donald Trump — 1 nota, 1 medio">
+        <span class="bar" style="width: 3.8%"></span><span class="v">1 (1)</span>
+      </span>
+      <span class="lbl" title="Montero a Bornoroni: &#34;Sería importante que se haga cargo de las consecuencias que tiene para los cordobeses la motosierra nacional&#34;">10. Montero a Bornoroni: &#34;Sería importante que se haga cargo de las consecuencias que tiene para los cordobeses la motosierra nacional&#34;</span>
+      <span class="track" data-tip="Montero a Bornoroni: &#34;Sería importante que se haga cargo de las consecuencias que tiene para los cordobeses la motosierra nacional&#34; — 1 nota, 1 medio">
+        <span class="bar" style="width: 3.8%"></span><span class="v">1 (1)</span>
+      </span>
+    </div>
+  </div>
+</section>
+
+<h2>Todas las notas</h2>
+<section class="panel">
+  <div class="filtros">
+    <select id="f-camara" aria-label="Cámara"><option value="">Todas las cámaras</option><option>Diputados</option><option>Senado</option><option>Ambas</option><option>Sin determinar</option></select>
+    <select id="f-tipo" aria-label="Tipo"><option value="">Todos los tipos</option><option>Negociación política</option><option>Otro</option><option>Proyecto</option><option>Sesión</option><option>Veto / DNU</option></select>
+    <select id="f-medio" aria-label="Medio"><option value="">Todos los medios</option><option>A24</option><option>Boletín Oficial</option><option>C5N</option><option>Clarín</option><option>El Cronista</option><option>Infobae</option><option>La Nación</option><option>La Política Online</option><option>Letra P</option><option>Parlamentario.com</option><option>Perfil</option><option>Página/12</option><option>TN</option><option>elDiarioAR</option><option>Ámbito</option></select>
+    <input id="f-texto" type="search" placeholder="Buscar en títulos…" aria-label="Buscar">
+    <span class="cuenta" id="cuenta"></span>
+  </div>
+  <div class="tabla-wrap">
+  <table id="tabla">
+    <thead><tr><th>Tema</th><th>Hora</th><th>Medio</th><th>Nota</th><th>Cámara</th><th>Tipo</th></tr></thead>
+    <tbody>
+      <tr class="" data-camara="Senado" data-tipo="Negociación política" data-medio="TN" data-texto="senado: se postergó la sesión en la que se iba a tratar el acuerdo comercial con estados unidos  presupuesto 2027">
+        <td class="tema-col"><b>1</b> · 14 medios<br>Presupuesto 2027</td>
+        <td class="num">12:23</td>
+        <td>TN</td>
+        <td><a href="https://tn.com.ar/politica/2026/12/22/senado-se-postergo-la-sesion-en-la-que-se-iba-a-tratar-el-acuerdo-comercial-con-estados-unidos/" target="_blank" rel="noopener">Senado: se postergó la sesión en la que se iba a tratar el acuerdo comercial con Estados Unidos</a></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Senado" data-tipo="Negociación política" data-medio="Clarín" data-texto="se cayó la sesión en el senado: el oficialismo no juntó el quórum para tratar el acuerdo con estados unidos  presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">12:43</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/politica/cayo-sesion-senado-oficialismo-junto-quorum-tratar-acuerdo-estados-unidos_0_2b0W3ckp4w.html" target="_blank" rel="noopener">Se cayó la sesión en el Senado: el oficialismo no juntó el quórum para tratar el acuerdo con Estados Unidos</a></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Senado" data-tipo="Negociación política" data-medio="Parlamentario.com" data-texto="se cayó la sesión del senado para votar el tratado con estados unidos la suspensión fue atribuida a la falta de tiempo para profundizar el debate y a las tormentas que complicaron la llegada de algunos legisladores. la vicepresidenta villarruel advirtió que hay senadores que ni siquiera estudiaron el acuerdo y defendió la necesidad de discutirlo sin presiones. la… presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">12:34</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/22/se-cayo-la-sesion-del-senado-para-votar-el-tratado-con-estados-unidos/" target="_blank" rel="noopener">Se cayó la sesión del Senado para votar el tratado con Estados Unidos</a><div class="baj">La suspensión fue atribuida a la falta de tiempo para profundizar el debate y a las tormentas que complicaron la llegada de algunos legisladores. La vicepresidenta Villarruel advirtió que hay senadores que ni siquiera estudiaron el acuerdo y defendió la necesidad de discutirlo sin presiones. La…</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Senado" data-tipo="Negociación política" data-medio="La Nación" data-texto="el acuerdo comercial con estados unidos: expertos advierten que es “asimétrico”, que dañará el mercosur y condicionará el vínculo con china crecen las dudas sobre el tratado que impulsan la gestión de milei con la de donald trump; polémica por la claúsula anti-china; no prosperó el debate en el senado presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">12:31</td>
+        <td>La Nación</td>
+        <td><a href="https://www.lanacion.com.ar/politica/el-acuerdo-comercial-con-estados-unidos-expertos-advierten-que-es-asimetrico-que-danara-el-mercosur-nid22122026/" target="_blank" rel="noopener">El acuerdo comercial con Estados Unidos: expertos advierten que es “asimétrico”, que dañará el Mercosur y condicionará el vínculo con China</a><div class="baj">Crecen las dudas sobre el tratado que impulsan la gestión de Milei con la de Donald Trump; polémica por la claúsula anti-China; no prosperó el debate en el Senado</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Senado" data-tipo="Negociación política" data-medio="La Política Online" data-texto="el gobierno no logró apoyo de los aliados y se cayó la sesión por el acuerdo con estados unidos senadores radicales y de los gobernadores dialoguistas pegaron el faltazo, molestos por las presiones &#34;excesivas&#34; del embajador lamelas. bullrich dijo que hubo &#34;razones climáticas&#34;. presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">12:29</td>
+        <td>La Política Online</td>
+        <td><a href="https://www.lapoliticaonline.com/politica/el-gobierno-no-logro-el-apoyo-de-los-aliados-y-se-cayo-la-sesion-por-el-acuerdo-con-estados-unidos/" target="_blank" rel="noopener">El gobierno no logró apoyo de los aliados y se cayó la sesión por el acuerdo con Estados Unidos</a><div class="baj">Senadores radicales y de los gobernadores dialoguistas pegaron el faltazo, molestos por las presiones &#34;excesivas&#34; del embajador Lamelas. Bullrich dijo que hubo &#34;razones climáticas&#34;.</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Senado" data-tipo="Negociación política" data-medio="La Nación" data-texto="el gobierno debió postergar en el senado el tratamiento del acuerdo entre la argentina y estados unidos el oficialismo no pudo lograr el quorum para discutir el aval al entendimiento con la administración de trump; quejas de la oposición y reparos de los aliados frente al apuro del gobierno presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">12:28</td>
+        <td>La Nación</td>
+        <td><a href="https://www.lanacion.com.ar/politica/el-gobierno-debio-postergar-en-el-senado-el-tratamiento-del-acuerdo-entre-la-argentina-y-estados-nid22122026/" target="_blank" rel="noopener">El Gobierno debió postergar en el Senado el tratamiento del acuerdo entre la Argentina y Estados Unidos</a><div class="baj">El oficialismo no pudo lograr el quorum para discutir el aval al entendimiento con la administración de Trump; quejas de la oposición y reparos de los aliados frente al apuro del Gobierno</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Senado" data-tipo="Negociación política" data-medio="Infobae" data-texto="senado, en vivo: el oficialismo no consiguió el quórum para tratar el acuerdo comercial entre argentina y estados unidos la libertad avanza no reunió los 37 senadores necesarios para iniciar la sesión. bullrich anunció que se posterga el debate por “razones de carácter político” presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">12:23</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/12/22/senado-en-vivo-las-ultimas-noticias-sobre-el-debate-del-acuerdo-comercial-entre-argentina-y-estados-unidos/" target="_blank" rel="noopener">Senado, en vivo: el oficialismo no consiguió el quórum para tratar el acuerdo comercial entre Argentina y Estados Unidos</a><div class="baj">La Libertad Avanza no reunió los 37 senadores necesarios para iniciar la sesión. Bullrich anunció que se posterga el debate por “razones de carácter político”</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Senado" data-tipo="Negociación política" data-medio="El Cronista" data-texto="se cayó la sesión en el senado por el acuerdo con estados unidos: no hay fecha para un nuevo tratamiento el oficialismo no consiguió reunir los 37 senadores necesarios para dar quórum. la decisión del bloque radical de dejar libertad de acción a sus integrantes y la presión del comité nacional complicaron los números de la libertad avanza. los puntos sensibles del acuerdo con washington presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">12:20</td>
+        <td>El Cronista</td>
+        <td><a href="https://www.cronista.com/economia-politica/se-cayo-la-sesion-en-el-senado-por-el-acuerdo-con-estados-unidos-la-presion-de-la-ucr-y-los-faltazos/" target="_blank" rel="noopener">Se cayó la sesión en el Senado por el acuerdo con Estados Unidos: no hay fecha para un nuevo tratamiento</a><div class="baj">El oficialismo no consiguió reunir los 37 senadores necesarios para dar quórum. La decisión del bloque radical de dejar libertad de acción a sus integrantes y la presión del Comité Nacional complicaron los números de La Libertad Avanza. Los puntos sensibles del acuerdo con Washington</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Senado" data-tipo="Negociación política" data-medio="Página/12" data-texto="el senado debate el acuerdo de entrega de soberanía a estados unidos la sesión debía empezar al mediodía pero el oficialismo no logra reunir el número necesario para abrir la sesión. los tres senadores de convicción federal anunciaron que no se sentarán en sus bancas y tampoco lo harían los radicales. presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">11:02</td>
+        <td>Página/12</td>
+        <td><a href="https://www.pagina12.com.ar/2026/12/22/el-senado-debate-el-acuerdo-de-entrega-de-soberania-a-estados-unidos/" target="_blank" rel="noopener">El Senado debate el acuerdo de entrega de soberanía a Estados Unidos</a><div class="baj">La sesión debía empezar al mediodía pero el oficialismo no logra reunir el número necesario para abrir la sesión. Los tres senadores de Convicción Federal anunciaron que no se sentarán en sus bancas y tampoco lo harían los radicales.</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Senado" data-tipo="Negociación política" data-medio="El Cronista" data-texto="sturzenegger defendió el acuerdo con estados unidos: “es algo que no tiene ningún país del mundo” en la previa del tratamiento del acuerdo comercial en el senado, el ministro de desregulación y transformación del estado destacó los beneficios arancelarios que consiguió la argentina y anticipó las reformas que impulsará el gobierno en 2027 presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">10:12</td>
+        <td>El Cronista</td>
+        <td><a href="https://www.cronista.com/economia-politica/sturzenegger-defendio-el-acuerdo-con-estados-unidos-es-algo-que-no-tiene-ningun-pais-del-mundo/" target="_blank" rel="noopener">Sturzenegger defendió el acuerdo con Estados Unidos: “Es algo que no tiene ningún país del mundo”</a><div class="baj">En la previa del tratamiento del acuerdo comercial en el Senado, el ministro de Desregulación y Transformación del Estado destacó los beneficios arancelarios que consiguió la Argentina y anticipó las reformas que impulsará el Gobierno en 2027</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Senado" data-tipo="Negociación política" data-medio="Clarín" data-texto="axel kicillof criticó el acuerdo estratégico de milei con estados unidos que se vota en el senado  presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">09:54</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/videos/axel-kicillof-critico-acuerdo-estrategico-milei-estados-unidos-vota-senado_3_wDSZcwPyar.html" target="_blank" rel="noopener">Axel Kicillof criticó el acuerdo estratégico de Milei con Estados Unidos que se vota en el Senado</a></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Senado" data-tipo="Negociación política" data-medio="Clarín" data-texto="senado hoy, en vivo: el debate y la votación del acuerdo comercial entre argentina y estados unidos la cámara alta sesionará desde las 12 para respaldar el tratado bilateral con la administración norteamericana, firmado en washington el 5 de febrero de 2026. seguí minuto a minuto todas las instancia de la sesión. presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">08:47</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/politica/senado-hoy-vivo-debate-votacion-acuerdo-comercial-argentina-estados-unidos_0_B03n2Abw0B.html" target="_blank" rel="noopener">Senado hoy, EN VIVO: el debate y la votación del acuerdo comercial entre Argentina y Estados Unidos</a><div class="baj">La Cámara alta sesionará desde las 12 para respaldar el tratado bilateral con la administración norteamericana, firmado en Washington el 5 de febrero de 2026. Seguí minuto a minuto todas las instancia de la sesión.</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Senado" data-tipo="Negociación política" data-medio="Ámbito" data-texto="senado: se levantó la sesión por el pacto comercial con eeuu por falta de acuerdos el senado debía sesionar desde el mediodía para tratar el tratado con washington, mientras diputados abrirá el recinto a las 15 para debatir el presupuesto 2027 y el súper rigi. la casa rosada apostaba a terminar el año con nuevas victorias parlamentarias, aunque no pudo sortear las negociaciones… presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">08:44</td>
+        <td>Ámbito</td>
+        <td><a href="https://www.ambito.com/politica/doble-sesion-el-congreso-el-gobierno-busca-avanzar-el-presupuesto-2027-y-el-acuerdo-comercial-eeuu-n6358449" target="_blank" rel="noopener">Senado: se levantó la sesión por el pacto comercial con EEUU por falta de acuerdos</a><div class="baj">El Senado debía sesionar desde el mediodía para tratar el tratado con Washington, mientras Diputados abrirá el recinto a las 15 para debatir el Presupuesto 2027 y el Súper RIGI. La Casa Rosada apostaba a terminar el año con nuevas victorias parlamentarias, aunque no pudo sortear las negociaciones…</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Senado" data-tipo="Negociación política" data-medio="elDiarioAR" data-texto="el lobby detrás del acuerdo con ee.uu.: minería, agronegocio, farmacéuticas y big tech el senado debate este martes el arti, el acuerdo comercial con estados unidos. qué sectores y empresas esperan su aprobación. la cámara de comercio de estados unidos (amcham) mira de cerca lo que está ocurriendo en el congreso con el arti. son las siglas en inglés que abrevian el “acuerdo de… presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">05:46</td>
+        <td>elDiarioAR</td>
+        <td><a href="https://www.eldiarioar.com/politica/lobby-detras-acuerdo-ee-uu-mineria-agronegocio-farmaceuticas-big-tech_1_13752410.html" target="_blank" rel="noopener">El lobby detrás del acuerdo con EE.UU.: minería, agronegocio, farmacéuticas y big tech</a><div class="baj">El Senado debate este martes el ARTI, el acuerdo comercial con Estados Unidos. Qué sectores y empresas esperan su aprobación. La Cámara de Comercio de Estados Unidos (AmCham) mira de cerca lo que está ocurriendo en el Congreso con el ARTI. Son las siglas en inglés que abrevian el “Acuerdo de…</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Senado" data-tipo="Negociación política" data-medio="elDiarioAR" data-texto="el gobierno acelera el alineamiento con trump y sesiona para blindar el acuerdo con ee.uu. en el congreso con ayuda de la embajada norteamericana, milei buscará aprobar el acuerdo que rebaja aranceles y obliga a la argentina a alinear su política comercial y legislación local en base a las exigencias securitarias de estados unidos. tensión en los aliados de la ucr y el pro por el impacto sobre las… presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">05:45</td>
+        <td>elDiarioAR</td>
+        <td><a href="https://www.eldiarioar.com/politica/gobierno-acelera-alineamiento-trump-sesiona-blindar-acuerdo-ee-uu-congreso_1_13752420.html" target="_blank" rel="noopener">El Gobierno acelera el alineamiento con Trump y sesiona para blindar el acuerdo con EE.UU. en el Congreso</a><div class="baj">Con ayuda de la embajada norteamericana, Milei buscará aprobar el acuerdo que rebaja aranceles y obliga a la Argentina a alinear su política comercial y legislación local en base a las exigencias securitarias de Estados Unidos. Tensión en los aliados de la UCR y el PRO por el impacto sobre las…</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Senado" data-tipo="Negociación política" data-medio="Perfil" data-texto="del alineamiento a la subordinación: qué está en juego para argentina en el acuerdo con ee.uu. el senado vota el tratado comercial que el gobierno presenta como una &#34;autopista para la inversión&#34;, mientras especialistas y opositores advierten que la argentina resigna autonomía a cambio de compromisos inciertos. leer más presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">05:30</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/del-alineamiento-a-la-subordinacion-que-esta-en-juego-para-argentina-en-el-acuerdo-con-ee.uu.-avuAa4r8QwiF" target="_blank" rel="noopener">Del alineamiento a la subordinación: qué está en juego para Argentina en el acuerdo con EE.UU.</a><div class="baj">El Senado vota el tratado comercial que el Gobierno presenta como una &#34;autopista para la inversión&#34;, mientras especialistas y opositores advierten que la Argentina resigna autonomía a cambio de compromisos inciertos. Leer más</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Senado" data-tipo="Negociación política" data-medio="TN" data-texto="el senado se encamina hoy a darle media sanción al acuerdo comercial con estados unidos pese a los reparos de la oposición  presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">05:00</td>
+        <td>TN</td>
+        <td><a href="https://tn.com.ar/politica/2026/12/22/el-senado-se-encamina-hoy-a-darle-media-sancion-al-acuerdo-comercial-con-estados-unidos-pese-a-los-reparos-de-la-oposicion/" target="_blank" rel="noopener">El Senado se encamina hoy a darle media sanción al acuerdo comercial con Estados Unidos pese a los reparos de la oposición</a></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Senado" data-tipo="Negociación política" data-medio="A24" data-texto="diputados obtuvo dictamen para tratar el presupuesto 2027, mientras el senado debatirá el acuerdo comercial con estados unidos  presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">20:44</td>
+        <td>A24</td>
+        <td><a href="https://www.a24.com/politica/diputados-debate-el-presupuesto-2027-y-el-senado-busca-aprobar-el-acuerdo-comercial-estados-unidos-n1628159" target="_blank" rel="noopener">Diputados obtuvo dictamen para tratar el Presupuesto 2027, mientras el Senado debatirá el acuerdo comercial con Estados Unidos</a></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Senado" data-tipo="Negociación política" data-medio="Parlamentario.com" data-texto="diputados: avanzaron cinco acuerdos internacionales con estados unidos en medio de críticas de la oposición la comisión de relaciones exteriores dictaminó una serie de tratados vinculados con la propiedad intelectual que ya cuentan con media sanción del senado. el oficialismo destacó sus beneficios para la inversión y el desarrollo productivo, mientras que legisladores opositores cuestionaron el apuro en… presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">20:09</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/21/diputados-avanzaron-cinco-acuerdos-internacionales-con-estados-unidos-en-medio-de-criticas-de-la-oposicion/" target="_blank" rel="noopener">Diputados: avanzaron cinco acuerdos internacionales con Estados Unidos en medio de críticas de la oposición</a><div class="baj">La Comisión de Relaciones Exteriores dictaminó una serie de tratados vinculados con la propiedad intelectual que ya cuentan con media sanción del Senado. El oficialismo destacó sus beneficios para la inversión y el desarrollo productivo, mientras que legisladores opositores cuestionaron el apuro en…</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Senado" data-tipo="Negociación política" data-medio="Perfil" data-texto="el senado debate el pacto con trump entre las críticas opositoras y el apuro de milei la sesión fue convocada para este martes, luego de las gestiones de diego santilli con los bloques dialoguistas. javier milei busca concretar la ratificación antes de fin de año y que el proyecto llegue a diputados el 29 de diciembre. leer más presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">20:08</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/el-senado-debate-el-pacto-con-trump-entre-las-criticas-opositoras-y-el-apuro-de-milei-aT0R00Q7q6br" target="_blank" rel="noopener">El Senado debate el pacto con Trump entre las críticas opositoras y el apuro de Milei</a><div class="baj">La sesión fue convocada para este martes, luego de las gestiones de Diego Santilli con los bloques dialoguistas. Javier Milei busca concretar la ratificación antes de fin de año y que el proyecto llegue a Diputados el 29 de diciembre. Leer más</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Senado" data-tipo="Negociación política" data-medio="Parlamentario.com" data-texto="fuerza suma advierte que el acuerdo con estados unidos pone en riesgo la soberanía argentina y exige al senado que lo rechace la corriente política presentó un documento de once páginas en el que cuestiona los compromisos comerciales, económicos y estratégicos asumidos por el gobierno de javier milei con washington. la entrada fuerza suma advierte que el acuerdo con estados unidos pone en riesgo la soberanía argentina y… presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">19:59</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/21/fuerza-suma-advierte-que-el-acuerdo-con-estados-unidos-pone-en-riesgo-la-soberania-argentina-y-exige-al-senado-que-lo-rechace/" target="_blank" rel="noopener">Fuerza Suma advierte que el acuerdo con Estados Unidos pone en riesgo la soberanía argentina y exige al Senado que lo rechace</a><div class="baj">La corriente política presentó un documento de once páginas en el que cuestiona los compromisos comerciales, económicos y estratégicos asumidos por el Gobierno de Javier Milei con Washington. La entrada Fuerza Suma advierte que el acuerdo con Estados Unidos pone en riesgo la soberanía argentina y…</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Senado" data-tipo="Negociación política" data-medio="Letra P" data-texto="acuerdo con estados unidos: la ucr define si se aprueba en el senado y en diputados hay fecha para la sanción  presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">19:48</td>
+        <td>Letra P</td>
+        <td><a href="https://www.letrap.com.ar/congreso/acuerdo-estados-unidos-la-ucr-define-si-se-aprueba-el-senado-y-diputados-hay-fecha-la-sancion-n5429181" target="_blank" rel="noopener">Acuerdo con Estados Unidos: la UCR define si se aprueba en el Senado y en Diputados hay fecha para la sanción</a></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Senado" data-tipo="Negociación política" data-medio="Letra P" data-texto="legislatura bonaerense: sin acuerdos, tambalean la sesión de diputados y el endeudamiento de axel kicillof  presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">18:09</td>
+        <td>Letra P</td>
+        <td><a href="https://www.letrap.com.ar/conurbano/legislatura-bonaerense-acuerdos-tambalean-la-sesion-diputados-y-el-endeudamiento-axel-kicillof-n5429170" target="_blank" rel="noopener">Legislatura bonaerense: sin acuerdos, tambalean la sesión de Diputados y el endeudamiento de Axel Kicillof</a></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Senado" data-tipo="Negociación política" data-medio="C5N" data-texto="el pp llegó a un acuerdo con vox para presidir el congreso de diputados y el senado en españa  presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">17:00</td>
+        <td>C5N</td>
+        <td><a href="https://www.c5n.com/mundo/el-pp-llego-un-acuerdo-vox-presidir-el-congreso-diputados-y-el-senado-espana-n257717" target="_blank" rel="noopener">El PP llegó a un acuerdo con Vox para presidir el Congreso de Diputados y el Senado en España</a></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Senado" data-tipo="Negociación política" data-medio="La Nación" data-texto="el gobierno acelera en el senado el acuerdo con estados unidos, pero posterga la ley de malvinas el oficialismo convocó a una sesión para este martes en la que solo se tratará el acuerdo con la administración de trump; gestiones de funcionarios y del embajador lamelas presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">15:51</td>
+        <td>La Nación</td>
+        <td><a href="https://www.lanacion.com.ar/politica/el-gobierno-acelera-en-el-senado-el-acuerdo-con-estados-unidos-pero-posterga-la-ley-de-malvinas-nid21122026/" target="_blank" rel="noopener">El Gobierno acelera en el Senado el acuerdo con Estados Unidos, pero posterga la ley de Malvinas</a><div class="baj">El oficialismo convocó a una sesión para este martes en la que solo se tratará el acuerdo con la administración de Trump; gestiones de funcionarios y del embajador Lamelas</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Senado" data-tipo="Negociación política" data-medio="Perfil" data-texto="“un pacto de vasallaje”: kicillof cuestionó el acuerdo de milei con estados unidos que se vota en el senado el gobernador bonaerense cuestionó la iniciativa que se tratará este martes en el congreso, después de que su discusión, prevista inicialmente para la semana pasada, fuera postergada por falta de apoyos. leer más presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">13:45</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/un-pacto-de-vasallaje-kicillof-cuestiono-el-acuerdo-de-milei-con-estados-unidos-que-se-vota-en-el-senado-aragJ8J0bVLW" target="_blank" rel="noopener">“Un pacto de vasallaje”: Kicillof cuestionó el acuerdo de Milei con Estados Unidos que se vota en el Senado</a><div class="baj">El gobernador bonaerense cuestionó la iniciativa que se tratará este martes en el Congreso, después de que su discusión, prevista inicialmente para la semana pasada, fuera postergada por falta de apoyos. Leer más</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Ambas" data-tipo="Sesión" data-medio="Clarín" data-texto="diputados hoy, en vivo: la votación del presupuesto 2027 y el súper rigi tras la media sanción en el senado con cambios por el acuerdo con las universidades, el gobierno busca aprobar el presupuesto. también confía en convertir en ley el régimen de incentivos para grandes inversiones. comienza a la 14. presupuesto 2027">
+        <td class="tema-col"><b>2</b> · 11 medios<br>Presupuesto 2027</td>
+        <td class="num">08:51</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/politica/diputados-hoy-vivo-votacion-presupuesto-2027-super-rigi_0_OGZrcZIvEO.html" target="_blank" rel="noopener">Diputados hoy, EN VIVO: la votación del Presupuesto 2027 y el Súper RIGI</a><div class="baj">Tras la media sanción en el Senado con cambios por el acuerdo con las universidades, el Gobierno busca aprobar el Presupuesto. También confía en convertir en ley el régimen de incentivos para grandes inversiones. Comienza a la 14.</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Sesión" data-medio="Parlamentario.com" data-texto="diputados busca cerrar el año con la sanción del presupuesto 2027 y una extensa agenda tras la frustrada sesión del senado, la cámara baja se reúne desde las 14 para tratar la ley de leyes, el súper rigi y otras iniciativas económicas. el temario fue ampliado a último momento con nuevos proyectos y tratados internacionales. la entrada diputados busca cerrar el año con la sanción del… presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">12:42</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/22/diputados-busca-cerrar-el-ano-con-la-sancion-del-presupuesto-2027-y-una-extensa-agenda/" target="_blank" rel="noopener">Diputados busca cerrar el año con la sanción del Presupuesto 2027 y una extensa agenda</a><div class="baj">Tras la frustrada sesión del Senado, la Cámara baja se reúne desde las 14 para tratar la ley de leyes, el Súper RIGI y otras iniciativas económicas. El temario fue ampliado a último momento con nuevos proyectos y tratados internacionales. La entrada Diputados busca cerrar el año con la sanción del…</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Sesión" data-medio="El Cronista" data-texto="sin quorum en el senado, diputados debatirá el presupuesto 2027 y el súper rigi la cámara baja sesiona desde las 14. qué proyectos pueden convertirse en ley y cuáles tienen más pasos por delante presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">12:26</td>
+        <td>El Cronista</td>
+        <td><a href="https://www.cronista.com/economia-politica/super-martes-en-el-congreso-diputados-tratara-el-presupuesto-2027-y-super-rigi-y-el-senado-el-acuerdo-con-eeuu/" target="_blank" rel="noopener">Sin quorum en el Senado, Diputados debatirá el Presupuesto 2027 y el Súper RIGI</a><div class="baj">La cámara baja sesiona desde las 14. Qué proyectos pueden convertirse en ley y cuáles tienen más pasos por delante</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Sesión" data-medio="La Nación" data-texto="sesión en el senado y diputados, en vivo: presupuesto 2027, súper rigi y acuerdo con ee.uu. en el día de la cadena nacional de milei el minuto a minuto de las decisiones del jefe de estado, las reacciones de la oposición y las declaraciones de los funcionarios presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">12:19</td>
+        <td>La Nación</td>
+        <td><a href="https://www.lanacion.com.ar/politica/javier-milei-y-sus-medidas-en-vivo-nunca-negamos-que-hay-un-sector-que-no-la-esta-pasando-bien-dijo-nid22122026/" target="_blank" rel="noopener">Sesión en el Senado y Diputados, EN VIVO: presupuesto 2027, súper RIGI y acuerdo con EE.UU. en el día de la cadena nacional de Milei</a><div class="baj">El minuto a minuto de las decisiones del jefe de Estado, las reacciones de la oposición y las declaraciones de los funcionarios</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Sesión" data-medio="El Cronista" data-texto="presupuesto 2027: punto por punto, qué dice el proyecto que podría aprobarse este martes la cámara baja define desde las 14 si acepta los cambios que hizo el senado. qué prevé el texto sobre crecimiento, deuda, salud y asignaciones presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">11:29</td>
+        <td>El Cronista</td>
+        <td><a href="https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/" target="_blank" rel="noopener">Presupuesto 2027: punto por punto, qué dice el proyecto que podría aprobarse este martes</a><div class="baj">La Cámara baja define desde las 14 si acepta los cambios que hizo el Senado. Qué prevé el texto sobre crecimiento, deuda, salud y asignaciones</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Sesión" data-medio="Página/12" data-texto="el gobierno busca avanzar en el congreso con el presupuesto y el pacto bilateral la casa rosada presiona para sancionar el convenio con washington, mientras la cámara baja debate una pauta de gastos marcada por el severo recorte a los distritos del interior y al sistema universitario nacional. presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">10:21</td>
+        <td>Página/12</td>
+        <td><a href="https://www.pagina12.com.ar/2026/12/22/el-gobierno-busca-avanzar-en-el-congreso-con-el-presupuesto-y-el-pacto-bilateral/" target="_blank" rel="noopener">El Gobierno busca avanzar en el Congreso con el Presupuesto y el pacto bilateral</a><div class="baj">La Casa Rosada presiona para sancionar el convenio con Washington, mientras la Cámara baja debate una pauta de gastos marcada por el severo recorte a los distritos del interior y al sistema universitario nacional.</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Sesión" data-medio="C5N" data-texto="sesión especial en diputados: revisan los cambios del senado al presupuesto 2027 y debaten el súper rigi  presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">07:37</td>
+        <td>C5N</td>
+        <td><a href="https://www.c5n.com/politica/camara-diputados-sesion-presupuesto-super-rigi-22-diciembre-2026" target="_blank" rel="noopener">Sesión especial en Diputados: revisan los cambios del Senado al Presupuesto 2027 y debaten el Súper RIGI</a></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Sesión" data-medio="Clarín" data-texto="javier milei, en vivo: a qué hora habla el presidente en cadena nacional tras admitir que 2026 fue &#34;un año muy duro&#34; el mandatario dará esta noche un informe de lo que sucedió este año a nivel económico en la argentina. el gobierno sigue de cerca las sesiones en el congreso por presupuesto 2027, súper rigi y el acuerdo con estados unidos. presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">07:31</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/politica/javier-milei-medidas-vivo-hora-habla-presidente-cadena-nacional-admitir-2026-ano-duro_0_uPrFHyEcGD.html" target="_blank" rel="noopener">Javier Milei, EN VIVO: a qué hora habla el Presidente en cadena nacional tras admitir que 2026 fue &#34;un año muy duro&#34;</a><div class="baj">El mandatario dará esta noche un informe de lo que sucedió este año a nivel económico en la Argentina. El Gobierno sigue de cerca las sesiones en el Congreso por Presupuesto 2027, Súper RIGI y el acuerdo con Estados Unidos.</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Sesión" data-medio="TN" data-texto="diputados debate el presupuesto 2027 y el super-rigi en una sesión clave para el gobierno  presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">05:45</td>
+        <td>TN</td>
+        <td><a href="https://tn.com.ar/politica/2026/12/22/diputados-debate-el-presupuesto-2027-y-el-super-rigi-en-una-sesion-decisiva-para-el-gobierno/" target="_blank" rel="noopener">Diputados debate el Presupuesto 2027 y el super-RIGI en una sesión clave para el Gobierno</a></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Sesión" data-medio="Perfil" data-texto="supermartes en el congreso: el gobierno busca sancionar el presupuesto y apura el acuerdo con ee.uu. la casa rosada forzó que el senado vuelva a sesionar para votar el arti, que el jueves pasado quedó sin los votos. diputados busca sancionar el presupuesto 2027 con el acuerdo que patricia bullrich cerró con los rectores. leer más presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">05:30</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/supermartes-en-el-congreso-el-gobierno-busca-sancionar-el-presupuesto-y-apura-el-acuerdo-con-estados-unidos-aRpT08g0rYLB" target="_blank" rel="noopener">Supermartes en el Congreso: el Gobierno busca sancionar el Presupuesto y apura el acuerdo con EE.UU.</a><div class="baj">La Casa Rosada forzó que el Senado vuelva a sesionar para votar el ARTI, que el jueves pasado quedó sin los votos. Diputados busca sancionar el Presupuesto 2027 con el acuerdo que Patricia Bullrich cerró con los rectores. Leer más</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Sesión" data-medio="Infobae" data-texto="con el gobierno expectante, la cámara de diputados se prepara para aprobar el presupuesto 2027 y el súper rigi el oficialismo confía en que se ratificarán las iniciativas que devolvió el senado y buscará celebrarlo antes de cerrar el tercer año de gestión. el foco en el acuerdo por el financiamiento universitario y los otros proyectos clave para la casa rosada presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">03:32</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/12/22/con-el-gobierno-expectante-la-camara-de-diputados-se-prepara-para-aprobar-el-presupuesto-2027-y-el-super-rigi/" target="_blank" rel="noopener">Con el Gobierno expectante, la Cámara de Diputados se prepara para aprobar el Presupuesto 2027 y el Súper RIGI</a><div class="baj">El oficialismo confía en que se ratificarán las iniciativas que devolvió el Senado y buscará celebrarlo antes de cerrar el tercer año de gestión. El foco en el acuerdo por el financiamiento universitario y los otros proyectos clave para la Casa Rosada</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Sesión" data-medio="Infobae" data-texto="el gobierno apuesta a coronar los acuerdos en el congreso, frente a los datos adversos de la realidad económica en diputados, tratan el presupuesto y el súper rigi. son dos proyectos que fueron modificados para lograr apoyo de socios y aliados. en el senado, el tema es el acuerdo comercial con ee.uu. el oficialismo necesita mostrar juego político frente a una serie de números negativos del indec presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">03:31</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/12/22/el-gobierno-apuesta-a-coronar-los-acuerdos-en-el-congreso-frente-a-los-datos-adversos-de-la-realidad-economica/" target="_blank" rel="noopener">El Gobierno apuesta a coronar los acuerdos en el Congreso, frente a los datos adversos de la realidad económica</a><div class="baj">En Diputados, tratan el Presupuesto y el Súper RIGI. Son dos proyectos que fueron modificados para lograr apoyo de socios y aliados. En el Senado, el tema es el acuerdo comercial con EE.UU. El oficialismo necesita mostrar juego político frente a una serie de números negativos del INDEC</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Sesión" data-medio="Parlamentario.com" data-texto="el congreso cierra el año con una maratón legislativa en ambas cámaras diputados buscará convertir en ley el presupuesto 2027 y el súper rigi, además de avanzar con otros cinco temas. el senado completará el tratamiento de los acuerdos con estados unidos, en medio de cuestionamientos opositores. la entrada el congreso cierra el año con una maratón legislativa en ambas… presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">01:53</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/22/el-congreso-cierra-el-ano-con-una-maraton-legislativa-en-ambas-camaras/" target="_blank" rel="noopener">El Congreso cierra el año con una maratón legislativa en ambas cámaras</a><div class="baj">Diputados buscará convertir en ley el Presupuesto 2027 y el Súper RIGI, además de avanzar con otros cinco temas. El Senado completará el tratamiento de los acuerdos con Estados Unidos, en medio de cuestionamientos opositores. La entrada El Congreso cierra el año con una maratón legislativa en ambas…</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Sesión" data-medio="Letra P" data-texto="presupuesto 2027 y súper-rigi: la libertad avanza ratificó su acuerdo con los aliados y habrá doble sanción  presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">22:11</td>
+        <td>Letra P</td>
+        <td><a href="https://www.letrap.com.ar/congreso/presupuesto-2027-y-super-rigi-la-libertad-avanza-ratifico-su-acuerdo-los-aliados-y-habra-doble-sancion-n5429190" target="_blank" rel="noopener">Presupuesto 2027 y Súper-RIGI: La Libertad Avanza ratificó su acuerdo con los aliados y habrá doble sanción</a></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Sesión" data-medio="TN" data-texto="presupuesto universitario: la uba le pidió a la cámara de diputados que ratifique el acuerdo del senado para evitar el veto de milei  presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">19:36</td>
+        <td>TN</td>
+        <td><a href="https://tn.com.ar/politica/2026/12/21/presupuesto-universitario-la-uba-le-pidio-a-diputados-que-ratifique-el-acuerdo-del-senado-para-evitar-el-veto-de-milei/" target="_blank" rel="noopener">Presupuesto universitario: la UBA le pidió a la Cámara de Diputados que ratifique el acuerdo del Senado para evitar el veto de Milei</a></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Sesión" data-medio="Parlamentario.com" data-texto="se firmaron los cambios del súper rigi e irá al recinto este martes el proyecto que promueve la instalación de los datacenter tuvo el apoyo de los aliados. unión por la patria ratificó su rechazo. se trata en el recinto este martes desde las 14.00. la entrada se firmaron los cambios del súper rigi e irá al recinto este martes se publicó primero en parlamentario . presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">19:19</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/21/se-firmaron-los-cambios-del-super-rigi-e-ira-al-recinto-este-martes/" target="_blank" rel="noopener">Se firmaron los cambios del Súper RIGI e irá al recinto este martes</a><div class="baj">El proyecto que promueve la instalación de los datacenter tuvo el apoyo de los aliados. Unión por la Patria ratificó su rechazo. Se trata en el recinto este martes desde las 14.00. La entrada Se firmaron los cambios del Súper RIGI e irá al recinto este martes se publicó primero en Parlamentario .</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Sesión" data-medio="La Nación" data-texto="el gobierno consiguió los dictámenes y mañana buscará convertir en ley el presupuesto 2027 y el súper rigi el oficialismo avanzó sin cambios con todas las iniciativas que puso a consideración; también despachó cinco tratados internacionales vinculados a la alianza con estados unidos; se debatirán en el recinto este martes presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">19:02</td>
+        <td>La Nación</td>
+        <td><a href="https://www.lanacion.com.ar/politica/el-gobierno-consiguio-los-dictamenes-y-manana-buscara-convertir-en-ley-el-presupuesto-2027-y-el-nid21122026/" target="_blank" rel="noopener">El Gobierno consiguió los dictámenes y mañana buscará convertir en ley el presupuesto 2027 y el Súper RIGI</a><div class="baj">El oficialismo avanzó sin cambios con todas las iniciativas que puso a consideración; también despachó cinco tratados internacionales vinculados a la alianza con Estados Unidos; se debatirán en el recinto este martes</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Sesión" data-medio="A24" data-texto="financiamiento universitario: yacobitti pidió a diputados ratificar el presupuesto 2027 votado en el senado  presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">18:32</td>
+        <td>A24</td>
+        <td><a href="https://www.a24.com/politica/financiamiento-universitario-yacobitti-pidio-diputados-ratificar-el-presupuesto-2027-votado-el-senado-n1628100" target="_blank" rel="noopener">Financiamiento universitario: Yacobitti pidió a Diputados ratificar el Presupuesto 2027 votado en el Senado</a></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Sesión" data-medio="Infobae" data-texto="el rector de la uba pidió que diputados ratifique el presupuesto con el aumento en el financiamiento universitario emiliano yacobitti habló en la previa de la sesión que tendrá lugar este martes en la cámara baja y remarcó que es “casi un 50% más de recursos asignados directamente a las universidades respecto del proyecto original del gobierno” presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">17:15</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/12/21/el-rector-de-la-uba-pidio-que-diputados-ratifique-el-presupuesto-con-el-aumento-en-el-financiamiento-universitario/" target="_blank" rel="noopener">El rector de la UBA pidió que Diputados ratifique el Presupuesto con el aumento en el financiamiento universitario</a><div class="baj">Emiliano Yacobitti habló en la previa de la sesión que tendrá lugar este martes en la Cámara Baja y remarcó que es “casi un 50% más de recursos asignados directamente a las universidades respecto del proyecto original del Gobierno”</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Sesión" data-medio="Parlamentario.com" data-texto="diputados avaló los cambios en las partidas universitarias del presupuesto 2027 el dictamen también aprobó el refuerzo de las partidas al enard para la participación de atletas en los preolímpicos del 2027. unión por la patria adelantó su rechazo. giudici afirmó que la libertad avanza, con milei y bullrich, &#34;ganarán las elecciones en primera vuelta&#34;. la entrada diputados avaló… presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">17:14</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/21/diputados-avalo-los-cambios-en-las-partidas-universitarias-del-presupuesto-2027/" target="_blank" rel="noopener">Diputados avaló los cambios en las partidas universitarias del Presupuesto 2027</a><div class="baj">El dictamen también aprobó el refuerzo de las partidas al ENARD para la participación de atletas en los preolímpicos del 2027. Unión por la Patria adelantó su rechazo. Giudici afirmó que La Libertad Avanza, con Milei y Bullrich, &#34;ganarán las elecciones en primera vuelta&#34;. La entrada Diputados avaló…</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Sesión" data-medio="Infobae" data-texto="diputados: el oficialismo dictaminó el presupuesto 2027 y el súper rigi y se aprobarán mañana las comisiones avanzaron este lunes con los dictámenes de las iniciativas devueltas por el senado. el temario para el martes se completa con ludopatía ii, carbono, acuerdos con los eeuu y cabotaje presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">16:23</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/12/21/diputados-el-oficialismo-dictamino-el-presupuesto-2027-y-el-super-rigi-y-se-aprobaran-manana/" target="_blank" rel="noopener">Diputados: el oficialismo dictaminó el Presupuesto 2027 y el Súper RIGI y se aprobarán mañana</a><div class="baj">Las comisiones avanzaron este lunes con los dictámenes de las iniciativas devueltas por el Senado. El temario para el martes se completa con ludopatía II, carbono, acuerdos con los EEUU y cabotaje</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Sesión" data-medio="Parlamentario.com" data-texto="diputados adelantó la sesión y amplió el temario para el cierre del año legislativo la cámara baja sesionará este martes desde las 14, una hora antes de lo previsto, y sumó cinco tratados internacionales vinculados con la alianza estratégica con estados unidos. más tarde hizo otro agregado. el presupuesto 2027, el súper rigi y otros tres proyectos completan una agenda que el… presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">14:19</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/21/diputados-adelanto-la-sesion-y-amplio-el-temario-para-el-cierre-del-ano-legislativo/" target="_blank" rel="noopener">Diputados adelantó la sesión y amplió el temario para el cierre del año legislativo</a><div class="baj">La Cámara baja sesionará este martes desde las 14, una hora antes de lo previsto, y sumó cinco tratados internacionales vinculados con la alianza estratégica con Estados Unidos. Más tarde hizo otro agregado. El Presupuesto 2027, el Súper RIGI y otros tres proyectos completan una agenda que el…</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Ambas" data-tipo="Sesión" data-medio="Parlamentario.com" data-texto="en la previa de dos sesiones clave, milei reunió a su tropa de legisladores diputados y senadores de la libertad avanza fueron convocados a una cena en la quinta de olivos, organizada por karina milei. la entrada en la previa de dos sesiones clave, milei reunió a su tropa de legisladores se publicó primero en parlamentario . ">
+        <td class="tema-col"><b>3</b> · 5 medios</td>
+        <td class="num">15:36</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/21/en-la-previa-de-dos-sesiones-clave-milei-reunio-a-su-tropa-de-legisladores/" target="_blank" rel="noopener">En la previa de dos sesiones clave, Milei reunió a su tropa de legisladores</a><div class="baj">Diputados y senadores de La Libertad Avanza fueron convocados a una cena en la quinta de Olivos, organizada por Karina Milei. La entrada En la previa de dos sesiones clave, Milei reunió a su tropa de legisladores se publicó primero en Parlamentario .</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Sesión" data-medio="Infobae" data-texto="la trastienda de la cena de milei con los legisladores libertarios en la quinta de olivos: menú austero y una arenga final el presidente reunió a la tropa parlamentaria oficialista en la víspera del “supermartes” que se desarrollará hoy en el congreso. hubo comida al paso, pocas definiciones políticas y un balance positivo del año; su hermana karina cerró el encuentro con unas palabras ">
+        <td class="tema-col"></td>
+        <td class="num">11:36</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/12/22/la-trastienda-de-la-cena-de-milei-con-los-legisladores-libertarios-en-la-quinta-de-olivos-menu-austero-y-una-arenga-final/" target="_blank" rel="noopener">La trastienda de la cena de Milei con los legisladores libertarios en la Quinta de Olivos: menú austero y una arenga final</a><div class="baj">El Presidente reunió a la tropa parlamentaria oficialista en la víspera del “supermartes” que se desarrollará hoy en el Congreso. Hubo comida al paso, pocas definiciones políticas y un balance positivo del año; su hermana Karina cerró el encuentro con unas palabras</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Sesión" data-medio="Letra P" data-texto="javier milei reunió a su tropa del congreso: hubo cánticos por la reelección y bullrich se fue temprano  ">
+        <td class="tema-col"></td>
+        <td class="num">09:53</td>
+        <td>Letra P</td>
+        <td><a href="https://www.letrap.com.ar/politica/javier-milei-reunio-su-tropa-del-congreso-hubo-canticos-la-reeleccion-y-bullrich-se-fue-temprano-n5429194" target="_blank" rel="noopener">Javier Milei reunió a su tropa del Congreso: hubo cánticos por la reelección y Bullrich se fue temprano</a></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Sesión" data-medio="Ámbito" data-texto="javier milei cenó con legisladores de la libertad avanza en olivos el presidente convocó a diputados y senadores del oficialismo antes de las últimas definiciones parlamentarias del año. el martes compartirá un brindis con su gabinete. ">
+        <td class="tema-col"></td>
+        <td class="num">07:18</td>
+        <td>Ámbito</td>
+        <td><a href="https://www.ambito.com/politica/javier-milei-cenara-legisladores-la-libertad-avanza-olivos-n6358391" target="_blank" rel="noopener">Javier Milei cenó con legisladores de La Libertad Avanza en Olivos</a><div class="baj">El Presidente convocó a diputados y senadores del oficialismo antes de las últimas definiciones parlamentarias del año. El martes compartirá un brindis con su Gabinete.</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Sesión" data-medio="La Nación" data-texto="milei reunió a sus legisladores en una cena en la quinta de olivos y este martes hablará por cadena nacional recibió a diputados y senadores junto a karina milei y ambos dieron mensajes; tras la grabación del discurso, brindará con sus ministros y principales colaboradores en la casa rosada ">
+        <td class="tema-col"></td>
+        <td class="num">02:22</td>
+        <td>La Nación</td>
+        <td><a href="https://www.lanacion.com.ar/politica/milei-reune-a-sus-legisladores-en-una-cena-en-la-quinta-de-olivos-y-manana-brindara-con-el-gabinete-nid21122026/" target="_blank" rel="noopener">Milei reunió a sus legisladores en una cena en la quinta de Olivos y este martes hablará por cadena nacional</a><div class="baj">Recibió a diputados y senadores junto a Karina Milei y ambos dieron mensajes; tras la grabación del discurso, brindará con sus ministros y principales colaboradores en la Casa Rosada</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Sesión" data-medio="Infobae" data-texto="milei se reunió con los diputados y senadores de lla: el pedido para buscar la reelección y el brindis de karina el encuentro fue en la quinta de olivos. la convocatoria fue enviada este lunes. algunos de los legisladores todavía estaban en sus provincias y no pudieron llegar, aunque hubo una asistencia amplia en la previa de la última sesión del congreso en la que se van a votar proyectos importantes para la… ">
+        <td class="tema-col"></td>
+        <td class="num">22:40</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/12/21/milei-se-reune-con-los-diputados-y-senadores-de-la-libertad-avanza-antes-de-la-ultima-sesion-del-ano/" target="_blank" rel="noopener">Milei se reunió con los diputados y senadores de LLA: el pedido para buscar la reelección y el brindis de Karina</a><div class="baj">El encuentro fue en la Quinta de Olivos. La convocatoria fue enviada este lunes. Algunos de los legisladores todavía estaban en sus provincias y no pudieron llegar, aunque hubo una asistencia amplia en la previa de la última sesión del Congreso en la que se van a votar proyectos importantes para la…</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Sesión" data-medio="Infobae" data-texto="javier milei reunirá hoy a todos los legisladores en olivos y mañana encabezará un brindis con su gabinete para cerrar el 2026 el presidente invitó a todos los diputados y senadores de su espacio a una cena en la quinta. el martes grabará la cadena nacional con la presencia de todos sus ministros, y luego tendrá con ellos un agasajo de fin de año, aunque en esa ocasión martín menem y patricia bullrich podrían faltar por… ">
+        <td class="tema-col"></td>
+        <td class="num">15:07</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/12/21/despues-de-grabar-la-cadena-nacional-javier-milei-reunira-a-todo-el-gabinete-en-la-casa-rosada/" target="_blank" rel="noopener">Javier Milei reunirá hoy a todos los legisladores en Olivos y mañana encabezará un brindis con su Gabinete para cerrar el 2026</a><div class="baj">El Presidente invitó a todos los diputados y senadores de su espacio a una cena en la Quinta. El martes grabará la cadena nacional con la presencia de todos sus ministros, y luego tendrá con ellos un agasajo de fin de año, aunque en esa ocasión Martín Menem y Patricia Bullrich podrían faltar por…</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Sesión" data-medio="Perfil" data-texto="el gobierno no logró quórum para votar en el senado el cuestionado acuerdo comercial con ee.uu. el oficialismo buscaba sesionar desde las 12 con el arti como único tema. bullrich no consiguió apoyos del pro, los radicales y los bloques provinciales. el peronismo reclama que hay asimetría en las obligaciones. con washington leer más ">
+        <td class="tema-col"><b>4</b> · 5 medios</td>
+        <td class="num">12:16</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/el-gobierno-no-logro-quorum-para-votar-en-el-senado-el-cuestionado-acuerdo-comercial-con-estados-unidos-a5aq02L4yIfS" target="_blank" rel="noopener">El Gobierno no logró quórum para votar en el Senado el cuestionado acuerdo comercial con EE.UU.</a><div class="baj">El oficialismo buscaba sesionar desde las 12 con el ARTI como único tema. Bullrich no consiguió apoyos del PRO, los radicales y los bloques provinciales. El peronismo reclama que hay asimetría en las obligaciones. con Washington Leer más</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="" data-camara="Senado" data-tipo="Sesión" data-medio="C5N" data-texto="el gobierno no consiguió el quorum en el senado y postergó el debate del acuerdo comercial con eeuu  ">
+        <td class="tema-col"></td>
+        <td class="num">12:26</td>
+        <td>C5N</td>
+        <td><a href="https://www.c5n.com/politica/senado-sesion-debate-acuerdo-comercial-estados-unidos-22-diciembre-2026" target="_blank" rel="noopener">El Gobierno no consiguió el quorum en el Senado y postergó el debate del acuerdo comercial con EEUU</a></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="" data-camara="Senado" data-tipo="Sesión" data-medio="elDiarioAR" data-texto="se cayó por falta de quórum la sesión por el acuerdo comercial con eeuu bullrich convocó a los aliados y les admitió que no estaban las 37 voluntades para abrir el recinto. vuelos retrasados y la resistencia de un grupo de radicales y bloques provinciales “mirá yo espero que haya sesión porque si no nos hicieron venir al pedo”, suspiró una senadora radical mientras… ">
+        <td class="tema-col"></td>
+        <td class="num">12:23</td>
+        <td>elDiarioAR</td>
+        <td><a href="https://www.eldiarioar.com/politica/tambalea-sesion-acuerdo-comercial-eeuu_1_13754230.html" target="_blank" rel="noopener">Se cayó por falta de quórum la sesión por el acuerdo comercial con EEUU</a><div class="baj">Bullrich convocó a los aliados y les admitió que no estaban las 37 voluntades para abrir el recinto. Vuelos retrasados y la resistencia de un grupo de radicales y bloques provinciales “Mirá yo espero que haya sesión porque si no nos hicieron venir al pedo”, suspiró una senadora radical mientras…</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="" data-camara="Senado" data-tipo="Sesión" data-medio="Infobae" data-texto="con dudas por el quórum, el senado sesiona para votar el acuerdo comercial con los estados unidos el encuentro está citado para el mediodía. el oficialismo asegura tener el número para avanzar. el kirchnerismo sólo se sentará si libertarios logran iniciar el convite. un par de legisladores deslizó que no participarían y encendieron las alarmas en la casa rosada ">
+        <td class="tema-col"></td>
+        <td class="num">03:32</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/12/22/con-dudas-por-el-quorum-el-senado-sesiona-para-votar-el-acuerdo-comercial-con-los-estados-unidos/" target="_blank" rel="noopener">Con dudas por el quórum, el Senado sesiona para votar el acuerdo comercial con los Estados Unidos</a><div class="baj">El encuentro está citado para el mediodía. El oficialismo asegura tener el número para avanzar. El kirchnerismo sólo se sentará si libertarios logran iniciar el convite. Un par de legisladores deslizó que no participarían y encendieron las alarmas en la Casa Rosada</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="" data-camara="Senado" data-tipo="Sesión" data-medio="Ámbito" data-texto="el senado sesiona para votar el acuerdo comercial con eeuu, pese a advertencias de la oposición se trata del arti, por sus siglas en inglés, que había sido pospuesto en la última sesión que celebró la cámara alta. la oposición enciende las alarmas por la letra chica del texto e intelectuales advierten que es “un tratado de sujeción” y que representa &#34;la sesión total de soberanía&#34;. ¿qué puede… ">
+        <td class="tema-col"></td>
+        <td class="num">14:36</td>
+        <td>Ámbito</td>
+        <td><a href="https://www.ambito.com/politica/el-senado-sesiona-votar-el-acuerdo-comercial-eeuu-pese-advertencias-la-oposicion-n6358213" target="_blank" rel="noopener">El Senado sesiona para votar el acuerdo comercial con EEUU, pese a advertencias de la oposición</a><div class="baj">Se trata del ARTI, por sus siglas en inglés, que había sido pospuesto en la última sesión que celebró la Cámara alta. La oposición enciende las alarmas por la letra chica del texto e intelectuales advierten que es “un tratado de sujeción” y que representa &#34;la sesión total de soberanía&#34;. ¿Qué puede…</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Negociación política" data-medio="Parlamentario.com" data-texto="tolosa paz anunció su candidatura para la gobernación de la provincia de buenos aires y ratificó su apoyo a las paso la diputada nacional cuestionó la gestión de javier milei y sostuvo que “la provincia de buenos aires es la más afectada de las políticas públicas y del industricidio”. así, aseguró que el peronismo “tiene la madurez política para sacar al país delante de este desastre”. la entrada tolosa paz… ">
+        <td class="tema-col"><b>5</b> · 2 medios</td>
+        <td class="num">13:18</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/21/tolosa-paz-anuncio-su-candidatura-para-la-gobernacion-de-la-provincia-de-buenos-aires-y-ratifico-su-apoyo-a-las-paso/" target="_blank" rel="noopener">Tolosa Paz anunció su candidatura para la gobernación de la provincia de Buenos Aires y ratificó su apoyo a las PASO</a><div class="baj">La diputada nacional cuestionó la gestión de Javier Milei y sostuvo que “la provincia de Buenos Aires es la más afectada de las políticas públicas y del industricidio”. Así, aseguró que el peronismo “tiene la madurez política para sacar al país delante de este desastre”. La entrada Tolosa Paz…</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Negociación política" data-medio="La Nación" data-texto="victoria tolosa paz lanzó su candidatura a gobernadora por la provincia de buenos aires la diputada nacional dijo que trabajará para construir su postulación desde peronismo federal; hace una semana, juan grabois también anunció su postulación ">
+        <td class="tema-col"></td>
+        <td class="num">17:30</td>
+        <td>La Nación</td>
+        <td><a href="https://www.lanacion.com.ar/politica/victoria-tolosa-paz-lanzo-su-candidatura-a-gobernadora-por-la-provincia-de-buenos-aires-nid21122026/" target="_blank" rel="noopener">Victoria Tolosa Paz lanzó su candidatura a gobernadora por la provincia de Buenos Aires</a><div class="baj">La diputada nacional dijo que trabajará para construir su postulación desde Peronismo Federal; hace una semana, Juan Grabois también anunció su postulación</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Negociación política" data-medio="Perfil" data-texto="&#34;integración sin subordinación&#34;: la ucr cuestionó el acuerdo con ee.uu. y choca con su senador vischi, que pidió votarlo el cententario partido advirtió que el arti es &#34;desequilibrado&#34; y propuso renegociar cláusulas. el jefe del bloque en la cámara alta impulsó la sesión de hoy, en la que bullrich necesita a esa bancada para el quorum. leer más ">
+        <td class="tema-col"><b>6</b> · 1 medio</td>
+        <td class="num">12:18</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/integracion-sin-subordinacion-la-ucr-cuestiono-el-acuerdo-con-ee.uu.-y-choca-con-su-senador-vischi-que-pidio-votarlo-aowEY4m4hE8X" target="_blank" rel="noopener">&#34;Integración sin subordinación&#34;: la UCR cuestionó el acuerdo con EE.UU. y choca con su senador Vischi, que pidió votarlo</a><div class="baj">El cententario partido advirtió que el ARTI es &#34;desequilibrado&#34; y propuso renegociar cláusulas. El jefe del bloque en la Cámara alta impulsó la sesión de hoy, en la que Bullrich necesita a esa bancada para el quorum. Leer más</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Otro" data-medio="Parlamentario.com" data-texto="desde el pro celebraron la devolución de una propiedad usurpada por más de dos décadas silvia lospennato y laura alonso (vxm) destacaron el plan de recuperación de viviendas impulsado por la gestión de jorge macri. &#34;ley y orden es que tu propiedad se respete&#34;, aseguraron. la entrada desde el pro celebraron la devolución de una propiedad usurpada por más de dos décadas se publicó… ">
+        <td class="tema-col"><b>7</b> · 1 medio</td>
+        <td class="num">11:18</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/22/desde-el-pro-celebraron-la-devolucion-de-una-propiedad-usurpada-por-mas-de-dos-decadas/" target="_blank" rel="noopener">Desde el Pro celebraron la devolución de una propiedad usurpada por más de dos décadas</a><div class="baj">Silvia Lospennato y Laura Alonso (VxM) destacaron el plan de recuperación de viviendas impulsado por la gestión de Jorge Macri. &#34;Ley y orden es que tu propiedad se respete&#34;, aseguraron. La entrada Desde el Pro celebraron la devolución de una propiedad usurpada por más de dos décadas se publicó…</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Otro" data-medio="El Cronista" data-texto="lo indica la ley 27.360: los adultos mayores tienen derecho a un trato preferencial en la justicia, con mayor urgencia si está en riesgo su salud o su vida la normativa reconoce el derecho de las personas mayores a acceder a la justicia en obtener respuestas dentro de un plazo razonable. ley 27.360">
+        <td class="tema-col"><b>8</b> · 1 medio<br>Ley 27.360</td>
+        <td class="num">10:41</td>
+        <td>El Cronista</td>
+        <td><a href="https://www.cronista.com/informacion-gral/lo-indica-la-ley-27360-los-adultos-mayores-tienen-derecho-a-un-trato-preferencial-en-la-justicia-con-mayor-urgencia-si-esta-en-riesgo-su-salud-o-su-vida/" target="_blank" rel="noopener">Lo indica la Ley 27.360: los adultos mayores tienen derecho a un trato preferencial en la Justicia, con mayor urgencia si está en riesgo su salud o su vida</a><div class="baj">La normativa reconoce el derecho de las personas mayores a acceder a la Justicia en obtener respuestas dentro de un plazo razonable.</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Otro" data-medio="Ámbito" data-texto="crece la tensión entre cuba y eeuu: miguel díaz-canel advierte sobre una invasión y el congreso busca limitar a donald trump  ">
+        <td class="tema-col"><b>9</b> · 1 medio</td>
+        <td class="num">09:35</td>
+        <td>Ámbito</td>
+        <td><a href="https://www.ambito.com/mundo/crece-la-tension-cuba-y-eeuu-miguel-diaz-canel-advierte-una-invasion-y-el-congreso-busca-limitar-donald-trump-n6358475" target="_blank" rel="noopener">Crece la tensión entre Cuba y EEUU: Miguel Díaz-Canel advierte sobre una invasión y el Congreso busca limitar a Donald Trump</a></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Negociación política" data-medio="Perfil" data-texto="montero a bornoroni: &#34;sería importante que se haga cargo de las consecuencias que tiene para los cordobeses la motosierra nacional&#34; el candidato a gobernador libertario había calificado a la gestión de llaryora con un &#34;3&#34;. leer más ">
+        <td class="tema-col"><b>10</b> · 1 medio</td>
+        <td class="num">08:40</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/cordoba/montero-a-bornoroni-seria-importante-que-se-haga-cargo-de-las-consecuencias-que-tiene-para-los-cordobeses-la-motosierra-nacional-aXgkd6n6hU4U" target="_blank" rel="noopener">Montero a Bornoroni: &#34;Sería importante que se haga cargo de las consecuencias que tiene para los cordobeses la motosierra nacional&#34;</a><div class="baj">El candidato a gobernador libertario había calificado a la gestión de Llaryora con un &#34;3&#34;. Leer más</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Otro" data-medio="A24" data-texto="sandra pettovello avala la ley 22.929 y jubilados de anses cobrarán un 85% móvil en 2027  ley 22.929">
+        <td class="tema-col"><b>11</b> · 1 medio<br>Ley 22.929</td>
+        <td class="num">07:58</td>
+        <td>A24</td>
+        <td><a href="https://www.a24.com/previsional/sandra-pettovello-avala-la-ley-22929-y-jubilados-anses-cobraran-un-85-movil-2027-n1628226" target="_blank" rel="noopener">Sandra Pettovello avala la Ley 22.929 y jubilados de Anses cobrarán un 85% móvil en 2027</a></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Sesión" data-medio="Infobae" data-texto="los gremios marítimos marchan al congreso en rechazo a la reforma de “cabotaje” que ya tiene media sanción siconara y fempinra encabezan la ofensiva sindical contra un proyecto que habilita buques extranjeros en el transporte entre puertos argentinos. la protesta será a partir de las 14. el proyecto de ley impulsado por el poder ejecutivo ya tiene media sanción en la cámara alta. la alternativa que… ">
+        <td class="tema-col"><b>12</b> · 1 medio</td>
+        <td class="num">03:37</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/12/22/los-gremios-maritimos-marchan-al-congreso-en-rechazo-a-la-reforma-de-cabotaje-que-ya-tiene-media-sancion/" target="_blank" rel="noopener">Los gremios marítimos marchan al Congreso en rechazo a la reforma de “cabotaje” que ya tiene media sanción</a><div class="baj">SICONARA y FeMPINRA encabezan la ofensiva sindical contra un proyecto que habilita buques extranjeros en el transporte entre puertos argentinos. La protesta será a partir de las 14. El proyecto de ley impulsado por el Poder Ejecutivo ya tiene media sanción en la Cámara Alta. La alternativa que…</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Otro" data-medio="Página/12" data-texto="pp y vox sellan el control parlamentario y ponen rumbo a la moncloa  ">
+        <td class="tema-col"><b>13</b> · 1 medio</td>
+        <td class="num">00:13</td>
+        <td>Página/12</td>
+        <td><a href="https://www.pagina12.com.ar/2026/12/21/pp-y-vox-sellan-el-control-parlamentario-y-ponen-rumbo-a-la-moncloa/" target="_blank" rel="noopener">PP y Vox sellan el control parlamentario y ponen rumbo a La Moncloa</a></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Veto / DNU" data-medio="Boletín Oficial" data-texto="dnu 1519/2026: prorrógase plazo. sistema hidroeléctrico los nihuiles dnu 1519/2026">
+        <td class="tema-col"><b>14</b> · 1 medio<br>DNU 1519/2026</td>
+        <td class="num">00:00</td>
+        <td>Boletín Oficial</td>
+        <td><a href="https://www.boletinoficial.gob.ar/detalleAviso/primera/352157/20261222" target="_blank" rel="noopener">DNU 1519/2026: Prorrógase plazo.</a><div class="baj">Sistema Hidroeléctrico Los Nihuiles</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Veto / DNU</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Negociación política" data-medio="Perfil" data-texto="nicolás trotta denunció a tiktok por la circulación de contenido de abuso sexual infantil el escrito presentado se apoyó en un informe español que encontró 1.183 archivos explícitos con 48 millones de vistas en 35 días. el diputado pide nueve medidas, cooperación internacional y rastreo financiero. leer más ">
+        <td class="tema-col"><b>15</b> · 1 medio</td>
+        <td class="num">23:03</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/nicolas-trotta-denuncio-a-tiktok-por-la-circulacion-de-contenido-de-abuso-sexual-infantil-aHJTI4m5VLOD" target="_blank" rel="noopener">Nicolás Trotta denunció a TikTok por la circulación de contenido de abuso sexual infantil</a><div class="baj">El escrito presentado se apoyó en un informe español que encontró 1.183 archivos explícitos con 48 millones de vistas en 35 días. El diputado pide nueve medidas, cooperación internacional y rastreo financiero. Leer más</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Otro" data-medio="Letra P" data-texto="ficha limpia en neuquén: por la probation de levi, la justicia tumbó la lista de diputados de sobisch  ">
+        <td class="tema-col"><b>16</b> · 1 medio</td>
+        <td class="num">22:45</td>
+        <td>Letra P</td>
+        <td><a href="https://www.letrap.com.ar/ficha-limpia-neuquen-la-probation-levi-la-justicia-tumbo-la-lista-diputados-sobisch-n5429175" target="_blank" rel="noopener">Ficha Limpia en Neuquén: por la probation de Levi, la Justicia tumbó la lista de diputados de Sobisch</a></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Otro" data-medio="La Política Online" data-texto="patricia define entre marzo y abril si va de vice o rompe con milei la suspensión de las paso le sacó una herramienta de presión a la senadora, que todavía amenaza con ir por afuera del frente libertario. ">
+        <td class="tema-col"><b>17</b> · 1 medio</td>
+        <td class="num">20:17</td>
+        <td>La Política Online</td>
+        <td><a href="https://www.lapoliticaonline.com/politica/patricia-define-entre-marzo-y-abril-si-va-de-vice-de-milei-o-rompe/" target="_blank" rel="noopener">Patricia define entre marzo y abril si va de vice o rompe con Milei</a><div class="baj">La suspensión de las PASO le sacó una herramienta de presión a la senadora, que todavía amenaza con ir por afuera del frente libertario.</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Otro" data-medio="C5N" data-texto="javier milei deja intacta la ley 27.399 y hay fin de semana largo después de año nuevo por doble feriado  ley 27.399">
+        <td class="tema-col"><b>18</b> · 1 medio<br>Ley 27.399</td>
+        <td class="num">18:55</td>
+        <td>C5N</td>
+        <td><a href="https://www.c5n.com/sociedad/javier-milei-deja-intacta-la-ley-27399-y-hay-fin-semana-largo-despues-ano-nuevo-doble-feriado-n257729" target="_blank" rel="noopener">Javier Milei deja intacta la Ley 27.399 y hay fin de semana largo después de Año Nuevo por doble feriado</a></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Sesión" data-medio="Ámbito" data-texto="el gobierno francés aprobó el presupuesto de 2027 con un fuerte ajuste fiscal de 58.000 millones de euros  ">
+        <td class="tema-col"><b>19</b> · 1 medio</td>
+        <td class="num">16:55</td>
+        <td>Ámbito</td>
+        <td><a href="https://www.ambito.com/economia/el-gobierno-frances-aprobo-el-presupuesto-2027-un-fuerte-ajuste-fiscal-58000-millones-euros-n6358285" target="_blank" rel="noopener">El gobierno francés aprobó el presupuesto de 2027 con un fuerte ajuste fiscal de 58.000 millones de euros</a></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Sesión" data-medio="La Nación" data-texto="nicolás massot dice que el gobierno eliminó las paso para facilitar un triunfo de milei en primera vuelta el diputado, que votó en contra de la reforma electoral, señala que la ley complica los armados opositores y cuestiona la postura del pro y de la ucr ">
+        <td class="tema-col"><b>20</b> · 1 medio</td>
+        <td class="num">16:36</td>
+        <td>La Nación</td>
+        <td><a href="https://www.lanacion.com.ar/politica/nicolas-massot-dice-que-el-gobierno-elimino-las-paso-para-facilitar-un-triunfo-de-milei-en-primera-nid21122026/" target="_blank" rel="noopener">Nicolás Massot dice que el Gobierno eliminó las PASO para facilitar un triunfo de Milei en primera vuelta</a><div class="baj">El diputado, que votó en contra de la reforma electoral, señala que la ley complica los armados opositores y cuestiona la postura del Pro y de la UCR</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Otro" data-medio="Perfil" data-texto="miguel ángel pichetto: “sin las paso milei no sería presidente, la reforma lo va a perjudicar” el diputado cuestionó la reforma electoral impulsada por el gobierno, defendió el sistema de las paso y advirtió sobre un escenario de creciente polarización política de cara a las próximas elecciones presidenciales. además, analizó los desafíos del peronismo para construir una alternativa y… ">
+        <td class="tema-col"><b>21</b> · 1 medio</td>
+        <td class="num">16:31</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/modo-fontevecchia/miguel-angel-pichetto-sin-las-paso-milei-no-seria-presidente-la-reforma-lo-va-a-perjudicar-a4elz9K9xWk4" target="_blank" rel="noopener">Miguel Ángel Pichetto: “Sin las PASO Milei no sería presidente, la reforma lo va a perjudicar”</a><div class="baj">El diputado cuestionó la reforma electoral impulsada por el Gobierno, defendió el sistema de las PASO y advirtió sobre un escenario de creciente polarización política de cara a las próximas elecciones presidenciales. Además, analizó los desafíos del peronismo para construir una alternativa y…</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Negociación política" data-medio="Perfil" data-texto="maxi ferraro: “no me voy a comer el chantaje de que para no volver al pasado hay que convalidar este presente” el diputado nacional cuestionó la reforma electoral impulsada por el gobierno, denunció un intento de modificar las reglas en beneficio de la reelección de javier milei y advirtió sobre el oportunismo político de antiguos aliados que, según sostuvo, resignan sus principios por un lugar en las… ">
+        <td class="tema-col"><b>22</b> · 1 medio</td>
+        <td class="num">15:26</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/modo-fontevecchia/maxi-ferraro-no-me-voy-a-comer-el-chantaje-de-que-para-no-volver-al-pasado-hay-que-convalidar-este-presente-aPNWf1Y0pGjX" target="_blank" rel="noopener">Maxi Ferraro: “No me voy a comer el chantaje de que para no volver al pasado hay que convalidar este presente”</a><div class="baj">El diputado nacional cuestionó la reforma electoral impulsada por el Gobierno, denunció un intento de modificar las reglas en beneficio de la reelección de Javier Milei y advirtió sobre el oportunismo político de antiguos aliados que, según sostuvo, resignan sus principios por un lugar en las…</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Proyecto" data-medio="Parlamentario.com" data-texto="la legislatura posterga el tratamiento del proyecto de ley sobre financiamiento 2027 la legislatura bonaerense no tendrá esta semana sesiones en espejo para avanzar con el tratamiento parcial de la ley de financiamiento 2027. la entrada la legislatura posterga el tratamiento del proyecto de ley sobre financiamiento 2027 se publicó primero en parlamentario . ">
+        <td class="tema-col"><b>23</b> · 1 medio</td>
+        <td class="num">15:12</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/21/la-legislatura-posterga-el-tratamiento-del-proyecto-de-ley-sobre-financiamiento-2027/" target="_blank" rel="noopener">La Legislatura posterga el tratamiento del proyecto de ley sobre Financiamiento 2027</a><div class="baj">La Legislatura bonaerense no tendrá esta semana sesiones en espejo para avanzar con el tratamiento parcial de la Ley de Financiamiento 2027. La entrada La Legislatura posterga el tratamiento del proyecto de ley sobre Financiamiento 2027 se publicó primero en Parlamentario .</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Otro" data-medio="Perfil" data-texto="victoria villarruel cruzó a lilia lemoine: &#34;mentirosa y demandada&#34; la vicepresidenta celebró que su asesor mario “pato” russo lleve a la justicia a la diputada libertaria por sus dichos sobre un acto en gerli en 2022. leer más ">
+        <td class="tema-col"><b>24</b> · 1 medio</td>
+        <td class="num">14:45</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/victoria-villarruel-atendio-a-lilia-lemoine-mentirosa-y-demandada-aOfJP7r38W4n" target="_blank" rel="noopener">Victoria Villarruel cruzó a Lilia Lemoine: &#34;Mentirosa y demandada&#34;</a><div class="baj">La vicepresidenta celebró que su asesor Mario “Pato” Russo lleve a la Justicia a la diputada libertaria por sus dichos sobre un acto en Gerli en 2022. Leer más</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Ambas" data-tipo="Otro" data-medio="La Política Online" data-texto="karina quiere acordar con nacho torres en chubut y bajar la candidatura de treffinger el diputado no quiere bajarse de la pelea y amenaza con competir por fuera de la libertad avanza. lo tientan con una banca en el senado. ">
+        <td class="tema-col"><b>25</b> · 1 medio</td>
+        <td class="num">14:21</td>
+        <td>La Política Online</td>
+        <td><a href="https://www.lapoliticaonline.com/politica/karina-quiere-acordar-con-nacho-torres-en-chubut-y-bajar-la-candidatura-de-treffinger/" target="_blank" rel="noopener">Karina quiere acordar con Nacho Torres en Chubut y bajar la candidatura de Treffinger</a><div class="baj">El diputado no quiere bajarse de la pelea y amenaza con competir por fuera de La Libertad Avanza. Lo tientan con una banca en el Senado.</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Otro" data-medio="Perfil" data-texto="luis juez: &#34;el gobierno tiene todo el derecho a definir su candidato en córdoba&#34; el senador nacional respaldó la decisión de javier milei de impulsar a gabriel bornoroni como candidato en córdoba, aunque aclaró que la definición deberá discutirse dentro de la alianza opositora. &#34;lo importante es que construyamos una alternativa sólida&#34;, sostuvo. leer más ">
+        <td class="tema-col"><b>26</b> · 1 medio</td>
+        <td class="num">14:12</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/modo-fontevecchia/luis-juez-el-gobierno-tiene-todo-el-derecho-a-definir-su-candidato-en-cordoba-aDVV30c7tWkK" target="_blank" rel="noopener">Luis Juez: &#34;El Gobierno tiene todo el derecho a definir su candidato en Córdoba&#34;</a><div class="baj">El senador nacional respaldó la decisión de Javier Milei de impulsar a Gabriel Bornoroni como candidato en Córdoba, aunque aclaró que la definición deberá discutirse dentro de la alianza opositora. &#34;Lo importante es que construyamos una alternativa sólida&#34;, sostuvo. Leer más</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Negociación política" data-medio="Perfil" data-texto="castagneto sobre el peronismo: &#34;si no hay acuerdo, tendríamos que ir a una interna abierta&#34; &#34;no nos tenemos que amontonar. lo que tenemos que tener es un proyecto y tener la convicción firme de que eso lo podemos llevar adelante&#34;, sostuvo el diputado. leer más ">
+        <td class="tema-col"><b>27</b> · 1 medio</td>
+        <td class="num">13:48</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/nea/castagneto-sobre-el-peronismo-si-no-hay-acuerdo-tendriamos-que-ir-a-una-interna-abierta-abWaS8i5QjeH" target="_blank" rel="noopener">Castagneto sobre el peronismo: &#34;Si no hay acuerdo, tendríamos que ir a una interna abierta&#34;</a><div class="baj">&#34;No nos tenemos que amontonar. Lo que tenemos que tener es un proyecto y tener la convicción firme de que eso lo podemos llevar adelante&#34;, sostuvo el diputado. Leer más</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Negociación política" data-medio="Perfil" data-texto="juliana di tullio criticó el acuerdo con ee.uu.: &#34;en vez del virrey cisneros vamos a tener al virrey lamelas&#34; la senadora nacional bonaerense advirtió que el acuerdo con estados unidos que debate el senado implica una pérdida de soberanía y un vínculo de &#34;sujeción&#34;, denunció presiones de la embajada estadounidense sobre legisladores radicales y adelantó que, de aprobarse, la oposición lo impugnará en la… ">
+        <td class="tema-col"><b>28</b> · 1 medio</td>
+        <td class="num">13:42</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/modo-fontevecchia/juliana-di-tullio-critico-el-acuerdo-con-ee.uu-en-vez-del-virrey-cisneros-vamos-a-tener-al-virrey-lamelas-au3U52s7lgQj" target="_blank" rel="noopener">Juliana Di Tullio criticó el acuerdo con EE.UU.: &#34;En vez del virrey Cisneros vamos a tener al virrey Lamelas&#34;</a><div class="baj">La senadora nacional bonaerense advirtió que el acuerdo con Estados Unidos que debate el Senado implica una pérdida de soberanía y un vínculo de &#34;sujeción&#34;, denunció presiones de la embajada estadounidense sobre legisladores radicales y adelantó que, de aprobarse, la oposición lo impugnará en la…</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Negociación política" data-medio="Parlamentario.com" data-texto="nuevos departamentos judiciales: debaten una reforma del mapa judicial distintos proyectos de ley que conforman &#34;una reforma general&#34; impulsados por legisladores del oficialismo y la oposición proponen crear nuevos departamentos judiciales, modificar jurisdicciones y unificar estructuras existentes. la entrada nuevos departamentos judiciales: debaten una reforma del… ">
+        <td class="tema-col"><b>29</b> · 1 medio</td>
+        <td class="num">13:17</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/21/nuevos-departamentos-judiciales-debaten-una-reforma-del-mapa-judicial/" target="_blank" rel="noopener">Nuevos Departamentos Judiciales: debaten una reforma del mapa judicial</a><div class="baj">Distintos proyectos de ley que conforman &#34;una reforma general&#34; impulsados por legisladores del oficialismo y la oposición proponen crear nuevos departamentos judiciales, modificar jurisdicciones y unificar estructuras existentes. La entrada Nuevos Departamentos Judiciales: debaten una reforma del…</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Proyecto" data-medio="Perfil" data-texto="monzó afirmó que suspender las paso fue “un tiro en los pies” el expresidente de diputados proyectó un armado con gobernadores e intendentes lejos de milei y del pj, y advirtió que el balotaje ya es un hecho. leer más ">
+        <td class="tema-col"><b>30</b> · 1 medio</td>
+        <td class="num">13:05</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/nea/monzo-afirmo-que-suspender-las-paso-fue-un-tiro-en-los-pies-auRHa9I2PiqH" target="_blank" rel="noopener">Monzó afirmó que suspender las PASO fue “un tiro en los pies”</a><div class="baj">El expresidente de Diputados proyectó un armado con gobernadores e intendentes lejos de Milei y del PJ, y advirtió que el balotaje ya es un hecho. Leer más</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Proyecto</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+
+<footer id="fuentes">
+  <div class="panel">
+    <b>Fuentes.</b> Corrida del 2026-12-22 a las 12:45 hs (hora argentina) ·
+    <span class="estado-ok">19 respondieron bien</span> · <span class="estado-mal">2 no respondieron</span>.
+    <ul>
+<li><span class="estado-mal">✕</span> <b>Diputados (agenda)</b>: https://www.hcdn.gob.ar/comisiones/agenda/: HTTPStatusError: Client error &#39;403 Forbidden&#39; for url &#39;https://www.hcdn.gob.ar/comisiones/agenda/&#39;
+For more information check:...</li><li><span class="estado-mal">✕</span> <b>Diputados (prensa)</b>: https://www.hcdn.gob.ar/prensa/: HTTPStatusError: Client error &#39;403 Forbidden&#39; for url &#39;https://www.hcdn.gob.ar/prensa/&#39;
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403</li>    </ul>
+<div class="meta" style="margin-top:6px">X/Twitter: no se consultó (desactivado en cuentas_x.yaml).</div>  </div>
+</footer>
+</div>
+<div id="tip" role="tooltip"></div>
+
+<script>
+(function () {
+  // Tooltip para barras y columnas
+  var tip = document.getElementById('tip');
+  document.addEventListener('mousemove', function (ev) {
+    var el = ev.target.closest('[data-tip]');
+    if (!el) { tip.style.opacity = 0; return; }
+    tip.textContent = el.getAttribute('data-tip');
+    var x = Math.min(ev.clientX + 12, window.innerWidth - tip.offsetWidth - 8);
+    tip.style.left = x + 'px';
+    tip.style.top = (ev.clientY + 14) + 'px';
+    tip.style.opacity = 1;
+  });
+
+  // Filtros de la tabla
+  var filas = Array.prototype.slice.call(document.querySelectorAll('#tabla tbody tr'));
+  var campos = { camara: document.getElementById('f-camara'), tipo: document.getElementById('f-tipo'),
+                 medio: document.getElementById('f-medio') };
+  var texto = document.getElementById('f-texto');
+  var cuenta = document.getElementById('cuenta');
+  function quitarTildes(s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+  function aplicar() {
+    var q = quitarTildes(texto.value.trim().toLowerCase());
+    var visibles = 0;
+    filas.forEach(function (tr) {
+      var ok = Object.keys(campos).every(function (k) { return !campos[k].value || tr.dataset[k] === campos[k].value; });
+      if (ok && q) ok = quitarTildes(tr.dataset.texto).indexOf(q) !== -1;
+      tr.hidden = !ok;
+      if (ok) visibles++;
+    });
+    cuenta.textContent = 'Mostrando ' + visibles + ' de ' + filas.length + ' notas';
+  }
+  Object.keys(campos).forEach(function (k) { campos[k].addEventListener('change', aplicar); });
+  texto.addEventListener('input', aplicar);
+  aplicar();
+})();
+</script>
+</body>
+</html>
