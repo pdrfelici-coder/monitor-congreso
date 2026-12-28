@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Congreso · 2026-12-28</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e; --muted: #6d6b65;
+  --grid: #e1e0d9; --axis: #c3c2b7; --ring: rgba(11,11,11,.10); --wash: #f0efec;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --deemph: #aeaca4;
+  --link: #1c5cab; --good: #006300; --critical: #d03b3b; --warning-ink: #8a5a00;
+  --sesion-bg: #eef4fc;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --ink: #ffffff; --ink-2: #c3c2b7; --muted: #9a988f;
+    --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,.10); --wash: #262624;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --deemph: #4a4945;
+    --link: #86b6ef; --good: #0ca30c; --critical: #e66767; --warning-ink: #fab219;
+    --sesion-bg: #17263a;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d; --surface: #1a1a19; --ink: #ffffff; --ink-2: #c3c2b7; --muted: #9a988f;
+  --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,.10); --wash: #262624;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --deemph: #4a4945;
+  --link: #86b6ef; --good: #0ca30c; --critical: #e66767; --warning-ink: #fab219;
+  --sesion-bg: #17263a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 24px 16px 48px; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; margin-bottom: 20px; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+h1 { font-size: 26px; margin: 2px 0 0; font-weight: 650; }
+h2 { font-size: 13px; font-weight: 650; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); margin: 32px 0 12px; }
+.meta { color: var(--ink-2); font-size: 13px; }
+.panel { background: var(--surface); border-radius: 12px; box-shadow: 0 0 0 1px var(--ring); }
+
+/* KPIs */
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.kpi { padding: 14px 16px; }
+.kpi .lbl { font-size: 13px; color: var(--ink-2); }
+.kpi .val { font-size: 34px; font-weight: 650; line-height: 1.15; margin-top: 2px; }
+.kpi .sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.kpi .sub.up { color: var(--good); }
+.kpi.alerta .val { color: var(--critical); }
+.icono { display: inline-block; width: 1em; text-align: center; }
+
+/* Tarjetas top */
+.top { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+.card { padding: 14px 16px 12px; display: flex; flex-direction: column; gap: 8px; }
+.card.primero { grid-column: 1 / -1; }
+.card-head { display: flex; align-items: center; gap: 10px; }
+.puesto { width: 26px; height: 26px; border-radius: 50%; background: var(--wash); display: grid; place-items: center;
+  font-weight: 650; font-size: 13px; color: var(--ink-2); flex: none; }
+.cobertura { font-size: 13px; color: var(--ink-2); display: flex; align-items: center; gap: 8px; }
+.cobertura b { font-size: 20px; color: var(--ink); font-weight: 650; }
+.pips { display: inline-flex; gap: 2px; }
+.pips i { width: 8px; height: 8px; border-radius: 2px; background: var(--s1); display: block; }
+.card h3 { margin: 0; font-size: 17px; line-height: 1.3; font-weight: 600; }
+.card.primero h3 { font-size: 21px; }
+.card h3 a { color: var(--ink); }
+.card p.bajada { margin: 0; color: var(--ink-2); font-size: 14px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--wash); color: var(--ink-2);
+  display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.chip.proyecto { box-shadow: inset 0 0 0 1px var(--axis); background: transparent; color: var(--ink); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex: none; display: inline-block; }
+.dot.c1 { background: var(--s1); } .dot.c2 { background: var(--s2); } .dot.c3 { background: var(--s3); }
+.medios { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; margin-top: auto;
+  padding-top: 8px; border-top: 1px solid var(--grid); }
+
+/* Agenda */
+.agenda { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+.dia { padding: 12px 14px; }
+.dia h4 { margin: 0 0 8px; font-size: 14px; font-weight: 650; display: flex; gap: 8px; align-items: center; }
+.hoy-tag { font-size: 11px; font-weight: 650; text-transform: uppercase; letter-spacing: .05em; background: var(--s1); color: #fff;
+  padding: 1px 6px; border-radius: 4px; }
+.ev { display: grid; grid-template-columns: 44px 1fr; gap: 2px 8px; padding: 6px 0; border-top: 1px solid var(--grid); font-size: 13.5px; }
+.ev:first-of-type { border-top: 0; }
+.ev .hora { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.ev .tit { font-weight: 550; display: flex; gap: 6px; align-items: baseline; }
+.ev .tit .dot { transform: translateY(-1px); }
+.ev .det { grid-column: 2; color: var(--ink-2); font-size: 12.5px; }
+.ev.sesion { background: var(--sesion-bg); margin: 0 -8px; padding: 8px; border-radius: 8px; border-top: 0; }
+.ev.sesion .tit { font-weight: 700; }
+.ev.suspendida .tit span.t { text-decoration: line-through; color: var(--muted); }
+.tag { font-size: 11px; font-weight: 650; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2); }
+.tag.warn { color: var(--warning-ink); }
+details summary { cursor: pointer; color: var(--muted); font-size: 12px; list-style: none; }
+details summary::-webkit-details-marker { display: none; }
+details[open] summary { margin-bottom: 2px; }
+.vacio { color: var(--muted); font-size: 13.5px; padding: 12px 14px; }
+
+/* Gráficos */
+.graficos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.graf { padding: 14px 16px 16px; }
+.graf.ancho { grid-column: 1 / -1; }
+.graf h3 { margin: 0; font-size: 15px; font-weight: 600; }
+.graf .nota { font-size: 12.5px; color: var(--muted); margin: 2px 0 12px; }
+.leyenda { display: flex; gap: 14px; font-size: 12.5px; color: var(--ink-2); margin: -4px 0 10px; }
+.leyenda span { display: inline-flex; align-items: center; gap: 6px; }
+.key-bar { width: 14px; height: 8px; border-radius: 2px; background: var(--s1); }
+.key-tick { width: 2px; height: 14px; background: var(--ink); }
+.barras { display: grid; grid-template-columns: minmax(90px, 34%) 1fr; gap: 4px 10px; align-items: center; }
+.barras .lbl { font-size: 13px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.track { position: relative; height: 22px; display: flex; align-items: center; border-left: 1px solid var(--axis); }
+.bar { height: 16px; background: var(--s1); border-radius: 0 4px 4px 0; min-width: 2px; }
+.track .v { font-size: 12.5px; color: var(--ink-2); margin-left: 6px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tick { position: absolute; top: 1px; bottom: 1px; width: 2px; background: var(--ink); border-radius: 1px;
+  box-shadow: 0 0 0 2px var(--surface); }
+.columnas { display: flex; align-items: flex-end; gap: 2px; height: 150px; border-bottom: 1px solid var(--axis); padding: 18px 0 0; }
+.col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; position: relative; }
+.col .c { width: 100%; max-width: 24px; background: var(--deemph); border-radius: 4px 4px 0 0; min-height: 2px; }
+.col.hoy .c { background: var(--s1); }
+.col .cap { font-size: 12.5px; font-weight: 650; margin-bottom: 4px; }
+.col.sin-datos .c { background: transparent; box-shadow: inset 0 0 0 1px var(--grid); height: 100%; border-radius: 4px 4px 0 0; }
+.ejes { display: flex; gap: 2px; margin-top: 6px; }
+.ejes span { flex: 1; text-align: center; font-size: 11.5px; color: var(--muted); }
+.ejes span.hoy { color: var(--ink); font-weight: 650; }
+[data-tip] { cursor: default; }
+#tip { position: fixed; pointer-events: none; z-index: 10; background: var(--ink); color: var(--surface); font-size: 12.5px;
+  padding: 6px 9px; border-radius: 6px; max-width: 320px; opacity: 0; transition: opacity .08s; }
+
+/* Tabla */
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--grid); }
+.filtros select, .filtros input { font: inherit; font-size: 13.5px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--axis);
+  background: var(--surface); color: var(--ink); }
+.filtros input { flex: 1; min-width: 160px; }
+.filtros .cuenta { font-size: 12.5px; color: var(--muted); margin-left: auto; }
+.tabla-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th { text-align: left; font-size: 12px; font-weight: 600; color: var(--muted); padding: 8px 10px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+td { padding: 8px 10px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+td.num { font-variant-numeric: tabular-nums; color: var(--ink-2); white-space: nowrap; }
+td .baj { color: var(--ink-2); font-size: 12.5px; margin-top: 2px; }
+tr.inicio-tema td { border-top: 2px solid var(--axis); }
+td.tema-col { color: var(--ink-2); font-size: 12.5px; min-width: 150px; }
+tr[hidden] { display: none; }
+
+/* X y pie */
+.tuits { padding: 4px 14px; }
+.tuit { padding: 8px 0; border-top: 1px solid var(--grid); font-size: 13.5px; }
+.tuit:first-child { border-top: 0; }
+footer { margin-top: 32px; font-size: 13px; color: var(--ink-2); }
+footer .panel { padding: 12px 14px; }
+footer ul { margin: 6px 0 0; padding-left: 18px; }
+footer li { margin: 2px 0; overflow-wrap: anywhere; }
+.estado-ok { color: var(--good); font-weight: 600; }
+.estado-mal { color: var(--critical); font-weight: 600; }
+
+@media (max-width: 760px) {
+  .kpis { grid-template-columns: 1fr 1fr; }
+  .graficos { grid-template-columns: 1fr; }
+  .top, .agenda { grid-template-columns: 1fr; }
+  h1 { font-size: 22px; }
+  .kpi .val { font-size: 28px; }
+}
+@media print {
+  .filtros, #tip { display: none; }
+  body { background: #fff; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div>
+    <div class="eyebrow">Monitor del Congreso</div>
+    <h1>Lunes 28 de diciembre de 2026</h1>
+  </div>
+  <div class="meta"><a href="archivo.html">Días anteriores</a> · Corrida 15:52 hs · 19/21 fuentes respondieron · <a href="#fuentes">2 caídas</a></div>
+</header>
+
+<section class="kpis" aria-label="Resumen">
+  <div class="panel kpi">
+    <div class="lbl">Notas sobre el Congreso</div>
+    <div class="val">35</div>
+      <div class="sub ">▼ -39% vs. promedio de 7 días (58)</div>
+  </div>
+  <div class="panel kpi"><div class="lbl">Temas</div><div class="val">25</div>
+    <div class="sub">4 cubiertos por 2+ medios</div></div>
+  <div class="panel kpi"><div class="lbl">Medios con cobertura</div><div class="val">10</div>
+    <div class="sub">incluye fuentes oficiales</div></div>
+  <div class="panel kpi alerta"><div class="lbl">Fuentes caídas</div>
+    <div class="val"><span class="icono" aria-hidden="true">!</span>2</div>
+    <div class="sub"><a href="#fuentes">ver cuáles</a></div></div>
+</section>
+
+<h2>Lo más cubierto</h2>
+<section class="top">
+  <article class="panel card primero">
+    <div class="card-head">
+      <span class="puesto">1</span>
+      <span class="cobertura"><b>4</b> medios
+        <span class="pips" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+</span>
+    </div>
+    <h3><a href="https://www.ambito.com/politica/libra-diputados-ampliaron-pedido-juicio-politico-contra-javier-milei-y-lo-denunciaron-la-oa-n6360333" target="_blank" rel="noopener">$LIBRA: diputados ampliaron pedido de juicio político contra Javier Milei y lo denunciaron ante la OA</a></h3>
+<p class="bajada">Tras las declaraciones del Presidente en una entrevista con Pedro Rosemblat, ampliaron el pedido de juicio político y denunciaron ante la PIA presuntas contradicciones con la versión que el Gobierno había presentado ante el Congreso.</p>    <div class="chips">
+      <span class="chip"><span class="dot c1"></span>Diputados</span>
+      <span class="chip">Negociación política</span>
+    </div>
+    <div class="medios">
+<a href="https://www.ambito.com/politica/libra-diputados-ampliaron-pedido-juicio-politico-contra-javier-milei-y-lo-denunciaron-la-oa-n6360333" target="_blank" rel="noopener" title="$LIBRA: diputados ampliaron pedido de juicio político contra Javier Milei y lo denunciaron ante la OA">Ámbito ↗</a><a href="https://www.parlamentario.com/2026/12/28/ferraro-denuncio-ante-la-fiscalia-anticorrupcion-a-javier-milei-por-el-caso-libra-porque-se-auto-incrimino-y-se-contradijo/" target="_blank" rel="noopener" title="Ferraro denunció a Javier Milei ante la Fiscalía Anticorrupción por el caso $LIBRA porque “se auto incriminó y se contradijo”">Parlamentario.com ↗</a><a href="https://www.lanacion.com.ar/politica/piden-el-juicio-politico-del-juez-federal-de-campana-por-el-manejo-del-caso-afa-nid28122026/" target="_blank" rel="noopener" title="Piden el juicio político del juez federal de Campana por el manejo del caso AFA">La Nación ↗</a><a href="https://tn.com.ar/politica/2026/12/28/causa-afa-pidieron-el-juicio-politico-del-juez-gonzalez-charvay-por-presuntas-irregularidades-en-la-investigacion/" target="_blank" rel="noopener" title="Causa AFA: pidieron el juicio político del juez cercano a Chiqui Tapia por presuntas irregularidades en la investigación">TN ↗</a>    </div>
+  </article>
+  <article class="panel card ">
+    <div class="card-head">
+      <span class="puesto">2</span>
+      <span class="cobertura"><b>4</b> medios
+        <span class="pips" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+</span>
+    </div>
+    <h3><a href="https://www.perfil.com/politica/recalde-propuso-que-el-subte-sea-gratis-en-la-ciudad-y-jorge-macri-lo-cruzo-ya-no-venden-espejitos-de-colores-a-nadie-aPNMK7p7K4Wp" target="_blank" rel="noopener">Recalde propuso que el subte sea gratis en la Ciudad y Jorge Macri lo cruzó: “Ya no venden espejitos de colores a nadie”</a></h3>
+<p class="bajada">El senador de La Cámpora adelantó que trabaja en un proyecto financiado por el Gobierno porteño; el jefe de Gobierno replicó en redes que “nada es gratis” y acusó al kirchnerismo por la inseguridad en otros distritos. Leer más</p>    <div class="chips">
+      <span class="chip"><span class="dot c2"></span>Senado</span>
+      <span class="chip">Proyecto</span>
+    </div>
+    <div class="medios">
+<a href="https://www.perfil.com/politica/recalde-propuso-que-el-subte-sea-gratis-en-la-ciudad-y-jorge-macri-lo-cruzo-ya-no-venden-espejitos-de-colores-a-nadie-aPNMK7p7K4Wp" target="_blank" rel="noopener" title="Recalde propuso que el subte sea gratis en la Ciudad y Jorge Macri lo cruzó: “Ya no venden espejitos de colores a nadie”">Perfil ↗</a><a href="https://www.parlamentario.com/2026/12/28/macri-cruzo-a-recalde-por-su-propuesta-para-que-el-subte-sea-gratis/" target="_blank" rel="noopener" title="Macri cruzó a Recalde por su propuesta para que el subte sea gratis">Parlamentario.com ↗</a><a href="https://www.lanacion.com.ar/politica/mariano-recalde-propuso-que-el-subte-de-la-ciudad-de-buenos-aires-sea-gratis-nid27122026/" target="_blank" rel="noopener" title="Mariano Recalde propuso que el subte de la ciudad de Buenos Aires sea gratis">La Nación ↗</a><a href="https://www.clarin.com/politica/senador-kirchnerista-quiere-subte-gratis-ciudad-jorge-macri-salio-cruzarlo-venden-espejitos-colores-nadie_0_pmw1T2f0TI.html" target="_blank" rel="noopener" title="Un senador kirchnerista quiere que el subte sea gratis en la Ciudad y Jorge Macri salió a cruzarlo: &#34;Ya no venden espejitos de colores a nadie&#34;">Clarín ↗</a>    </div>
+  </article>
+  <article class="panel card ">
+    <div class="card-head">
+      <span class="puesto">3</span>
+      <span class="cobertura"><b>2</b> medios
+        <span class="pips" aria-hidden="true"><i></i><i></i></span>
+· 3 notas</span>
+    </div>
+    <h3><a href="https://www.clarin.com/politica/acuerdo-estados-unidos-ley-malvinas-proyectos-claves-gobierno-quedaron-pendientes-congreso_0_iQqI5ggsCC.html" target="_blank" rel="noopener">Del acuerdo con Estados Unidos a la Ley Malvinas: los proyectos claves del Gobierno que quedaron pendientes en el Congreso</a></h3>
+    <div class="chips">
+      <span class="chip"><span class="dot "></span>Sin determinar</span>
+      <span class="chip">Proyecto</span>
+    </div>
+    <div class="medios">
+<a href="https://www.clarin.com/politica/acuerdo-estados-unidos-ley-malvinas-proyectos-claves-gobierno-quedaron-pendientes-congreso_0_iQqI5ggsCC.html" target="_blank" rel="noopener" title="Del acuerdo con Estados Unidos a la Ley Malvinas: los proyectos claves del Gobierno que quedaron pendientes en el Congreso">Clarín ↗</a><a href="https://www.lanacion.com.ar/politica/tregua-en-el-congreso-los-cinco-temas-que-quedaron-pendientes-y-podrian-volver-a-discutirse-en-nid28122026/" target="_blank" rel="noopener" title="Tregua en el Congreso: los cinco temas que quedaron pendientes y el Gobierno intentará volver a discutir en febrero">La Nación ↗</a><a href="https://www.clarin.com/politica/fuerte-polemica-proyecto-ley-restringe-acceso-informacion-publica-mendoza_0_GpKXtwU7eF.html" target="_blank" rel="noopener" title="Fuerte polémica por un proyecto de ley que restringe el acceso a la información pública en Mendoza">Clarín ↗</a>    </div>
+  </article>
+  <article class="panel card ">
+    <div class="card-head">
+      <span class="puesto">4</span>
+      <span class="cobertura"><b>2</b> medios
+        <span class="pips" aria-hidden="true"><i></i><i></i></span>
+· 3 notas</span>
+    </div>
+    <h3><a href="https://www.parlamentario.com/2026/12/28/la-oposicion-repudio-el-ataque-de-ee-uu-contra-cuba-y-critico-el-alineamiento-de-milei-con-trump/" target="_blank" rel="noopener">La oposición repudió el ataque de EE.UU. contra Cuba y criticó el alineamiento de Milei con Trump</a></h3>
+<p class="bajada">Legisladores de distintos bloques salieron a cuestionar la acción realizada por Estados Unidos contra instalaciones militares en La Habana. Por su parte, una diputada libertaria aseguró que &#34;apoyar la liberación de Cuba&#34; es &#34;una obligación moral&#34;. La entrada La oposición repudió el ataque de EE.UU…</p>    <div class="chips">
+      <span class="chip"><span class="dot c1"></span>Diputados</span>
+      <span class="chip">Negociación política</span>
+    </div>
+    <div class="medios">
+<a href="https://www.parlamentario.com/2026/12/28/la-oposicion-repudio-el-ataque-de-ee-uu-contra-cuba-y-critico-el-alineamiento-de-milei-con-trump/" target="_blank" rel="noopener" title="La oposición repudió el ataque de EE.UU. contra Cuba y criticó el alineamiento de Milei con Trump">Parlamentario.com ↗</a><a href="https://www.parlamentario.com/2026/12/28/union-por-la-patria-repudio-las-acciones-de-estados-unidos-contra-cuba-y-pidio-la-intervencion-urgente-de-la-oea/" target="_blank" rel="noopener" title="Unión por la Patria repudió las acciones de Estados Unidos contra Cuba y pidió la intervención urgente de la OEA">Parlamentario.com ↗</a><a href="https://www.perfil.com/politica/en-la-oposicion-repudiaron-el-ataque-de-ee.uu.-a-cuba-y-criticaron-a-milei-por-celebrarlo-amqOP3n5LgEe" target="_blank" rel="noopener" title="En la oposición repudiaron el ataque de EE.UU. a Cuba y criticaron a Milei por celebrarlo">Perfil ↗</a>    </div>
+  </article>
+  <article class="panel card ">
+    <div class="card-head">
+      <span class="puesto">5</span>
+      <span class="cobertura"><b>1</b> medio
+        <span class="pips" aria-hidden="true"><i></i></span>
+</span>
+    </div>
+    <h3><a href="https://www.infobae.com/politica/2026/12/28/el-gobierno-y-torres-negocian-un-acuerdo-para-que-la-libertad-avanza-no-compita-por-la-gobernacion-de-chubut/" target="_blank" rel="noopener">El Gobierno y Torres negocian un acuerdo para que La Libertad Avanza no compita por la gobernación de Chubut</a></h3>
+<p class="bajada">El entendimiento contempla el respaldo libertario al mandatario provincial en las elecciones del 21 de marzo y su acompañamiento al Presidente en octubre. El antecedente de Neuquén, las gestiones de Santilli y Karina Milei y la resistencia del diputado Treffinger</p>    <div class="chips">
+      <span class="chip"><span class="dot c1"></span>Diputados</span>
+      <span class="chip">Negociación política</span>
+    </div>
+    <div class="medios">
+<a href="https://www.infobae.com/politica/2026/12/28/el-gobierno-y-torres-negocian-un-acuerdo-para-que-la-libertad-avanza-no-compita-por-la-gobernacion-de-chubut/" target="_blank" rel="noopener" title="El Gobierno y Torres negocian un acuerdo para que La Libertad Avanza no compita por la gobernación de Chubut">Infobae ↗</a>    </div>
+  </article>
+</section>
+
+<h2>Agenda legislativa</h2>
+<div class="panel vacio">No hay sesiones ni reuniones de comisión publicadas para los próximos días.</div>
+<p class="meta" style="margin-top:8px"><span class="dot c1"></span> Diputados &nbsp; <span class="dot c2"></span> Senado &nbsp; <span class="dot c3"></span> Ambas / bicameral</p>
+
+<h2>Volumen</h2>
+<section class="graficos">
+  <div class="panel graf">
+    <h3>Notas sobre el Congreso por día</h3>
+    <div class="nota">Hoy contra los 7 días anteriores · promedio 58</div>
+    <div class="columnas" role="img" aria-label="Notas por día, últimos 8 días">
+      <div class="col  "
+           data-tip="Lu 21: 64 notas">
+        <div class="c" style="height: 46.4%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Ma 22: 87 notas">
+        <div class="c" style="height: 63.0%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Mi 23: 138 notas">
+        <div class="c" style="height: 100.0%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Ju 24: 48 notas">
+        <div class="c" style="height: 34.8%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Vi 25: 20 notas">
+        <div class="c" style="height: 14.5%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Sá 26: 26 notas">
+        <div class="c" style="height: 18.8%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Do 27: 20 notas">
+        <div class="c" style="height: 14.5%"></div>
+      </div>
+      <div class="col hoy "
+           data-tip="Lu 28: 35 notas">
+<span class="cap">35</span>        <div class="c" style="height: 25.4%"></div>
+      </div>
+    </div>
+    <div class="ejes"><span class="">Lu 21</span><span class="">Ma 22</span><span class="">Mi 23</span><span class="">Ju 24</span><span class="">Vi 25</span><span class="">Sá 26</span><span class="">Do 27</span><span class="hoy">Hoy</span></div>
+  </div>
+
+  <div class="panel graf">
+    <h3>Notas por medio</h3>
+    <div class="nota">Hoy, con el promedio diario de los 7 días anteriores</div>
+<div class="leyenda"><span><i class="key-bar"></i>Hoy</span><span><i class="key-tick"></i>Promedio 7 días</span></div>    <div class="barras">
+      <span class="lbl" title="Parlamentario.com">Parlamentario.com</span>
+      <span class="track" data-tip="Parlamentario.com: 9 hoy · promedio 7.7">
+        <span class="bar" style="width: 100.0%"></span><span class="v">9</span>
+<span class="tick" style="left: calc(85.7% - 1px)"></span>      </span>
+      <span class="lbl" title="Perfil">Perfil</span>
+      <span class="track" data-tip="Perfil: 5 hoy · promedio 7.9">
+        <span class="bar" style="width: 55.6%"></span><span class="v">5</span>
+<span class="tick" style="left: calc(87.3% - 1px)"></span>      </span>
+      <span class="lbl" title="La Nación">La Nación</span>
+      <span class="track" data-tip="La Nación: 4 hoy · promedio 4.6">
+        <span class="bar" style="width: 44.4%"></span><span class="v">4</span>
+<span class="tick" style="left: calc(50.8% - 1px)"></span>      </span>
+      <span class="lbl" title="Clarín">Clarín</span>
+      <span class="track" data-tip="Clarín: 4 hoy · promedio 5.1">
+        <span class="bar" style="width: 44.4%"></span><span class="v">4</span>
+<span class="tick" style="left: calc(57.1% - 1px)"></span>      </span>
+      <span class="lbl" title="El Cronista">El Cronista</span>
+      <span class="track" data-tip="El Cronista: 4 hoy · promedio 3.0">
+        <span class="bar" style="width: 44.4%"></span><span class="v">4</span>
+<span class="tick" style="left: calc(33.3% - 1px)"></span>      </span>
+      <span class="lbl" title="Infobae">Infobae</span>
+      <span class="track" data-tip="Infobae: 3 hoy · promedio 6.4">
+        <span class="bar" style="width: 33.3%"></span><span class="v">3</span>
+<span class="tick" style="left: calc(71.4% - 1px)"></span>      </span>
+      <span class="lbl" title="Ámbito">Ámbito</span>
+      <span class="track" data-tip="Ámbito: 2 hoy · promedio 3.4">
+        <span class="bar" style="width: 22.2%"></span><span class="v">2</span>
+<span class="tick" style="left: calc(38.1% - 1px)"></span>      </span>
+      <span class="lbl" title="TN">TN</span>
+      <span class="track" data-tip="TN: 2 hoy · promedio 2.9">
+        <span class="bar" style="width: 22.2%"></span><span class="v">2</span>
+<span class="tick" style="left: calc(31.7% - 1px)"></span>      </span>
+      <span class="lbl" title="Página/12">Página/12</span>
+      <span class="track" data-tip="Página/12: 1 hoy · promedio 3.4">
+        <span class="bar" style="width: 11.1%"></span><span class="v">1</span>
+<span class="tick" style="left: calc(38.1% - 1px)"></span>      </span>
+      <span class="lbl" title="elDiarioAR">elDiarioAR</span>
+      <span class="track" data-tip="elDiarioAR: 1 hoy · promedio 2.1">
+        <span class="bar" style="width: 11.1%"></span><span class="v">1</span>
+<span class="tick" style="left: calc(23.8% - 1px)"></span>      </span>
+    </div>
+  </div>
+
+  <div class="panel graf ancho">
+    <h3>Notas por tema</h3>
+    <div class="nota">Los 10 temas con más cobertura · el número entre paréntesis es la cantidad de medios</div>
+    <div class="barras">
+      <span class="lbl" title="$LIBRA: diputados ampliaron pedido de juicio político contra Javier Milei y lo denunciaron ante la OA">1. $LIBRA: diputados ampliaron pedido de juicio político contra Javier Milei y lo denunciaron ante la OA</span>
+      <span class="track" data-tip="$LIBRA: diputados ampliaron pedido de juicio político contra Javier Milei y lo denunciaron ante la OA — 4 notas, 4 medios">
+        <span class="bar" style="width: 100.0%"></span><span class="v">4 (4)</span>
+      </span>
+      <span class="lbl" title="Recalde propuso que el subte sea gratis en la Ciudad y Jorge Macri lo cruzó: “Ya no venden espejitos de colores a nadie”">2. Recalde propuso que el subte sea gratis en la Ciudad y Jorge Macri lo cruzó: “Ya no venden espejitos de colores a nadie”</span>
+      <span class="track" data-tip="Recalde propuso que el subte sea gratis en la Ciudad y Jorge Macri lo cruzó: “Ya no venden espejitos de colores a nadie” — 4 notas, 4 medios">
+        <span class="bar" style="width: 100.0%"></span><span class="v">4 (4)</span>
+      </span>
+      <span class="lbl" title="Del acuerdo con Estados Unidos a la Ley Malvinas: los proyectos claves del Gobierno que quedaron pendientes en el Congreso">3. Del acuerdo con Estados Unidos a la Ley Malvinas: los proyectos claves del Gobierno que quedaron pendientes en el Congreso</span>
+      <span class="track" data-tip="Del acuerdo con Estados Unidos a la Ley Malvinas: los proyectos claves del Gobierno que quedaron pendientes en el Congreso — 3 notas, 2 medios">
+        <span class="bar" style="width: 75.0%"></span><span class="v">3 (2)</span>
+      </span>
+      <span class="lbl" title="La oposición repudió el ataque de EE.UU. contra Cuba y criticó el alineamiento de Milei con Trump">4. La oposición repudió el ataque de EE.UU. contra Cuba y criticó el alineamiento de Milei con Trump</span>
+      <span class="track" data-tip="La oposición repudió el ataque de EE.UU. contra Cuba y criticó el alineamiento de Milei con Trump — 3 notas, 2 medios">
+        <span class="bar" style="width: 75.0%"></span><span class="v">3 (2)</span>
+      </span>
+      <span class="lbl" title="El Gobierno y Torres negocian un acuerdo para que La Libertad Avanza no compita por la gobernación de Chubut">5. El Gobierno y Torres negocian un acuerdo para que La Libertad Avanza no compita por la gobernación de Chubut</span>
+      <span class="track" data-tip="El Gobierno y Torres negocian un acuerdo para que La Libertad Avanza no compita por la gobernación de Chubut — 1 nota, 1 medio">
+        <span class="bar" style="width: 25.0%"></span><span class="v">1 (1)</span>
+      </span>
+      <span class="lbl" title="La playlist radical de 2026: se alquilan convicciones, se negocian bancas">6. La playlist radical de 2026: se alquilan convicciones, se negocian bancas</span>
+      <span class="track" data-tip="La playlist radical de 2026: se alquilan convicciones, se negocian bancas — 1 nota, 1 medio">
+        <span class="bar" style="width: 25.0%"></span><span class="v">1 (1)</span>
+      </span>
+      <span class="lbl" title="Lo establece la Ley 24.241: a partir de 2027, estas personas podrán jubilarse y acceder a una obra social aunque no tengan 30 años de aportes">7. Lo establece la Ley 24.241: a partir de 2027, estas personas podrán jubilarse y acceder a una obra social aunque no tengan 30 años de aportes</span>
+      <span class="track" data-tip="Lo establece la Ley 24.241: a partir de 2027, estas personas podrán jubilarse y acceder a una obra social aunque no tengan 30 años de aportes — 1 nota, 1 medio">
+        <span class="bar" style="width: 25.0%"></span><span class="v">1 (1)</span>
+      </span>
+      <span class="lbl" title="Habrá mayor presión tributaria para 2027: de cuánto será y qué impuestos subirán">8. Habrá mayor presión tributaria para 2027: de cuánto será y qué impuestos subirán</span>
+      <span class="track" data-tip="Habrá mayor presión tributaria para 2027: de cuánto será y qué impuestos subirán — 1 nota, 1 medio">
+        <span class="bar" style="width: 25.0%"></span><span class="v">1 (1)</span>
+      </span>
+      <span class="lbl" title="La izquierda se moviliza a la Cancillería y preparan una protesta a la embajada de EE.UU. contra el ataque a Cuba">9. La izquierda se moviliza a la Cancillería y preparan una protesta a la embajada de EE.UU. contra el ataque a Cuba</span>
+      <span class="track" data-tip="La izquierda se moviliza a la Cancillería y preparan una protesta a la embajada de EE.UU. contra el ataque a Cuba — 1 nota, 1 medio">
+        <span class="bar" style="width: 25.0%"></span><span class="v">1 (1)</span>
+      </span>
+      <span class="lbl" title="“Viva Cuba libre” celebró el oficialismo el bombardeo de Estados Unidos a las islas">10. “Viva Cuba libre” celebró el oficialismo el bombardeo de Estados Unidos a las islas</span>
+      <span class="track" data-tip="“Viva Cuba libre” celebró el oficialismo el bombardeo de Estados Unidos a las islas — 1 nota, 1 medio">
+        <span class="bar" style="width: 25.0%"></span><span class="v">1 (1)</span>
+      </span>
+    </div>
+  </div>
+</section>
+
+<h2>Todas las notas</h2>
+<section class="panel">
+  <div class="filtros">
+    <select id="f-camara" aria-label="Cámara"><option value="">Todas las cámaras</option><option>Diputados</option><option>Senado</option><option>Ambas</option><option>Sin determinar</option></select>
+    <select id="f-tipo" aria-label="Tipo"><option value="">Todos los tipos</option><option>Negociación política</option><option>Otro</option><option>Proyecto</option><option>Sesión</option></select>
+    <select id="f-medio" aria-label="Medio"><option value="">Todos los medios</option><option>Clarín</option><option>El Cronista</option><option>Infobae</option><option>La Nación</option><option>Parlamentario.com</option><option>Perfil</option><option>Página/12</option><option>TN</option><option>elDiarioAR</option><option>Ámbito</option></select>
+    <input id="f-texto" type="search" placeholder="Buscar en títulos…" aria-label="Buscar">
+    <span class="cuenta" id="cuenta"></span>
+  </div>
+  <div class="tabla-wrap">
+  <table id="tabla">
+    <thead><tr><th>Tema</th><th>Hora</th><th>Medio</th><th>Nota</th><th>Cámara</th><th>Tipo</th></tr></thead>
+    <tbody>
+      <tr class="" data-camara="Diputados" data-tipo="Negociación política" data-medio="Ámbito" data-texto="$libra: diputados ampliaron pedido de juicio político contra javier milei y lo denunciaron ante la oa tras las declaraciones del presidente en una entrevista con pedro rosemblat, ampliaron el pedido de juicio político y denunciaron ante la pia presuntas contradicciones con la versión que el gobierno había presentado ante el congreso. ">
+        <td class="tema-col"><b>1</b> · 4 medios</td>
+        <td class="num">14:21</td>
+        <td>Ámbito</td>
+        <td><a href="https://www.ambito.com/politica/libra-diputados-ampliaron-pedido-juicio-politico-contra-javier-milei-y-lo-denunciaron-la-oa-n6360333" target="_blank" rel="noopener">$LIBRA: diputados ampliaron pedido de juicio político contra Javier Milei y lo denunciaron ante la OA</a><div class="baj">Tras las declaraciones del Presidente en una entrevista con Pedro Rosemblat, ampliaron el pedido de juicio político y denunciaron ante la PIA presuntas contradicciones con la versión que el Gobierno había presentado ante el Congreso.</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Negociación política" data-medio="Parlamentario.com" data-texto="ferraro denunció a javier milei ante la fiscalía anticorrupción por el caso $libra porque “se auto incriminó y se contradijo” el diputado de la cc, junto con su compañera de bloque mónica frade, denunciaron al presidente ante la procuraduría de investigaciones administrativas (pia) y pidieron que se evalúen los delitos que “están por fuera de la estafa como negociaciones incompatibles con la función pública, manejo de… ">
+        <td class="tema-col"></td>
+        <td class="num">15:06</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/28/ferraro-denuncio-ante-la-fiscalia-anticorrupcion-a-javier-milei-por-el-caso-libra-porque-se-auto-incrimino-y-se-contradijo/" target="_blank" rel="noopener">Ferraro denunció a Javier Milei ante la Fiscalía Anticorrupción por el caso $LIBRA porque “se auto incriminó y se contradijo”</a><div class="baj">El diputado de la CC, junto con su compañera de bloque Mónica Frade, denunciaron al Presidente ante la Procuraduría de Investigaciones Administrativas (PIA) y pidieron que se evalúen los delitos que “están por fuera de la estafa como negociaciones incompatibles con la función pública, manejo de…</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Negociación política" data-medio="La Nación" data-texto="piden el juicio político del juez federal de campana por el manejo del caso afa la abogada maría eugenia talerico también pidió el jury del camarista alberto lugones, que permitió que la causa cambie de jurisdicción ">
+        <td class="tema-col"></td>
+        <td class="num">15:06</td>
+        <td>La Nación</td>
+        <td><a href="https://www.lanacion.com.ar/politica/piden-el-juicio-politico-del-juez-federal-de-campana-por-el-manejo-del-caso-afa-nid28122026/" target="_blank" rel="noopener">Piden el juicio político del juez federal de Campana por el manejo del caso AFA</a><div class="baj">La abogada María Eugenia Talerico también pidió el jury del camarista Alberto Lugones, que permitió que la causa cambie de jurisdicción</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Negociación política" data-medio="TN" data-texto="causa afa: pidieron el juicio político del juez cercano a chiqui tapia por presuntas irregularidades en la investigación  ">
+        <td class="tema-col"></td>
+        <td class="num">14:43</td>
+        <td>TN</td>
+        <td><a href="https://tn.com.ar/politica/2026/12/28/causa-afa-pidieron-el-juicio-politico-del-juez-gonzalez-charvay-por-presuntas-irregularidades-en-la-investigacion/" target="_blank" rel="noopener">Causa AFA: pidieron el juicio político del juez cercano a Chiqui Tapia por presuntas irregularidades en la investigación</a></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Proyecto" data-medio="Perfil" data-texto="recalde propuso que el subte sea gratis en la ciudad y jorge macri lo cruzó: “ya no venden espejitos de colores a nadie” el senador de la cámpora adelantó que trabaja en un proyecto financiado por el gobierno porteño; el jefe de gobierno replicó en redes que “nada es gratis” y acusó al kirchnerismo por la inseguridad en otros distritos. leer más ">
+        <td class="tema-col"><b>2</b> · 4 medios</td>
+        <td class="num">01:01</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/recalde-propuso-que-el-subte-sea-gratis-en-la-ciudad-y-jorge-macri-lo-cruzo-ya-no-venden-espejitos-de-colores-a-nadie-aPNMK7p7K4Wp" target="_blank" rel="noopener">Recalde propuso que el subte sea gratis en la Ciudad y Jorge Macri lo cruzó: “Ya no venden espejitos de colores a nadie”</a><div class="baj">El senador de La Cámpora adelantó que trabaja en un proyecto financiado por el Gobierno porteño; el jefe de Gobierno replicó en redes que “nada es gratis” y acusó al kirchnerismo por la inseguridad en otros distritos. Leer más</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="" data-camara="Senado" data-tipo="Proyecto" data-medio="Parlamentario.com" data-texto="macri cruzó a recalde por su propuesta para que el subte sea gratis el jefe de gobierno porteño y el senador se trenzaron en una discusión sobre los recursos públicos. mientras el peronista planteó la gratuidad del subte, el alcalde le advirtió que &#34;la ciudad nunca será kirchnerizada&#34;. la entrada macri cruzó a recalde por su propuesta para que el subte sea gratis… ">
+        <td class="tema-col"></td>
+        <td class="num">10:02</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/28/macri-cruzo-a-recalde-por-su-propuesta-para-que-el-subte-sea-gratis/" target="_blank" rel="noopener">Macri cruzó a Recalde por su propuesta para que el subte sea gratis</a><div class="baj">El jefe de Gobierno porteño y el senador se trenzaron en una discusión sobre los recursos públicos. Mientras el peronista planteó la gratuidad del subte, el alcalde le advirtió que &#34;la Ciudad nunca será kirchnerizada&#34;. La entrada Macri cruzó a Recalde por su propuesta para que el subte sea gratis…</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="" data-camara="Senado" data-tipo="Proyecto" data-medio="La Nación" data-texto="mariano recalde propuso que el subte de la ciudad de buenos aires sea gratis el senador nacional y presidente del partido justicialista en la ciudad apuntó contra la gestión macrista; “buenos aires tiene que dejar de ser tan cara para los porteños”, afirmó; la respuesta de jorge macri ">
+        <td class="tema-col"></td>
+        <td class="num">02:49</td>
+        <td>La Nación</td>
+        <td><a href="https://www.lanacion.com.ar/politica/mariano-recalde-propuso-que-el-subte-de-la-ciudad-de-buenos-aires-sea-gratis-nid27122026/" target="_blank" rel="noopener">Mariano Recalde propuso que el subte de la ciudad de Buenos Aires sea gratis</a><div class="baj">El senador nacional y presidente del Partido Justicialista en la Ciudad apuntó contra la gestión macrista; “Buenos Aires tiene que dejar de ser tan cara para los porteños”, afirmó; la respuesta de Jorge Macri</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="" data-camara="Senado" data-tipo="Proyecto" data-medio="Clarín" data-texto="un senador kirchnerista quiere que el subte sea gratis en la ciudad y jorge macri salió a cruzarlo: &#34;ya no venden espejitos de colores a nadie&#34;  ">
+        <td class="tema-col"></td>
+        <td class="num">21:18</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/politica/senador-kirchnerista-quiere-subte-gratis-ciudad-jorge-macri-salio-cruzarlo-venden-espejitos-colores-nadie_0_pmw1T2f0TI.html" target="_blank" rel="noopener">Un senador kirchnerista quiere que el subte sea gratis en la Ciudad y Jorge Macri salió a cruzarlo: &#34;Ya no venden espejitos de colores a nadie&#34;</a></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Proyecto" data-medio="Clarín" data-texto="del acuerdo con estados unidos a la ley malvinas: los proyectos claves del gobierno que quedaron pendientes en el congreso  ">
+        <td class="tema-col"><b>3</b> · 2 medios</td>
+        <td class="num">17:25</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/politica/acuerdo-estados-unidos-ley-malvinas-proyectos-claves-gobierno-quedaron-pendientes-congreso_0_iQqI5ggsCC.html" target="_blank" rel="noopener">Del acuerdo con Estados Unidos a la Ley Malvinas: los proyectos claves del Gobierno que quedaron pendientes en el Congreso</a></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="" data-camara="Sin determinar" data-tipo="Proyecto" data-medio="La Nación" data-texto="tregua en el congreso: los cinco temas que quedaron pendientes y el gobierno intentará volver a discutir en febrero tras conseguir la aprobación de sus principales reformas, el gobierno cerró el año legislativo con algunos asuntos sin resolver; la ley malvinas, la alianza con estados unidos y 25 pliegos judiciales, entre otros ">
+        <td class="tema-col"></td>
+        <td class="num">15:32</td>
+        <td>La Nación</td>
+        <td><a href="https://www.lanacion.com.ar/politica/tregua-en-el-congreso-los-cinco-temas-que-quedaron-pendientes-y-podrian-volver-a-discutirse-en-nid28122026/" target="_blank" rel="noopener">Tregua en el Congreso: los cinco temas que quedaron pendientes y el Gobierno intentará volver a discutir en febrero</a><div class="baj">Tras conseguir la aprobación de sus principales reformas, el Gobierno cerró el año legislativo con algunos asuntos sin resolver; la ley Malvinas, la alianza con Estados Unidos y 25 pliegos judiciales, entre otros</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="" data-camara="Sin determinar" data-tipo="Proyecto" data-medio="Clarín" data-texto="fuerte polémica por un proyecto de ley que restringe el acceso a la información pública en mendoza  ">
+        <td class="tema-col"></td>
+        <td class="num">13:51</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/politica/fuerte-polemica-proyecto-ley-restringe-acceso-informacion-publica-mendoza_0_GpKXtwU7eF.html" target="_blank" rel="noopener">Fuerte polémica por un proyecto de ley que restringe el acceso a la información pública en Mendoza</a></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Negociación política" data-medio="Parlamentario.com" data-texto="la oposición repudió el ataque de ee.uu. contra cuba y criticó el alineamiento de milei con trump legisladores de distintos bloques salieron a cuestionar la acción realizada por estados unidos contra instalaciones militares en la habana. por su parte, una diputada libertaria aseguró que &#34;apoyar la liberación de cuba&#34; es &#34;una obligación moral&#34;. la entrada la oposición repudió el ataque de ee.uu… ">
+        <td class="tema-col"><b>4</b> · 2 medios</td>
+        <td class="num">10:29</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/28/la-oposicion-repudio-el-ataque-de-ee-uu-contra-cuba-y-critico-el-alineamiento-de-milei-con-trump/" target="_blank" rel="noopener">La oposición repudió el ataque de EE.UU. contra Cuba y criticó el alineamiento de Milei con Trump</a><div class="baj">Legisladores de distintos bloques salieron a cuestionar la acción realizada por Estados Unidos contra instalaciones militares en La Habana. Por su parte, una diputada libertaria aseguró que &#34;apoyar la liberación de Cuba&#34; es &#34;una obligación moral&#34;. La entrada La oposición repudió el ataque de EE.UU…</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Negociación política" data-medio="Parlamentario.com" data-texto="unión por la patria repudió las acciones de estados unidos contra cuba y pidió la intervención urgente de la oea el bloque opositor de la cámara baja denunció una violación del derecho internacional, reclamó el cese de las acciones militares y advirtió sobre las consecuencias que una escalada del conflicto podría tener para toda américa latina. la entrada unión por la patria repudió las acciones de estados… ">
+        <td class="tema-col"></td>
+        <td class="num">12:19</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/28/union-por-la-patria-repudio-las-acciones-de-estados-unidos-contra-cuba-y-pidio-la-intervencion-urgente-de-la-oea/" target="_blank" rel="noopener">Unión por la Patria repudió las acciones de Estados Unidos contra Cuba y pidió la intervención urgente de la OEA</a><div class="baj">El bloque opositor de la Cámara baja denunció una violación del derecho internacional, reclamó el cese de las acciones militares y advirtió sobre las consecuencias que una escalada del conflicto podría tener para toda América Latina. La entrada Unión por la Patria repudió las acciones de Estados…</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Negociación política" data-medio="Perfil" data-texto="en la oposición repudiaron el ataque de ee.uu. a cuba y criticaron a milei por celebrarlo el peronismo pidió que la argentina reafirme su compromiso con el derecho internacional. bregman apuntó a quienes votaron las leyes del oficialismo y el socialismo cuestionó el viaje del presidente a florida. leer más ">
+        <td class="tema-col"></td>
+        <td class="num">10:22</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/en-la-oposicion-repudiaron-el-ataque-de-ee.uu.-a-cuba-y-criticaron-a-milei-por-celebrarlo-amqOP3n5LgEe" target="_blank" rel="noopener">En la oposición repudiaron el ataque de EE.UU. a Cuba y criticaron a Milei por celebrarlo</a><div class="baj">El peronismo pidió que la Argentina reafirme su compromiso con el derecho internacional. Bregman apuntó a quienes votaron las leyes del oficialismo y el socialismo cuestionó el viaje del Presidente a Florida. Leer más</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Negociación política" data-medio="Infobae" data-texto="el gobierno y torres negocian un acuerdo para que la libertad avanza no compita por la gobernación de chubut el entendimiento contempla el respaldo libertario al mandatario provincial en las elecciones del 21 de marzo y su acompañamiento al presidente en octubre. el antecedente de neuquén, las gestiones de santilli y karina milei y la resistencia del diputado treffinger ">
+        <td class="tema-col"><b>5</b> · 1 medio</td>
+        <td class="num">15:43</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/12/28/el-gobierno-y-torres-negocian-un-acuerdo-para-que-la-libertad-avanza-no-compita-por-la-gobernacion-de-chubut/" target="_blank" rel="noopener">El Gobierno y Torres negocian un acuerdo para que La Libertad Avanza no compita por la gobernación de Chubut</a><div class="baj">El entendimiento contempla el respaldo libertario al mandatario provincial en las elecciones del 21 de marzo y su acompañamiento al Presidente en octubre. El antecedente de Neuquén, las gestiones de Santilli y Karina Milei y la resistencia del diputado Treffinger</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Negociación política" data-medio="Parlamentario.com" data-texto="la playlist radical de 2026: se alquilan convicciones, se negocian bancas la abogada, especializada en derecho internacional de los derechos humanos, derecho constitucional y derecho parlamentario hace un balance legislativo del 2026 y crítica duramente al bloque que mantiene el sello radical. la entrada la playlist radical de 2026: se alquilan convicciones, se negocian… ">
+        <td class="tema-col"><b>6</b> · 1 medio</td>
+        <td class="num">15:39</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/28/la-playlist-radical-de-2026-se-alquilan-convicciones-se-negocian-bancas/" target="_blank" rel="noopener">La playlist radical de 2026: se alquilan convicciones, se negocian bancas</a><div class="baj">La abogada, especializada en Derecho Internacional de los Derechos Humanos, Derecho Constitucional y Derecho Parlamentario hace un balance legislativo del 2026 y crítica duramente al bloque que mantiene el sello radical. La entrada La playlist radical de 2026: se alquilan convicciones, se negocian…</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Otro" data-medio="El Cronista" data-texto="lo establece la ley 24.241: a partir de 2027, estas personas podrán jubilarse y acceder a una obra social aunque no tengan 30 años de aportes se trata de una alternativa previsional para los adultos mayores que cumplan con estos requisitos. ley 24.241">
+        <td class="tema-col"><b>7</b> · 1 medio<br>Ley 24.241</td>
+        <td class="num">15:36</td>
+        <td>El Cronista</td>
+        <td><a href="https://www.cronista.com/informacion-gral/lo-establece-la-ley-24241-a-partir-de-2027-estas-personas-podran-jubilarse-y-acceder-a-una-obra-social-aunque-no-tengan-30-anos-de-aportes/" target="_blank" rel="noopener">Lo establece la Ley 24.241: a partir de 2027, estas personas podrán jubilarse y acceder a una obra social aunque no tengan 30 años de aportes</a><div class="baj">Se trata de una alternativa previsional para los adultos mayores que cumplan con estos requisitos.</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Proyecto" data-medio="El Cronista" data-texto="habrá mayor presión tributaria para 2027: de cuánto será y qué impuestos subirán la presión tributaria nacional aumentará según las proyecciones del proyecto de presupuesto analizado por la oficina de presupuesto del congreso (opc). será el mayor incremento desde 2012 si se excluye 2020, el año distorsionado por la pandemia. ">
+        <td class="tema-col"><b>8</b> · 1 medio</td>
+        <td class="num">15:28</td>
+        <td>El Cronista</td>
+        <td><a href="https://www.cronista.com/economia-politica/habra-mayor-presion-tributaria-para-2027-de-cuanto-sera-y-que-impuestos-subiran/" target="_blank" rel="noopener">Habrá mayor presión tributaria para 2027: de cuánto será y qué impuestos subirán</a><div class="baj">La presión tributaria nacional aumentará según las proyecciones del proyecto de Presupuesto analizado por la Oficina de Presupuesto del Congreso (OPC). Será el mayor incremento desde 2012 si se excluye 2020, el año distorsionado por la pandemia.</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Otro" data-medio="Perfil" data-texto="la izquierda se moviliza a la cancillería y preparan una protesta a la embajada de ee.uu. contra el ataque a cuba myriam bregman anunció una radio abierta este lunes a las 17.30 frente al palacio san martín. movimientos sociales definirán una marcha a palermo para el miércoles. leer más ">
+        <td class="tema-col"><b>9</b> · 1 medio</td>
+        <td class="num">14:16</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/la-izquierda-se-moviliza-a-la-cancilleria-y-preparan-una-protesta-a-la-embajada-de-ee.uu.-contra-el-ataque-a-cuba-ah5Tc9D2oXyg" target="_blank" rel="noopener">La izquierda se moviliza a la Cancillería y preparan una protesta a la embajada de EE.UU. contra el ataque a Cuba</a><div class="baj">Myriam Bregman anunció una radio abierta este lunes a las 17.30 frente al Palacio San Martín. Movimientos sociales definirán una marcha a Palermo para el miércoles. Leer más</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Negociación política" data-medio="Parlamentario.com" data-texto="“viva cuba libre” celebró el oficialismo el bombardeo de estados unidos a las islas desde el presidente javier milei hasta legisladores apuntaron contra el socialismo y respaldaron la ofensiva estadounidense sobre la capital cubana. la entrada “viva cuba libre” celebró el oficialismo el bombardeo de estados unidos a las islas se publicó primero en parlamentario . ">
+        <td class="tema-col"><b>10</b> · 1 medio</td>
+        <td class="num">14:01</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/28/viva-cuba-libre-celebro-el-oficialismo-el-bombardeo-de-estados-unidos-a-las-islas/" target="_blank" rel="noopener">“Viva Cuba libre” celebró el oficialismo el bombardeo de Estados Unidos a las islas</a><div class="baj">Desde el presidente Javier Milei hasta legisladores apuntaron contra el socialismo y respaldaron la ofensiva estadounidense sobre la capital cubana. La entrada “Viva Cuba libre” celebró el oficialismo el bombardeo de Estados Unidos a las islas se publicó primero en Parlamentario .</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Otro" data-medio="El Cronista" data-texto="artículo 47 de la ley 25.065 | cuándo prescriben las deudas de tarjetas de crédito en argentina la normativa establece los plazos para reclamar judicialmente las deudas y contempla distintas situaciones según el tipo de acción iniciada. ley 25.065">
+        <td class="tema-col"><b>11</b> · 1 medio<br>Ley 25.065</td>
+        <td class="num">13:02</td>
+        <td>El Cronista</td>
+        <td><a href="https://www.cronista.com/informacion-gral/articulo-47-de-la-ley-25065-cuando-prescriben-las-deudas-de-tarjetas-de-credito-en-argentina/" target="_blank" rel="noopener">Artículo 47 de la Ley 25.065 | Cuándo prescriben las deudas de tarjetas de crédito en Argentina</a><div class="baj">La normativa establece los plazos para reclamar judicialmente las deudas y contempla distintas situaciones según el tipo de acción iniciada.</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Otro" data-medio="Página/12" data-texto="demócratas y republicanos que rechazan el ataque a cuba los que condenaron el bombardeo a la habana señalaron que el presidente tampoco consultó al congreso. las críticas. ">
+        <td class="tema-col"><b>12</b> · 1 medio</td>
+        <td class="num">12:52</td>
+        <td>Página/12</td>
+        <td><a href="https://www.pagina12.com.ar/2026/12/28/democratas-y-republicanos-que-rechazan-el-ataque-a-cuba/" target="_blank" rel="noopener">Demócratas y republicanos que rechazan el ataque a Cuba</a><div class="baj">Los que condenaron el bombardeo a La Habana señalaron que el presidente tampoco consultó al Congreso. Las críticas.</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Sesión" data-medio="El Cronista" data-texto="el rey felipe vi inicia la ronda de consultas para proponer un candidato a la presidencia: qué partidos apoyan a feijóo y cuáles condicionan su voto felipe vi escucha las posiciones de las formaciones con representación parlamentaria antes de designar al aspirante al ejecutivo. ">
+        <td class="tema-col"><b>13</b> · 1 medio</td>
+        <td class="num">12:39</td>
+        <td>El Cronista</td>
+        <td><a href="https://www.cronista.com/espana/politica-es/el-rey-felipe-vi-inicia-la-ronda-de-consultas-para-proponer-un-candidato-a-la-presidencia-que-partidos-apoyan-a-feijoo-y-cuales-condicionan-su-voto/" target="_blank" rel="noopener">El rey Felipe VI inicia la ronda de consultas para proponer un candidato a la presidencia: qué partidos apoyan a Feijóo y cuáles condicionan su voto</a><div class="baj">Felipe VI escucha las posiciones de las formaciones con representación parlamentaria antes de designar al aspirante al Ejecutivo.</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Sesión</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Ambas" data-tipo="Negociación política" data-medio="Ámbito" data-texto="bombardeo a cuba: diputados y senadores se expresaron por el ataque de los eeuu mientras que el pro, la ucr y patricia bullrich optaron por el silencio, hubo expresiones a favor y en contra de la intervención. la oposición apuntó contra javier milei, quien viaja este lunes en busca de una foto con su par donald trump. lo tildaron de &#34;chupamedias&#34;, &#34;arrastrado&#34; y &#34;migajero&#34;. en… ">
+        <td class="tema-col"><b>14</b> · 1 medio</td>
+        <td class="num">12:34</td>
+        <td>Ámbito</td>
+        <td><a href="https://www.ambito.com/politica/bombardeo-cuba-diputados-y-senadores-se-expresaron-el-ataque-los-eeuu-n6360272" target="_blank" rel="noopener">Bombardeo a Cuba: diputados y senadores se expresaron por el ataque de los EEUU</a><div class="baj">Mientras que el PRO, la UCR y Patricia Bullrich optaron por el silencio, hubo expresiones a favor y en contra de la intervención. La oposición apuntó contra Javier Milei, quien viaja este lunes en busca de una foto con su par Donald Trump. Lo tildaron de &#34;chupamedias&#34;, &#34;arrastrado&#34; y &#34;migajero&#34;. En…</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Negociación política" data-medio="Perfil" data-texto="la audacia, en una sola vereda la senadora acentúa su perfil autónomo y de libre pensadora, cualidades que no se llevan para nada bien con su rol de jefa del bloque oficialista. leer más ">
+        <td class="tema-col"><b>15</b> · 1 medio</td>
+        <td class="num">12:00</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/la-audacia-en-una-sola-vereda-azuqB8o7FDcH" target="_blank" rel="noopener">La audacia, en una sola vereda</a><div class="baj">La senadora acentúa su perfil autónomo y de libre pensadora, cualidades que no se llevan para nada bien con su rol de jefa del bloque oficialista. Leer más</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Otro" data-medio="Parlamentario.com" data-texto="santilli comparó el modelo de cuba con la gestión de kicillof y di tullio le salió al cruce &#34;la canallada puede esperar&#34;, le lanzó la senadora kirchnerista al jefe de gabinete, quien dejó un mensaje de cara a 2027 y lo vinculó con ese país, que acaba de ser atacado por estados unidos. la entrada santilli comparó el modelo de cuba con la gestión de kicillof y di tullio le salió al cruce se… ">
+        <td class="tema-col"><b>16</b> · 1 medio</td>
+        <td class="num">11:22</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/28/santilli-comparo-el-modelo-de-cuba-con-la-gestion-de-kicillof-y-di-tullio-le-salio-al-cruce/" target="_blank" rel="noopener">Santilli comparó el modelo de Cuba con la gestión de Kicillof y Di Tullio le salió al cruce</a><div class="baj">&#34;La canallada puede esperar&#34;, le lanzó la senadora kirchnerista al jefe de Gabinete, quien dejó un mensaje de cara a 2027 y lo vinculó con ese país, que acaba de ser atacado por Estados Unidos. La entrada Santilli comparó el modelo de Cuba con la gestión de Kicillof y Di Tullio le salió al cruce se…</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Proyecto" data-medio="elDiarioAR" data-texto="causa $libra: damnificados recurren a la corte suprema para sumar los dichos de milei en la entrevista con rosemblat los inversores presentaron un recurso extraordinario federal ante casación para revertir su exclusión como querellantes y evitar el cierre de la causa. apuntaron a una contradicción entre la reciente entrevista presidencial y la explicación oficial ante el congreso. los damnificados en la causa… ">
+        <td class="tema-col"><b>17</b> · 1 medio</td>
+        <td class="num">11:05</td>
+        <td>elDiarioAR</td>
+        <td><a href="https://www.eldiarioar.com/politica/causa-libra-damnificados-recurren-corte-suprema-sumar-dichos-milei-entrevista-rosemblat_1_13762387.html" target="_blank" rel="noopener">Causa $LIBRA: damnificados recurren a la Corte Suprema para sumar los dichos de Milei en la entrevista con Rosemblat</a><div class="baj">Los inversores presentaron un recurso extraordinario federal ante Casación para revertir su exclusión como querellantes y evitar el cierre de la causa. Apuntaron a una contradicción entre la reciente entrevista presidencial y la explicación oficial ante el Congreso. Los damnificados en la causa…</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Proyecto" data-medio="Parlamentario.com" data-texto="exigen al gcba que de información sobre un programa de desarrollo de videojuegos el diputado matías barroetaveña (fxba) impulsó una iniciativa para conocer detalles del programa ba desarrolla videojuegos, convocatoria 2026, por presuntas irregularidades. la entrada exigen al gcba que de información sobre un programa de desarrollo de videojuegos se publicó primero en… ">
+        <td class="tema-col"><b>18</b> · 1 medio</td>
+        <td class="num">10:35</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/28/exigen-al-gcba-que-de-informacion-sobre-un-programa-de-desarrollo-de-videojuegos/" target="_blank" rel="noopener">Exigen al GCBA que de información sobre un programa de desarrollo de videojuegos</a><div class="baj">El diputado Matías Barroetaveña (FxBA) impulsó una iniciativa para conocer detalles del programa BA Desarrolla Videojuegos, convocatoria 2026, por presuntas irregularidades. La entrada Exigen al GCBA que de información sobre un programa de desarrollo de videojuegos se publicó primero en…</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Negociación política" data-medio="Clarín" data-texto="de bullrich a llaryora: las 17 grandes definiciones que dejó cara a cara, el ciclo de entrevistas de clarín las figuras del oficialismo y la oposición hablaron de sus aspiraciones electorales, las internas del poder, la gestión de javier milei y el futuro de la argentina. un repaso por las frases más contundentes en la antesala de un año electoral decisivo. ">
+        <td class="tema-col"><b>19</b> · 1 medio</td>
+        <td class="num">06:01</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/politica/bullrich-llaryora-17-grandes-definiciones-dejo-cara-cara-ciclo-entrevistas-clarin_0_zoJtjH7XCF.html" target="_blank" rel="noopener">De Bullrich a Llaryora: las 17 grandes definiciones que dejó Cara a Cara, el ciclo de entrevistas de Clarín</a><div class="baj">Las figuras del oficialismo y la oposición hablaron de sus aspiraciones electorales, las internas del poder, la gestión de Javier Milei y el futuro de la Argentina. Un repaso por las frases más contundentes en la antesala de un año electoral decisivo.</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Negociación política" data-medio="TN" data-texto="la casa rosada fortaleció sus alianzas con los gobernadores para aprobar leyes y ya prepara nuevas negociaciones para 2027  ">
+        <td class="tema-col"><b>20</b> · 1 medio</td>
+        <td class="num">05:50</td>
+        <td>TN</td>
+        <td><a href="https://tn.com.ar/politica/2026/12/28/el-gobierno-fortalecio-sus-alianzas-con-los-gobernadores-para-aprobar-leyes-y-ya-prepara-nuevas-negociaciones-para-2027/" target="_blank" rel="noopener">La Casa Rosada fortaleció sus alianzas con los gobernadores para aprobar leyes y ya prepara nuevas negociaciones para 2027</a></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Otro" data-medio="Infobae" data-texto="senado: el pj cierra 2026 sin plan y con un milei al que “le va pésimamente mal, pero políticamente muy bien” la bancada que aglutina las ramas kirchnerista y justicialista piensa más en la campaña que en la agenda legislativa, pero sin un plan de gobierno e ideas sueltas. &#34;no se puede armar nada&#34;, señalaron desde una oficina. &#34;hace lo que puede&#34;, la sentencia sobre el jefe del espacio, josé mayans ">
+        <td class="tema-col"><b>21</b> · 1 medio</td>
+        <td class="num">03:52</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/12/28/senado-el-pj-cierra-2026-sin-plan-y-con-un-milei-al-que-le-va-pesimamente-mal-pero-politicamente-muy-bien/" target="_blank" rel="noopener">Senado: el PJ cierra 2026 sin plan y con un Milei al que “le va pésimamente mal, pero políticamente muy bien”</a><div class="baj">La bancada que aglutina las ramas kirchnerista y justicialista piensa más en la campaña que en la agenda legislativa, pero sin un plan de Gobierno e ideas sueltas. &#34;No se puede armar nada&#34;, señalaron desde una oficina. &#34;Hace lo que puede&#34;, la sentencia sobre el jefe del espacio, José Mayans</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Otro" data-medio="Infobae" data-texto="los desafíos del 2027: la estrategia electoral, el compañero de fórmula para javier milei y la decisión que deberá tomar patricia bullrich la casa rosada encara el año de los comicios con definiciones pendientes en las provincias, la justicia y la conformación de la boleta nacional. la senadora mantiene abiertas sus opciones y prevé resolver su futuro antes de marzo ">
+        <td class="tema-col"><b>22</b> · 1 medio</td>
+        <td class="num">03:37</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/12/28/los-desafios-del-2027-la-estrategia-electoral-el-companero-de-formula-para-javier-milei-y-la-decision-que-debera-tomar-patricia-bullrich/" target="_blank" rel="noopener">Los desafíos del 2027: la estrategia electoral, el compañero de fórmula para Javier Milei y la decisión que deberá tomar Patricia Bullrich</a><div class="baj">La Casa Rosada encara el año de los comicios con definiciones pendientes en las provincias, la Justicia y la conformación de la boleta nacional. La senadora mantiene abiertas sus opciones y prevé resolver su futuro antes de marzo</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Negociación política" data-medio="Perfil" data-texto="diego santilli habló de su posible candidatura bonaerense y descartó roces con patricia bullrich: “hablamos todo el día” el jefe de gabinete recogió el guante tras el respaldo de javier milei para competir en la provincia en 2027, cuestionó la gestión de axel kicillof y desestimó cortocircuitos con la jefa del bloque de lla en el senado luego de la caída de la sesión por el acuerdo con estados unidos. leer más ">
+        <td class="tema-col"><b>23</b> · 1 medio</td>
+        <td class="num">01:52</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/diego-santilli-hablo-de-su-posible-candidatura-bonaerense-y-descarto-roces-con-patricia-bullrich-hablamos-todo-el-dia-ac1gP9E0Ka2h" target="_blank" rel="noopener">Diego Santilli habló de su posible candidatura bonaerense y descartó roces con Patricia Bullrich: “Hablamos todo el día”</a><div class="baj">El jefe de Gabinete recogió el guante tras el respaldo de Javier Milei para competir en la Provincia en 2027, cuestionó la gestión de Axel Kicillof y desestimó cortocircuitos con la jefa del bloque de LLA en el Senado luego de la caída de la sesión por el acuerdo con Estados Unidos. Leer más</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Negociación política" data-medio="Parlamentario.com" data-texto="germán martínez y diego giuliano dieron señales de una posible alianza electoral en santa fe para 2027 los diputados nacionales difundieron mensajes coincidentes en los que anticiparon que trabajarán juntos para construir una propuesta política en la provincia. el acercamiento abre especulaciones sobre un eventual acuerdo entre el rossismo y el frente renovador de cara a la disputa por la… ">
+        <td class="tema-col"><b>24</b> · 1 medio</td>
+        <td class="num">22:32</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/27/german-martinez-y-diego-giuliano-dieron-senales-de-una-posible-alianza-electoral-en-santa-fe-para-2027/" target="_blank" rel="noopener">Germán Martínez y Diego Giuliano dieron señales de una posible alianza electoral en Santa Fe para 2027</a><div class="baj">Los diputados nacionales difundieron mensajes coincidentes en los que anticiparon que trabajarán juntos para construir una propuesta política en la provincia. El acercamiento abre especulaciones sobre un eventual acuerdo entre el rossismo y el Frente Renovador de cara a la disputa por la…</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Negociación política" data-medio="La Nación" data-texto="fuertes críticas a milei por su respaldo a estados unidos ante una posible intervención militar en cuba: “repugnante mensaje” myriam bregman y juan grabois cuestionaron al presidente por su apoyo a washington ante las amenazas de trump; “ha alcanzado un nuevo nivel de indignidad”, expresaron ">
+        <td class="tema-col"><b>25</b> · 1 medio</td>
+        <td class="num">22:03</td>
+        <td>La Nación</td>
+        <td><a href="https://www.lanacion.com.ar/politica/fuertes-criticas-a-milei-por-su-respaldo-a-estados-unidos-ante-una-posible-intervencion-militar-en-nid27122026/" target="_blank" rel="noopener">Fuertes críticas a Milei por su respaldo a Estados Unidos ante una posible intervención militar en Cuba: “Repugnante mensaje”</a><div class="baj">Myriam Bregman y Juan Grabois cuestionaron al Presidente por su apoyo a Washington ante las amenazas de Trump; “Ha alcanzado un nuevo nivel de indignidad”, expresaron</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Negociación política</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+
+<footer id="fuentes">
+  <div class="panel">
+    <b>Fuentes.</b> Corrida del 2026-12-28 a las 15:52 hs (hora argentina) ·
+    <span class="estado-ok">19 respondieron bien</span> · <span class="estado-mal">2 no respondieron</span>.
+    <ul>
+<li><span class="estado-mal">✕</span> <b>Diputados (agenda)</b>: no se leyó ningún ítem (¿cambió el formato?)</li><li><span class="estado-mal">✕</span> <b>Boletín Oficial</b>: no se leyó ningún ítem (¿cambió el formato?)</li>    </ul>
+<div class="meta" style="margin-top:6px">X/Twitter: no se consultó (desactivado en cuentas_x.yaml).</div>  </div>
+</footer>
+</div>
+<div id="tip" role="tooltip"></div>
+
+<script>
+(function () {
+  // Tooltip para barras y columnas
+  var tip = document.getElementById('tip');
+  document.addEventListener('mousemove', function (ev) {
+    var el = ev.target.closest('[data-tip]');
+    if (!el) { tip.style.opacity = 0; return; }
+    tip.textContent = el.getAttribute('data-tip');
+    var x = Math.min(ev.clientX + 12, window.innerWidth - tip.offsetWidth - 8);
+    tip.style.left = x + 'px';
+    tip.style.top = (ev.clientY + 14) + 'px';
+    tip.style.opacity = 1;
+  });
+
+  // Filtros de la tabla
+  var filas = Array.prototype.slice.call(document.querySelectorAll('#tabla tbody tr'));
+  var campos = { camara: document.getElementById('f-camara'), tipo: document.getElementById('f-tipo'),
+                 medio: document.getElementById('f-medio') };
+  var texto = document.getElementById('f-texto');
+  var cuenta = document.getElementById('cuenta');
+  function quitarTildes(s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+  function aplicar() {
+    var q = quitarTildes(texto.value.trim().toLowerCase());
+    var visibles = 0;
+    filas.forEach(function (tr) {
+      var ok = Object.keys(campos).every(function (k) { return !campos[k].value || tr.dataset[k] === campos[k].value; });
+      if (ok && q) ok = quitarTildes(tr.dataset.texto).indexOf(q) !== -1;
+      tr.hidden = !ok;
+      if (ok) visibles++;
+    });
+    cuenta.textContent = 'Mostrando ' + visibles + ' de ' + filas.length + ' notas';
+  }
+  Object.keys(campos).forEach(function (k) { campos[k].addEventListener('change', aplicar); });
+  texto.addEventListener('input', aplicar);
+  aplicar();
+})();
+</script>
+</body>
+</html>
