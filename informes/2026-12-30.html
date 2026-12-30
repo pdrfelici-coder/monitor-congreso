@@ -1,0 +1,817 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Congreso · 2026-12-30</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e; --muted: #6d6b65;
+  --grid: #e1e0d9; --axis: #c3c2b7; --ring: rgba(11,11,11,.10); --wash: #f0efec;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --deemph: #aeaca4;
+  --link: #1c5cab; --good: #006300; --critical: #d03b3b; --warning-ink: #8a5a00;
+  --sesion-bg: #eef4fc;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --ink: #ffffff; --ink-2: #c3c2b7; --muted: #9a988f;
+    --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,.10); --wash: #262624;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --deemph: #4a4945;
+    --link: #86b6ef; --good: #0ca30c; --critical: #e66767; --warning-ink: #fab219;
+    --sesion-bg: #17263a;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d; --surface: #1a1a19; --ink: #ffffff; --ink-2: #c3c2b7; --muted: #9a988f;
+  --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,.10); --wash: #262624;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --deemph: #4a4945;
+  --link: #86b6ef; --good: #0ca30c; --critical: #e66767; --warning-ink: #fab219;
+  --sesion-bg: #17263a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 24px 16px 48px; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; margin-bottom: 20px; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+h1 { font-size: 26px; margin: 2px 0 0; font-weight: 650; }
+h2 { font-size: 13px; font-weight: 650; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); margin: 32px 0 12px; }
+.meta { color: var(--ink-2); font-size: 13px; }
+.panel { background: var(--surface); border-radius: 12px; box-shadow: 0 0 0 1px var(--ring); }
+
+/* KPIs */
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.kpi { padding: 14px 16px; }
+.kpi .lbl { font-size: 13px; color: var(--ink-2); }
+.kpi .val { font-size: 34px; font-weight: 650; line-height: 1.15; margin-top: 2px; }
+.kpi .sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.kpi .sub.up { color: var(--good); }
+.kpi.alerta .val { color: var(--critical); }
+.icono { display: inline-block; width: 1em; text-align: center; }
+
+/* Tarjetas top */
+.top { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+.card { padding: 14px 16px 12px; display: flex; flex-direction: column; gap: 8px; }
+.card.primero { grid-column: 1 / -1; }
+.card-head { display: flex; align-items: center; gap: 10px; }
+.puesto { width: 26px; height: 26px; border-radius: 50%; background: var(--wash); display: grid; place-items: center;
+  font-weight: 650; font-size: 13px; color: var(--ink-2); flex: none; }
+.cobertura { font-size: 13px; color: var(--ink-2); display: flex; align-items: center; gap: 8px; }
+.cobertura b { font-size: 20px; color: var(--ink); font-weight: 650; }
+.pips { display: inline-flex; gap: 2px; }
+.pips i { width: 8px; height: 8px; border-radius: 2px; background: var(--s1); display: block; }
+.card h3 { margin: 0; font-size: 17px; line-height: 1.3; font-weight: 600; }
+.card.primero h3 { font-size: 21px; }
+.card h3 a { color: var(--ink); }
+.card p.bajada { margin: 0; color: var(--ink-2); font-size: 14px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--wash); color: var(--ink-2);
+  display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.chip.proyecto { box-shadow: inset 0 0 0 1px var(--axis); background: transparent; color: var(--ink); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex: none; display: inline-block; }
+.dot.c1 { background: var(--s1); } .dot.c2 { background: var(--s2); } .dot.c3 { background: var(--s3); }
+.medios { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; margin-top: auto;
+  padding-top: 8px; border-top: 1px solid var(--grid); }
+
+/* Agenda */
+.agenda { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+.dia { padding: 12px 14px; }
+.dia h4 { margin: 0 0 8px; font-size: 14px; font-weight: 650; display: flex; gap: 8px; align-items: center; }
+.hoy-tag { font-size: 11px; font-weight: 650; text-transform: uppercase; letter-spacing: .05em; background: var(--s1); color: #fff;
+  padding: 1px 6px; border-radius: 4px; }
+.ev { display: grid; grid-template-columns: 44px 1fr; gap: 2px 8px; padding: 6px 0; border-top: 1px solid var(--grid); font-size: 13.5px; }
+.ev:first-of-type { border-top: 0; }
+.ev .hora { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.ev .tit { font-weight: 550; display: flex; gap: 6px; align-items: baseline; }
+.ev .tit .dot { transform: translateY(-1px); }
+.ev .det { grid-column: 2; color: var(--ink-2); font-size: 12.5px; }
+.ev.sesion { background: var(--sesion-bg); margin: 0 -8px; padding: 8px; border-radius: 8px; border-top: 0; }
+.ev.sesion .tit { font-weight: 700; }
+.ev.suspendida .tit span.t { text-decoration: line-through; color: var(--muted); }
+.tag { font-size: 11px; font-weight: 650; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2); }
+.tag.warn { color: var(--warning-ink); }
+details summary { cursor: pointer; color: var(--muted); font-size: 12px; list-style: none; }
+details summary::-webkit-details-marker { display: none; }
+details[open] summary { margin-bottom: 2px; }
+.vacio { color: var(--muted); font-size: 13.5px; padding: 12px 14px; }
+
+/* Gráficos */
+.graficos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.graf { padding: 14px 16px 16px; }
+.graf.ancho { grid-column: 1 / -1; }
+.graf h3 { margin: 0; font-size: 15px; font-weight: 600; }
+.graf .nota { font-size: 12.5px; color: var(--muted); margin: 2px 0 12px; }
+.leyenda { display: flex; gap: 14px; font-size: 12.5px; color: var(--ink-2); margin: -4px 0 10px; }
+.leyenda span { display: inline-flex; align-items: center; gap: 6px; }
+.key-bar { width: 14px; height: 8px; border-radius: 2px; background: var(--s1); }
+.key-tick { width: 2px; height: 14px; background: var(--ink); }
+.barras { display: grid; grid-template-columns: minmax(90px, 34%) 1fr; gap: 4px 10px; align-items: center; }
+.barras .lbl { font-size: 13px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.track { position: relative; height: 22px; display: flex; align-items: center; border-left: 1px solid var(--axis); }
+.bar { height: 16px; background: var(--s1); border-radius: 0 4px 4px 0; min-width: 2px; }
+.track .v { font-size: 12.5px; color: var(--ink-2); margin-left: 6px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tick { position: absolute; top: 1px; bottom: 1px; width: 2px; background: var(--ink); border-radius: 1px;
+  box-shadow: 0 0 0 2px var(--surface); }
+.columnas { display: flex; align-items: flex-end; gap: 2px; height: 150px; border-bottom: 1px solid var(--axis); padding: 18px 0 0; }
+.col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; position: relative; }
+.col .c { width: 100%; max-width: 24px; background: var(--deemph); border-radius: 4px 4px 0 0; min-height: 2px; }
+.col.hoy .c { background: var(--s1); }
+.col .cap { font-size: 12.5px; font-weight: 650; margin-bottom: 4px; }
+.col.sin-datos .c { background: transparent; box-shadow: inset 0 0 0 1px var(--grid); height: 100%; border-radius: 4px 4px 0 0; }
+.ejes { display: flex; gap: 2px; margin-top: 6px; }
+.ejes span { flex: 1; text-align: center; font-size: 11.5px; color: var(--muted); }
+.ejes span.hoy { color: var(--ink); font-weight: 650; }
+[data-tip] { cursor: default; }
+#tip { position: fixed; pointer-events: none; z-index: 10; background: var(--ink); color: var(--surface); font-size: 12.5px;
+  padding: 6px 9px; border-radius: 6px; max-width: 320px; opacity: 0; transition: opacity .08s; }
+
+/* Tabla */
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--grid); }
+.filtros select, .filtros input { font: inherit; font-size: 13.5px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--axis);
+  background: var(--surface); color: var(--ink); }
+.filtros input { flex: 1; min-width: 160px; }
+.filtros .cuenta { font-size: 12.5px; color: var(--muted); margin-left: auto; }
+.tabla-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th { text-align: left; font-size: 12px; font-weight: 600; color: var(--muted); padding: 8px 10px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+td { padding: 8px 10px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+td.num { font-variant-numeric: tabular-nums; color: var(--ink-2); white-space: nowrap; }
+td .baj { color: var(--ink-2); font-size: 12.5px; margin-top: 2px; }
+tr.inicio-tema td { border-top: 2px solid var(--axis); }
+td.tema-col { color: var(--ink-2); font-size: 12.5px; min-width: 150px; }
+tr[hidden] { display: none; }
+
+/* X y pie */
+.tuits { padding: 4px 14px; }
+.tuit { padding: 8px 0; border-top: 1px solid var(--grid); font-size: 13.5px; }
+.tuit:first-child { border-top: 0; }
+footer { margin-top: 32px; font-size: 13px; color: var(--ink-2); }
+footer .panel { padding: 12px 14px; }
+footer ul { margin: 6px 0 0; padding-left: 18px; }
+footer li { margin: 2px 0; overflow-wrap: anywhere; }
+.estado-ok { color: var(--good); font-weight: 600; }
+.estado-mal { color: var(--critical); font-weight: 600; }
+
+@media (max-width: 760px) {
+  .kpis { grid-template-columns: 1fr 1fr; }
+  .graficos { grid-template-columns: 1fr; }
+  .top, .agenda { grid-template-columns: 1fr; }
+  h1 { font-size: 22px; }
+  .kpi .val { font-size: 28px; }
+}
+@media print {
+  .filtros, #tip { display: none; }
+  body { background: #fff; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div>
+    <div class="eyebrow">Monitor del Congreso</div>
+    <h1>Miércoles 30 de diciembre de 2026</h1>
+  </div>
+  <div class="meta"><a href="archivo.html">Días anteriores</a> · Corrida 12:57 hs · 19/21 fuentes respondieron · <a href="#fuentes">2 caídas</a></div>
+</header>
+
+<section class="kpis" aria-label="Resumen">
+  <div class="panel kpi">
+    <div class="lbl">Notas sobre el Congreso</div>
+    <div class="val">40</div>
+      <div class="sub ">▼ -16% vs. promedio de 7 días (48)</div>
+  </div>
+  <div class="panel kpi"><div class="lbl">Temas</div><div class="val">25</div>
+    <div class="sub">9 cubiertos por 2+ medios</div></div>
+  <div class="panel kpi"><div class="lbl">Medios con cobertura</div><div class="val">12</div>
+    <div class="sub">incluye fuentes oficiales</div></div>
+  <div class="panel kpi alerta"><div class="lbl">Fuentes caídas</div>
+    <div class="val"><span class="icono" aria-hidden="true">!</span>2</div>
+    <div class="sub"><a href="#fuentes">ver cuáles</a></div></div>
+</section>
+
+<h2>Lo más cubierto</h2>
+<section class="top">
+  <article class="panel card primero">
+    <div class="card-head">
+      <span class="puesto">1</span>
+      <span class="cobertura"><b>5</b> medios
+        <span class="pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+</span>
+    </div>
+    <h3><a href="https://www.perfil.com/politica/se-cruzo-un-limite-un-diputado-de-la-libertad-avanza-acuso-a-karina-milei-de-traicionarlo-por-un-acuerdo-con-ignacio-torres-aCKZz1C9PQcO" target="_blank" rel="noopener">&#34;Se cruzó un límite&#34;: un diputado de La Libertad Avanza acusó a Karina Milei de traicionarlo por un acuerdo con Ignacio Torres</a></h3>
+<p class="bajada">El legislador sostuvo que la conducción nacional desconoció los acuerdos que habían establecido cuando se incorporó al proyecto de Javier Milei. Así, lo hizo en una carta titulada &#34;Roma sí paga traidores&#34;. Leer más</p>    <div class="chips">
+      <span class="chip"><span class="dot c1"></span>Diputados</span>
+      <span class="chip">Negociación política</span>
+    </div>
+    <div class="medios">
+<a href="https://www.perfil.com/politica/se-cruzo-un-limite-un-diputado-de-la-libertad-avanza-acuso-a-karina-milei-de-traicionarlo-por-un-acuerdo-con-ignacio-torres-aCKZz1C9PQcO" target="_blank" rel="noopener" title="&#34;Se cruzó un límite&#34;: un diputado de La Libertad Avanza acusó a Karina Milei de traicionarlo por un acuerdo con Ignacio Torres">Perfil ↗</a><a href="https://www.parlamentario.com/2026/12/30/la-libertad-avanza-vivio-su-ano-mas-fructifero-en-el-congreso-una-treintena-de-sesiones-y-mas-de-50-leyes-sancionadas/" target="_blank" rel="noopener" title="La Libertad Avanza vivió su año más fructífero en el Congreso: una treintena de sesiones y más de 50 leyes sancionadas">Parlamentario.com ↗</a><a href="https://www.ambito.com/politica/de-malvinas-al-acuerdo-eeuu-los-proyectos-que-quedaron-pendientes-el-congreso-2027-n6360772" target="_blank" rel="noopener" title="De Malvinas al acuerdo con EEUU: los proyectos que quedaron pendientes en el Congreso para 2027">Ámbito ↗</a><a href="https://www.infobae.com/politica/2026/12/30/preocupacion-en-la-libertad-avanza-por-un-posible-efecto-chubut-a-menos-de-un-ano-de-las-elecciones/" target="_blank" rel="noopener" title="Preocupación en La Libertad Avanza por un posible “efecto Chubut” a menos de un año de las elecciones">Infobae ↗</a><a href="https://www.lapoliticaonline.com/politica/tortoriello-desafia-a-karina-y-amenaza-con-romper-la-libertad-avanza-en-rio-negro/" target="_blank" rel="noopener" title="Tortoriello desafía a Karina y amenaza con romper La Libertad Avanza en Río Negro">La Política Online ↗</a>    </div>
+  </article>
+  <article class="panel card ">
+    <div class="card-head">
+      <span class="puesto">2</span>
+      <span class="cobertura"><b>3</b> medios
+        <span class="pips" aria-hidden="true"><i></i><i></i><i></i></span>
+</span>
+    </div>
+    <h3><a href="https://www.clarin.com/politica/declaraciones-milei-causa-libra-diputados-ampliaron-pedido-juicio-politico-sumaron-denuncias_0_h1Lqc6B6O7.html" target="_blank" rel="noopener">Tras las declaraciones de Milei sobre la causa $LIBRA, diputados ampliaron el pedido de juicio político y sumaron denuncias</a></h3>
+<p class="bajada">Legisladores de la Coalición Cívica presentaron una nueva denuncia ante la Procuraduría de Investigaciones Administrativas (PIA) mientras que el socialista Esteban Paulón amplió su pedido de juicio político.</p>    <div class="chips">
+      <span class="chip"><span class="dot c1"></span>Diputados</span>
+      <span class="chip">Negociación política</span>
+    </div>
+    <div class="medios">
+<a href="https://www.clarin.com/politica/declaraciones-milei-causa-libra-diputados-ampliaron-pedido-juicio-politico-sumaron-denuncias_0_h1Lqc6B6O7.html" target="_blank" rel="noopener" title="Tras las declaraciones de Milei sobre la causa $LIBRA, diputados ampliaron el pedido de juicio político y sumaron denuncias">Clarín ↗</a><a href="https://www.pagina12.com.ar/2026/12/30/milei-bajo-la-mira-por-cuba-la-oposicion-pidio-la-ampliacion-del-pedido-de-juicio-politico/" target="_blank" rel="noopener" title="Milei bajo la mira por Cuba: la oposición pidió la ampliación del pedido de juicio político">Página/12 ↗</a><a href="https://www.perfil.com/politica/caso-libra-denuncian-a-milei-ante-la-pia-tras-un-nuevo-reves-de-la-camara-federal-para-reabrir-la-causa-alKHb0u1ZBZA" target="_blank" rel="noopener" title="Caso $LIBRA: denuncian a Milei ante la PIA tras un nuevo revés de la Cámara Federal para reabrir la causa">Perfil ↗</a>    </div>
+  </article>
+  <article class="panel card ">
+    <div class="card-head">
+      <span class="puesto">3</span>
+      <span class="cobertura"><b>3</b> medios
+        <span class="pips" aria-hidden="true"><i></i><i></i><i></i></span>
+</span>
+    </div>
+    <h3><a href="https://tn.com.ar/politica/2026/12/29/tras-el-acuerdo-por-el-presupuesto-2027-la-justicia-dio-por-terminado-el-reclamo-iniciado-por-las-universidades/" target="_blank" rel="noopener">Tras el acuerdo por el Presupuesto 2027, la Justicia dio por terminado el reclamo iniciado por las universidades</a></h3>
+    <div class="chips">
+      <span class="chip"><span class="dot "></span>Sin determinar</span>
+      <span class="chip">Negociación política</span>
+<span class="chip proyecto">Presupuesto 2027</span>    </div>
+    <div class="medios">
+<a href="https://tn.com.ar/politica/2026/12/29/tras-el-acuerdo-por-el-presupuesto-2027-la-justicia-dio-por-terminado-el-reclamo-iniciado-por-las-universidades/" target="_blank" rel="noopener" title="Tras el acuerdo por el Presupuesto 2027, la Justicia dio por terminado el reclamo iniciado por las universidades">TN ↗</a><a href="https://www.letrap.com.ar/politica/buenos-aires-garate-se-quedo-presupuesto-2027-el-rechazo-opositor-tres-arroyos-n5429361" target="_blank" rel="noopener" title="Buenos Aires: Garate se quedó sin Presupuesto 2027 tras el rechazo opositor en Tres Arroyos">Letra P ↗</a><a href="https://www.clarin.com/politica/justicia-declaro-abstracto-reclamo-universidades-luego-acuerdo-presupuesto-2027_0_2RnMn4i6Jt.html" target="_blank" rel="noopener" title="La Justicia declaró abstracto el reclamo de las universidades luego del acuerdo por el Presupuesto 2027">Clarín ↗</a>    </div>
+  </article>
+  <article class="panel card ">
+    <div class="card-head">
+      <span class="puesto">4</span>
+      <span class="cobertura"><b>3</b> medios
+        <span class="pips" aria-hidden="true"><i></i><i></i><i></i></span>
+</span>
+    </div>
+    <h3><a href="https://www.parlamentario.com/2026/12/29/bullrich-hablo-del-diciembre-mas-tranquilo-en-mucho-tiempo/" target="_blank" rel="noopener">Bullrich habló del &#34;diciembre más tranquilo en mucho tiempo&#34;</a></h3>
+<p class="bajada">Así lo consideró la jefa de la bancada oficialista en el Senado, quien destacó el &#34;orden&#34; respecto a las calles y las cuentas públicas. La entrada Bullrich habló del &#34;diciembre más tranquilo en mucho tiempo&#34; se publicó primero en Parlamentario .</p>    <div class="chips">
+      <span class="chip"><span class="dot c2"></span>Senado</span>
+      <span class="chip">Negociación política</span>
+    </div>
+    <div class="medios">
+<a href="https://www.parlamentario.com/2026/12/29/bullrich-hablo-del-diciembre-mas-tranquilo-en-mucho-tiempo/" target="_blank" rel="noopener" title="Bullrich habló del &#34;diciembre más tranquilo en mucho tiempo&#34;">Parlamentario.com ↗</a><a href="https://www.perfil.com/politica/patricia-bullrich-hizo-un-balance-de-la-gestion-de-milei-el-diciembre-mas-tranquilo-en-mucho-tiempo-aDGFE6F5RAOO" target="_blank" rel="noopener" title="Patricia Bullrich hizo un balance de la gestión de Milei: &#34;El diciembre más tranquilo en mucho tiempo”">Perfil ↗</a><a href="https://www.ambito.com/politica/meta-2027-patricia-bullrich-lanzo-otra-senal-su-futuro-electoral-n6360607" target="_blank" rel="noopener" title="&#34;Meta 2027&#34;: Patricia Bullrich lanzó otra señal sobre su futuro electoral">Ámbito ↗</a>    </div>
+  </article>
+  <article class="panel card ">
+    <div class="card-head">
+      <span class="puesto">5</span>
+      <span class="cobertura"><b>2</b> medios
+        <span class="pips" aria-hidden="true"><i></i><i></i></span>
+</span>
+    </div>
+    <h3><a href="https://www.parlamentario.com/2026/12/29/se-promulgo-el-tratado-de-patentes-que-habia-pedido-estados-unidos/" target="_blank" rel="noopener">Se promulgó el Tratado de Patentes, que había pedido Estados Unidos</a></h3>
+<p class="bajada">Formó parte de las negociaciones entre el gobierno argentino y la administración de Donald Trump. La ley se sancionó en el Senado el 19 de noviembre, 28 años después de su primera aprobación. La entrada Se promulgó el Tratado de Patentes, que había pedido Estados Unidos se publicó primero en…</p>    <div class="chips">
+      <span class="chip"><span class="dot c2"></span>Senado</span>
+      <span class="chip">Negociación política</span>
+    </div>
+    <div class="medios">
+<a href="https://www.parlamentario.com/2026/12/29/se-promulgo-el-tratado-de-patentes-que-habia-pedido-estados-unidos/" target="_blank" rel="noopener" title="Se promulgó el Tratado de Patentes, que había pedido Estados Unidos">Parlamentario.com ↗</a><a href="https://www.clarin.com/politica/acuerdo-estados-unidos-tambalea-senado-motivos-puntos-sensibles_0_fERPt3gzjs.html" target="_blank" rel="noopener" title="El acuerdo con Estados Unidos tambalea en el Senado: cuáles son los motivos y sus puntos sensibles">Clarín ↗</a>    </div>
+  </article>
+</section>
+
+<h2>Agenda legislativa</h2>
+<div class="panel vacio">No hay sesiones ni reuniones de comisión publicadas para los próximos días.</div>
+<p class="meta" style="margin-top:8px"><span class="dot c1"></span> Diputados &nbsp; <span class="dot c2"></span> Senado &nbsp; <span class="dot c3"></span> Ambas / bicameral</p>
+
+<h2>Volumen</h2>
+<section class="graficos">
+  <div class="panel graf">
+    <h3>Notas sobre el Congreso por día</h3>
+    <div class="nota">Hoy contra los 7 días anteriores · promedio 48</div>
+    <div class="columnas" role="img" aria-label="Notas por día, últimos 8 días">
+      <div class="col  "
+           data-tip="Mi 23: 138 notas">
+        <div class="c" style="height: 100.0%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Ju 24: 48 notas">
+        <div class="c" style="height: 34.8%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Vi 25: 20 notas">
+        <div class="c" style="height: 14.5%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Sá 26: 26 notas">
+        <div class="c" style="height: 18.8%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Do 27: 20 notas">
+        <div class="c" style="height: 14.5%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Lu 28: 35 notas">
+        <div class="c" style="height: 25.4%"></div>
+      </div>
+      <div class="col  "
+           data-tip="Ma 29: 46 notas">
+        <div class="c" style="height: 33.3%"></div>
+      </div>
+      <div class="col hoy "
+           data-tip="Mi 30: 40 notas">
+<span class="cap">40</span>        <div class="c" style="height: 29.0%"></div>
+      </div>
+    </div>
+    <div class="ejes"><span class="">Mi 23</span><span class="">Ju 24</span><span class="">Vi 25</span><span class="">Sá 26</span><span class="">Do 27</span><span class="">Lu 28</span><span class="">Ma 29</span><span class="hoy">Hoy</span></div>
+  </div>
+
+  <div class="panel graf">
+    <h3>Notas por medio</h3>
+    <div class="nota">Hoy, con el promedio diario de los 7 días anteriores</div>
+<div class="leyenda"><span><i class="key-bar"></i>Hoy</span><span><i class="key-tick"></i>Promedio 7 días</span></div>    <div class="barras">
+      <span class="lbl" title="Perfil">Perfil</span>
+      <span class="track" data-tip="Perfil: 7 hoy · promedio 6.0">
+        <span class="bar" style="width: 92.5%"></span><span class="v">7</span>
+<span class="tick" style="left: calc(79.2% - 1px)"></span>      </span>
+      <span class="lbl" title="Parlamentario.com">Parlamentario.com</span>
+      <span class="track" data-tip="Parlamentario.com: 7 hoy · promedio 7.6">
+        <span class="bar" style="width: 92.5%"></span><span class="v">7</span>
+<span class="tick" style="left: calc(100.0% - 1px)"></span>      </span>
+      <span class="lbl" title="Clarín">Clarín</span>
+      <span class="track" data-tip="Clarín: 7 hoy · promedio 5.0">
+        <span class="bar" style="width: 92.5%"></span><span class="v">7</span>
+<span class="tick" style="left: calc(66.0% - 1px)"></span>      </span>
+      <span class="lbl" title="Infobae">Infobae</span>
+      <span class="track" data-tip="Infobae: 4 hoy · promedio 5.0">
+        <span class="bar" style="width: 52.8%"></span><span class="v">4</span>
+<span class="tick" style="left: calc(66.0% - 1px)"></span>      </span>
+      <span class="lbl" title="Letra P">Letra P</span>
+      <span class="track" data-tip="Letra P: 3 hoy · promedio 1.6">
+        <span class="bar" style="width: 39.6%"></span><span class="v">3</span>
+<span class="tick" style="left: calc(20.8% - 1px)"></span>      </span>
+      <span class="lbl" title="La Nación">La Nación</span>
+      <span class="track" data-tip="La Nación: 3 hoy · promedio 4.0">
+        <span class="bar" style="width: 39.6%"></span><span class="v">3</span>
+<span class="tick" style="left: calc(52.8% - 1px)"></span>      </span>
+      <span class="lbl" title="Ámbito">Ámbito</span>
+      <span class="track" data-tip="Ámbito: 2 hoy · promedio 3.3">
+        <span class="bar" style="width: 26.4%"></span><span class="v">2</span>
+<span class="tick" style="left: calc(43.4% - 1px)"></span>      </span>
+      <span class="lbl" title="Página/12">Página/12</span>
+      <span class="track" data-tip="Página/12: 2 hoy · promedio 3.0">
+        <span class="bar" style="width: 26.4%"></span><span class="v">2</span>
+<span class="tick" style="left: calc(39.6% - 1px)"></span>      </span>
+      <span class="lbl" title="TN">TN</span>
+      <span class="track" data-tip="TN: 2 hoy · promedio 2.6">
+        <span class="bar" style="width: 26.4%"></span><span class="v">2</span>
+<span class="tick" style="left: calc(34.0% - 1px)"></span>      </span>
+      <span class="lbl" title="La Política Online">La Política Online</span>
+      <span class="track" data-tip="La Política Online: 1 hoy · promedio 0.6">
+        <span class="bar" style="width: 13.2%"></span><span class="v">1</span>
+<span class="tick" style="left: calc(7.5% - 1px)"></span>      </span>
+      <span class="lbl" title="C5N">C5N</span>
+      <span class="track" data-tip="C5N: 1 hoy · promedio 1.0">
+        <span class="bar" style="width: 13.2%"></span><span class="v">1</span>
+<span class="tick" style="left: calc(13.2% - 1px)"></span>      </span>
+      <span class="lbl" title="Senado (prensa)">Senado (prensa)</span>
+      <span class="track" data-tip="Senado (prensa): 1 hoy · promedio 0.4">
+        <span class="bar" style="width: 13.2%"></span><span class="v">1</span>
+<span class="tick" style="left: calc(5.7% - 1px)"></span>      </span>
+    </div>
+  </div>
+
+  <div class="panel graf ancho">
+    <h3>Notas por tema</h3>
+    <div class="nota">Los 10 temas con más cobertura · el número entre paréntesis es la cantidad de medios</div>
+    <div class="barras">
+      <span class="lbl" title="&#34;Se cruzó un límite&#34;: un diputado de La Libertad Avanza acusó a Karina Milei de traicionarlo por un acuerdo con Ignacio Torres">1. &#34;Se cruzó un límite&#34;: un diputado de La Libertad Avanza acusó a Karina Milei de traicionarlo por un acuerdo con Ignacio Torres</span>
+      <span class="track" data-tip="&#34;Se cruzó un límite&#34;: un diputado de La Libertad Avanza acusó a Karina Milei de traicionarlo por un acuerdo con Ignacio Torres — 5 notas, 5 medios">
+        <span class="bar" style="width: 100.0%"></span><span class="v">5 (5)</span>
+      </span>
+      <span class="lbl" title="Tras las declaraciones de Milei sobre la causa $LIBRA, diputados ampliaron el pedido de juicio político y sumaron denuncias">2. Tras las declaraciones de Milei sobre la causa $LIBRA, diputados ampliaron el pedido de juicio político y sumaron denuncias</span>
+      <span class="track" data-tip="Tras las declaraciones de Milei sobre la causa $LIBRA, diputados ampliaron el pedido de juicio político y sumaron denuncias — 3 notas, 3 medios">
+        <span class="bar" style="width: 60.0%"></span><span class="v">3 (3)</span>
+      </span>
+      <span class="lbl" title="Tras el acuerdo por el Presupuesto 2027, la Justicia dio por terminado el reclamo iniciado por las universidades">3. Tras el acuerdo por el Presupuesto 2027, la Justicia dio por terminado el reclamo iniciado por las universidades</span>
+      <span class="track" data-tip="Tras el acuerdo por el Presupuesto 2027, la Justicia dio por terminado el reclamo iniciado por las universidades — 3 notas, 3 medios">
+        <span class="bar" style="width: 60.0%"></span><span class="v">3 (3)</span>
+      </span>
+      <span class="lbl" title="Bullrich habló del &#34;diciembre más tranquilo en mucho tiempo&#34;">4. Bullrich habló del &#34;diciembre más tranquilo en mucho tiempo&#34;</span>
+      <span class="track" data-tip="Bullrich habló del &#34;diciembre más tranquilo en mucho tiempo&#34; — 3 notas, 3 medios">
+        <span class="bar" style="width: 60.0%"></span><span class="v">3 (3)</span>
+      </span>
+      <span class="lbl" title="Se promulgó el Tratado de Patentes, que había pedido Estados Unidos">5. Se promulgó el Tratado de Patentes, que había pedido Estados Unidos</span>
+      <span class="track" data-tip="Se promulgó el Tratado de Patentes, que había pedido Estados Unidos — 2 notas, 2 medios">
+        <span class="bar" style="width: 40.0%"></span><span class="v">2 (2)</span>
+      </span>
+      <span class="lbl" title="Fernando de Andreis, mano derecha de Mauricio Macri, dijo que no es “un momento cómodo para ser dirigente del Pro”">6. Fernando de Andreis, mano derecha de Mauricio Macri, dijo que no es “un momento cómodo para ser dirigente del Pro”</span>
+      <span class="track" data-tip="Fernando de Andreis, mano derecha de Mauricio Macri, dijo que no es “un momento cómodo para ser dirigente del Pro” — 2 notas, 2 medios">
+        <span class="bar" style="width: 40.0%"></span><span class="v">2 (2)</span>
+      </span>
+      <span class="lbl" title="Anabel Fernández Sagasti y un proyecto para regular la IA en campañas electorales: &#34;El voto debe ser una decisión de los argentinos&#34;">7. Anabel Fernández Sagasti y un proyecto para regular la IA en campañas electorales: &#34;El voto debe ser una decisión de los argentinos&#34;</span>
+      <span class="track" data-tip="Anabel Fernández Sagasti y un proyecto para regular la IA en campañas electorales: &#34;El voto debe ser una decisión de los argentinos&#34; — 2 notas, 2 medios">
+        <span class="bar" style="width: 40.0%"></span><span class="v">2 (2)</span>
+      </span>
+      <span class="lbl" title="Chubut: desplazado por la conducción libertaria, Treffinger no resigna su intención de competir por la gobernación">8. Chubut: desplazado por la conducción libertaria, Treffinger no resigna su intención de competir por la gobernación</span>
+      <span class="track" data-tip="Chubut: desplazado por la conducción libertaria, Treffinger no resigna su intención de competir por la gobernación — 2 notas, 2 medios">
+        <span class="bar" style="width: 40.0%"></span><span class="v">2 (2)</span>
+      </span>
+      <span class="lbl" title="Desde el sector de discapacidad cruzaron a Milei: “La nueva ley no fue un logro de su Gobierno”">9. Desde el sector de discapacidad cruzaron a Milei: “La nueva ley no fue un logro de su Gobierno”</span>
+      <span class="track" data-tip="Desde el sector de discapacidad cruzaron a Milei: “La nueva ley no fue un logro de su Gobierno” — 2 notas, 2 medios">
+        <span class="bar" style="width: 40.0%"></span><span class="v">2 (2)</span>
+      </span>
+      <span class="lbl" title="¿Qué dictaminó un juez sobre el embargo a Floyd Mayweather? Un acreedor no podrá cobrarlo aún, pero otros instan al boxeador a declararse en bancarrota ante el IRS por una deuda de US$15,7 millones">10. ¿Qué dictaminó un juez sobre el embargo a Floyd Mayweather? Un acreedor no podrá cobrarlo aún, pero otros instan al boxeador a declararse en bancarrota ante el IRS por una deuda de US$15,7 millones</span>
+      <span class="track" data-tip="¿Qué dictaminó un juez sobre el embargo a Floyd Mayweather? Un acreedor no podrá cobrarlo aún, pero otros instan al boxeador a declararse en bancarrota ante el IRS por una deuda de US$15,7 millones — 1 nota, 1 medio">
+        <span class="bar" style="width: 20.0%"></span><span class="v">1 (1)</span>
+      </span>
+    </div>
+  </div>
+</section>
+
+<h2>Todas las notas</h2>
+<section class="panel">
+  <div class="filtros">
+    <select id="f-camara" aria-label="Cámara"><option value="">Todas las cámaras</option><option>Diputados</option><option>Senado</option><option>Ambas</option><option>Sin determinar</option></select>
+    <select id="f-tipo" aria-label="Tipo"><option value="">Todos los tipos</option><option>Comisión</option><option>Negociación política</option><option>Otro</option><option>Proyecto</option><option>Veto / DNU</option></select>
+    <select id="f-medio" aria-label="Medio"><option value="">Todos los medios</option><option>C5N</option><option>Clarín</option><option>Infobae</option><option>La Nación</option><option>La Política Online</option><option>Letra P</option><option>Parlamentario.com</option><option>Perfil</option><option>Página/12</option><option>Senado (prensa)</option><option>TN</option><option>Ámbito</option></select>
+    <input id="f-texto" type="search" placeholder="Buscar en títulos…" aria-label="Buscar">
+    <span class="cuenta" id="cuenta"></span>
+  </div>
+  <div class="tabla-wrap">
+  <table id="tabla">
+    <thead><tr><th>Tema</th><th>Hora</th><th>Medio</th><th>Nota</th><th>Cámara</th><th>Tipo</th></tr></thead>
+    <tbody>
+      <tr class="" data-camara="Diputados" data-tipo="Negociación política" data-medio="Perfil" data-texto="&#34;se cruzó un límite&#34;: un diputado de la libertad avanza acusó a karina milei de traicionarlo por un acuerdo con ignacio torres el legislador sostuvo que la conducción nacional desconoció los acuerdos que habían establecido cuando se incorporó al proyecto de javier milei. así, lo hizo en una carta titulada &#34;roma sí paga traidores&#34;. leer más ">
+        <td class="tema-col"><b>1</b> · 5 medios</td>
+        <td class="num">13:31</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/se-cruzo-un-limite-un-diputado-de-la-libertad-avanza-acuso-a-karina-milei-de-traicionarlo-por-un-acuerdo-con-ignacio-torres-aCKZz1C9PQcO" target="_blank" rel="noopener">&#34;Se cruzó un límite&#34;: un diputado de La Libertad Avanza acusó a Karina Milei de traicionarlo por un acuerdo con Ignacio Torres</a><div class="baj">El legislador sostuvo que la conducción nacional desconoció los acuerdos que habían establecido cuando se incorporó al proyecto de Javier Milei. Así, lo hizo en una carta titulada &#34;Roma sí paga traidores&#34;. Leer más</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Negociación política" data-medio="Parlamentario.com" data-texto="la libertad avanza vivió su año más fructífero en el congreso: una treintena de sesiones y más de 50 leyes sancionadas el gobierno consiguió aprobar reformas significativas y normas clave para su gestión. acuerdos con sectores aliados y giros en algunos temas. también se aprobaron más de 200 designaciones judiciales. un repaso detallado sobre lo que pasó dentro de los recintos en 2026. la entrada la libertad avanza… ">
+        <td class="tema-col"></td>
+        <td class="num">11:20</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/30/la-libertad-avanza-vivio-su-ano-mas-fructifero-en-el-congreso-una-treintena-de-sesiones-y-mas-de-50-leyes-sancionadas/" target="_blank" rel="noopener">La Libertad Avanza vivió su año más fructífero en el Congreso: una treintena de sesiones y más de 50 leyes sancionadas</a><div class="baj">El Gobierno consiguió aprobar reformas significativas y normas clave para su gestión. Acuerdos con sectores aliados y giros en algunos temas. También se aprobaron más de 200 designaciones judiciales. Un repaso detallado sobre lo que pasó dentro de los recintos en 2026. La entrada La Libertad Avanza…</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Negociación política" data-medio="Ámbito" data-texto="de malvinas al acuerdo con eeuu: los proyectos que quedaron pendientes en el congreso para 2027 termina el 2026 y con él el período de sesiones extraordinarias convocado por el presidente javier milei. si bien la libertad avanza tuvo un saldo favorable en lo parlamentario, algunos proyectos de peso quedaron a mitad de camino. otros, que fueron anunciados incluso por cadena nacional, jamás se… ">
+        <td class="tema-col"></td>
+        <td class="num">08:37</td>
+        <td>Ámbito</td>
+        <td><a href="https://www.ambito.com/politica/de-malvinas-al-acuerdo-eeuu-los-proyectos-que-quedaron-pendientes-el-congreso-2027-n6360772" target="_blank" rel="noopener">De Malvinas al acuerdo con EEUU: los proyectos que quedaron pendientes en el Congreso para 2027</a><div class="baj">Termina el 2026 y con él el período de sesiones extraordinarias convocado por el presidente Javier Milei. Si bien La Libertad Avanza tuvo un saldo favorable en lo parlamentario, algunos proyectos de peso quedaron a mitad de camino. Otros, que fueron anunciados incluso por Cadena Nacional, jamás se…</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Negociación política" data-medio="Infobae" data-texto="preocupación en la libertad avanza por un posible “efecto chubut” a menos de un año de las elecciones el conflicto en la provincia del sur expuso el costo de los acuerdos que impulsa karina milei con gobernadores aliados, mientras otros distritos esperan definiciones y podrían repetir la misma tensión ">
+        <td class="tema-col"></td>
+        <td class="num">03:21</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/12/30/preocupacion-en-la-libertad-avanza-por-un-posible-efecto-chubut-a-menos-de-un-ano-de-las-elecciones/" target="_blank" rel="noopener">Preocupación en La Libertad Avanza por un posible “efecto Chubut” a menos de un año de las elecciones</a><div class="baj">El conflicto en la provincia del sur expuso el costo de los acuerdos que impulsa Karina Milei con gobernadores aliados, mientras otros distritos esperan definiciones y podrían repetir la misma tensión</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Negociación política" data-medio="La Política Online" data-texto="tortoriello desafía a karina y amenaza con romper la libertad avanza en río negro el diputado nacional quiere ser candidato a gobernador como sea. si no le dan el sello presidencial, competirá por su partido creo río negro. los antecedentes de la región que lo preocupan. ">
+        <td class="tema-col"></td>
+        <td class="num">17:27</td>
+        <td>La Política Online</td>
+        <td><a href="https://www.lapoliticaonline.com/politica/tortoriello-desafia-a-karina-y-amenaza-con-romper-la-libertad-avanza-en-rio-negro/" target="_blank" rel="noopener">Tortoriello desafía a Karina y amenaza con romper La Libertad Avanza en Río Negro</a><div class="baj">El diputado nacional quiere ser candidato a gobernador como sea. Si no le dan el sello presidencial, competirá por su partido CREO Río Negro. Los antecedentes de la región que lo preocupan.</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Negociación política" data-medio="Clarín" data-texto="tras las declaraciones de milei sobre la causa $libra, diputados ampliaron el pedido de juicio político y sumaron denuncias legisladores de la coalición cívica presentaron una nueva denuncia ante la procuraduría de investigaciones administrativas (pia) mientras que el socialista esteban paulón amplió su pedido de juicio político. ">
+        <td class="tema-col"><b>2</b> · 3 medios</td>
+        <td class="num">17:59</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/politica/declaraciones-milei-causa-libra-diputados-ampliaron-pedido-juicio-politico-sumaron-denuncias_0_h1Lqc6B6O7.html" target="_blank" rel="noopener">Tras las declaraciones de Milei sobre la causa $LIBRA, diputados ampliaron el pedido de juicio político y sumaron denuncias</a><div class="baj">Legisladores de la Coalición Cívica presentaron una nueva denuncia ante la Procuraduría de Investigaciones Administrativas (PIA) mientras que el socialista Esteban Paulón amplió su pedido de juicio político.</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Negociación política" data-medio="Página/12" data-texto="milei bajo la mira por cuba: la oposición pidió la ampliación del pedido de juicio político  ">
+        <td class="tema-col"></td>
+        <td class="num">00:14</td>
+        <td>Página/12</td>
+        <td><a href="https://www.pagina12.com.ar/2026/12/30/milei-bajo-la-mira-por-cuba-la-oposicion-pidio-la-ampliacion-del-pedido-de-juicio-politico/" target="_blank" rel="noopener">Milei bajo la mira por Cuba: la oposición pidió la ampliación del pedido de juicio político</a></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Negociación política" data-medio="Perfil" data-texto="caso $libra: denuncian a milei ante la pia tras un nuevo revés de la cámara federal para reabrir la causa los diputados maximiliano ferraro y mónica frade presentaron un escrito ante la fiscalía anticorrupción y pidieron citar a guillermo francos. en paralelo, la sala i volvió a bloquear el intento del organismo de reabrir la investigación contra el presidente y su hermana. leer más ">
+        <td class="tema-col"></td>
+        <td class="num">13:39</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/caso-libra-denuncian-a-milei-ante-la-pia-tras-un-nuevo-reves-de-la-camara-federal-para-reabrir-la-causa-alKHb0u1ZBZA" target="_blank" rel="noopener">Caso $LIBRA: denuncian a Milei ante la PIA tras un nuevo revés de la Cámara Federal para reabrir la causa</a><div class="baj">Los diputados Maximiliano Ferraro y Mónica Frade presentaron un escrito ante la fiscalía anticorrupción y pidieron citar a Guillermo Francos. En paralelo, la Sala I volvió a bloquear el intento del organismo de reabrir la investigación contra el Presidente y su hermana. Leer más</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Negociación política" data-medio="TN" data-texto="tras el acuerdo por el presupuesto 2027, la justicia dio por terminado el reclamo iniciado por las universidades  presupuesto 2027">
+        <td class="tema-col"><b>3</b> · 3 medios<br>Presupuesto 2027</td>
+        <td class="num">15:55</td>
+        <td>TN</td>
+        <td><a href="https://tn.com.ar/politica/2026/12/29/tras-el-acuerdo-por-el-presupuesto-2027-la-justicia-dio-por-terminado-el-reclamo-iniciado-por-las-universidades/" target="_blank" rel="noopener">Tras el acuerdo por el Presupuesto 2027, la Justicia dio por terminado el reclamo iniciado por las universidades</a></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Sin determinar" data-tipo="Negociación política" data-medio="Letra P" data-texto="buenos aires: garate se quedó sin presupuesto 2027 tras el rechazo opositor en tres arroyos  presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">18:05</td>
+        <td>Letra P</td>
+        <td><a href="https://www.letrap.com.ar/politica/buenos-aires-garate-se-quedo-presupuesto-2027-el-rechazo-opositor-tres-arroyos-n5429361" target="_blank" rel="noopener">Buenos Aires: Garate se quedó sin Presupuesto 2027 tras el rechazo opositor en Tres Arroyos</a></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Sin determinar" data-tipo="Negociación política" data-medio="Clarín" data-texto="la justicia declaró abstracto el reclamo de las universidades luego del acuerdo por el presupuesto 2027  presupuesto 2027">
+        <td class="tema-col"></td>
+        <td class="num">16:54</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/politica/justicia-declaro-abstracto-reclamo-universidades-luego-acuerdo-presupuesto-2027_0_2RnMn4i6Jt.html" target="_blank" rel="noopener">La Justicia declaró abstracto el reclamo de las universidades luego del acuerdo por el Presupuesto 2027</a></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Negociación política" data-medio="Parlamentario.com" data-texto="bullrich habló del &#34;diciembre más tranquilo en mucho tiempo&#34; así lo consideró la jefa de la bancada oficialista en el senado, quien destacó el &#34;orden&#34; respecto a las calles y las cuentas públicas. la entrada bullrich habló del &#34;diciembre más tranquilo en mucho tiempo&#34; se publicó primero en parlamentario . ">
+        <td class="tema-col"><b>4</b> · 3 medios</td>
+        <td class="num">15:37</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/29/bullrich-hablo-del-diciembre-mas-tranquilo-en-mucho-tiempo/" target="_blank" rel="noopener">Bullrich habló del &#34;diciembre más tranquilo en mucho tiempo&#34;</a><div class="baj">Así lo consideró la jefa de la bancada oficialista en el Senado, quien destacó el &#34;orden&#34; respecto a las calles y las cuentas públicas. La entrada Bullrich habló del &#34;diciembre más tranquilo en mucho tiempo&#34; se publicó primero en Parlamentario .</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Senado" data-tipo="Negociación política" data-medio="Perfil" data-texto="patricia bullrich hizo un balance de la gestión de milei: &#34;el diciembre más tranquilo en mucho tiempo” la senadora reivindicó la política de seguridad del gobierno, destacó el orden en las calles y anticipó sus objetivos de cara a 2027. leer más ">
+        <td class="tema-col"></td>
+        <td class="num">14:04</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/patricia-bullrich-hizo-un-balance-de-la-gestion-de-milei-el-diciembre-mas-tranquilo-en-mucho-tiempo-aDGFE6F5RAOO" target="_blank" rel="noopener">Patricia Bullrich hizo un balance de la gestión de Milei: &#34;El diciembre más tranquilo en mucho tiempo”</a><div class="baj">La senadora reivindicó la política de seguridad del Gobierno, destacó el orden en las calles y anticipó sus objetivos de cara a 2027. Leer más</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Senado" data-tipo="Negociación política" data-medio="Ámbito" data-texto="&#34;meta 2027&#34;: patricia bullrich lanzó otra señal sobre su futuro electoral la jefa del bloque de la libertad avanza en el senado definió a diciembre como &#34;el más tranquilo en mucho tiempo&#34; y destacó el orden en las calles y el equilibrio fiscal. ">
+        <td class="tema-col"></td>
+        <td class="num">13:25</td>
+        <td>Ámbito</td>
+        <td><a href="https://www.ambito.com/politica/meta-2027-patricia-bullrich-lanzo-otra-senal-su-futuro-electoral-n6360607" target="_blank" rel="noopener">&#34;Meta 2027&#34;: Patricia Bullrich lanzó otra señal sobre su futuro electoral</a><div class="baj">La jefa del bloque de La Libertad Avanza en el Senado definió a diciembre como &#34;el más tranquilo en mucho tiempo&#34; y destacó el orden en las calles y el equilibrio fiscal.</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Negociación política" data-medio="Parlamentario.com" data-texto="se promulgó el tratado de patentes, que había pedido estados unidos formó parte de las negociaciones entre el gobierno argentino y la administración de donald trump. la ley se sancionó en el senado el 19 de noviembre, 28 años después de su primera aprobación. la entrada se promulgó el tratado de patentes, que había pedido estados unidos se publicó primero en… ">
+        <td class="tema-col"><b>5</b> · 2 medios</td>
+        <td class="num">15:47</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/29/se-promulgo-el-tratado-de-patentes-que-habia-pedido-estados-unidos/" target="_blank" rel="noopener">Se promulgó el Tratado de Patentes, que había pedido Estados Unidos</a><div class="baj">Formó parte de las negociaciones entre el gobierno argentino y la administración de Donald Trump. La ley se sancionó en el Senado el 19 de noviembre, 28 años después de su primera aprobación. La entrada Se promulgó el Tratado de Patentes, que había pedido Estados Unidos se publicó primero en…</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Senado" data-tipo="Negociación política" data-medio="Clarín" data-texto="el acuerdo con estados unidos tambalea en el senado: cuáles son los motivos y sus puntos sensibles  ">
+        <td class="tema-col"></td>
+        <td class="num">12:07</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/politica/acuerdo-estados-unidos-tambalea-senado-motivos-puntos-sensibles_0_fERPt3gzjs.html" target="_blank" rel="noopener">El acuerdo con Estados Unidos tambalea en el Senado: cuáles son los motivos y sus puntos sensibles</a></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Otro" data-medio="La Nación" data-texto="fernando de andreis, mano derecha de mauricio macri, dijo que no es “un momento cómodo para ser dirigente del pro” en un mensaje de fin de año, el diputado y secretario general del partido le atribuyó esta incomodidad al surgimiento de la libertad avanza; ratificó su ambición de gobernar la ciudad ">
+        <td class="tema-col"><b>6</b> · 2 medios</td>
+        <td class="num">12:05</td>
+        <td>La Nación</td>
+        <td><a href="https://www.lanacion.com.ar/politica/fernando-de-andreis-mano-derecha-de-mauricio-macri-dijo-que-no-es-un-momento-comodo-para-ser-nid30122026/" target="_blank" rel="noopener">Fernando de Andreis, mano derecha de Mauricio Macri, dijo que no es “un momento cómodo para ser dirigente del Pro”</a><div class="baj">En un mensaje de fin de año, el diputado y secretario general del partido le atribuyó esta incomodidad al surgimiento de La Libertad Avanza; ratificó su ambición de gobernar la Ciudad</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="" data-camara="Diputados" data-tipo="Otro" data-medio="Letra P" data-texto="mauricio macri libera a sus intendentes y gabriel bornoroni avanza sobre el pro de córdoba  ">
+        <td class="tema-col"></td>
+        <td class="num">11:48</td>
+        <td>Letra P</td>
+        <td><a href="https://www.letrap.com.ar/politica/mauricio-macri-libera-sus-intendentes-y-gabriel-bornoroni-avanza-el-pro-cordoba-n5429367" target="_blank" rel="noopener">Mauricio Macri libera a sus intendentes y Gabriel Bornoroni avanza sobre el PRO de Córdoba</a></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Proyecto" data-medio="Parlamentario.com" data-texto="anabel fernández sagasti y un proyecto para regular la ia en campañas electorales: &#34;el voto debe ser una decisión de los argentinos&#34; la senadora mendocina reaccionó a una nota de opinión que invocaba a la ia y condicionaba el voto entre cornejo, petri y el pj. el proyecto de ley tiene único giro y designa a la cne como autoridad de aplicación. la entrada anabel fernández sagasti y un proyecto para regular la ia en campañas… ">
+        <td class="tema-col"><b>7</b> · 2 medios</td>
+        <td class="num">17:53</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/29/anabel-fernandez-sagasti-y-un-proyecto-para-regular-la-ia-en-campanas-electorales-el-voto-debe-ser-una-decision-de-los-argentinos/" target="_blank" rel="noopener">Anabel Fernández Sagasti y un proyecto para regular la IA en campañas electorales: &#34;El voto debe ser una decisión de los argentinos&#34;</a><div class="baj">La senadora mendocina reaccionó a una nota de opinión que invocaba a la IA y condicionaba el voto entre Cornejo, Petri y el PJ. El proyecto de ley tiene único giro y designa a la CNE como autoridad de aplicación. La entrada Anabel Fernández Sagasti y un proyecto para regular la IA en campañas…</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="" data-camara="Senado" data-tipo="Proyecto" data-medio="Página/12" data-texto="en china debaten un proyecto de ley de ia  ">
+        <td class="tema-col"></td>
+        <td class="num">00:14</td>
+        <td>Página/12</td>
+        <td><a href="https://www.pagina12.com.ar/2026/12/29/en-china-debaten-un-proyecto-de-ley-de-ia/" target="_blank" rel="noopener">En China debaten un proyecto de ley de IA</a></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Ambas" data-tipo="Negociación política" data-medio="Infobae" data-texto="chubut: desplazado por la conducción libertaria, treffinger no resigna su intención de competir por la gobernación la casa rosada selló un acuerdo electoral con el gobernador ignacio torres e intervino la libertad avanza en la provincia para desactivar la candidatura del diputado nacional. ahora, el legislador evalúa competir con un sello alternativo ">
+        <td class="tema-col"><b>8</b> · 2 medios</td>
+        <td class="num">18:50</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/12/29/chubut-desplazado-por-la-conduccion-libertaria-treffinger-no-resigna-su-intencion-de-competir-por-la-gobernacion/" target="_blank" rel="noopener">Chubut: desplazado por la conducción libertaria, Treffinger no resigna su intención de competir por la gobernación</a><div class="baj">La Casa Rosada selló un acuerdo electoral con el gobernador Ignacio Torres e intervino La Libertad Avanza en la provincia para desactivar la candidatura del diputado nacional. Ahora, el legislador evalúa competir con un sello alternativo</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="" data-camara="Ambas" data-tipo="Negociación política" data-medio="Perfil" data-texto="quién es el diputado libertario al que le bajaron su candidatura a gobernador césar treffinger dijo que le ofrecieron competir por una banca en el senado a cambio de apoyar la reelección de nacho torres en chubut. qué respondió. leer más ">
+        <td class="tema-col"></td>
+        <td class="num">15:25</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/quien-es-el-diputado-libertario-al-que-le-bajaron-su-candidatura-a-gobernador-aNqcO2p6nRJt" target="_blank" rel="noopener">Quién es el diputado libertario al que le bajaron su candidatura a gobernador</a><div class="baj">César Treffinger dijo que le ofrecieron competir por una banca en el Senado a cambio de apoyar la reelección de Nacho Torres en Chubut. Qué respondió. Leer más</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Otro" data-medio="Parlamentario.com" data-texto="desde el sector de discapacidad cruzaron a milei: “la nueva ley no fue un logro de su gobierno” el foro permanente de discapacidad cuestionó las declaraciones del presidente durante una entrevista con pedro rosemblat. denunció que el ejecutivo intentó obstaculizar la sanción de la norma y advirtió que los fondos previstos en el presupuesto 2027 son insuficientes para garantizar su… emergencia en discapacidad">
+        <td class="tema-col"><b>9</b> · 2 medios<br>Emergencia en discapacidad</td>
+        <td class="num">18:18</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/29/desde-el-sector-de-discapacidad-cruzaron-a-milei-la-nueva-ley-no-fue-un-logro-de-su-gobierno/" target="_blank" rel="noopener">Desde el sector de discapacidad cruzaron a Milei: “La nueva ley no fue un logro de su Gobierno”</a><div class="baj">El Foro Permanente de Discapacidad cuestionó las declaraciones del presidente durante una entrevista con Pedro Rosemblat. Denunció que el Ejecutivo intentó obstaculizar la sanción de la norma y advirtió que los fondos previstos en el Presupuesto 2027 son insuficientes para garantizar su…</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="" data-camara="Sin determinar" data-tipo="Otro" data-medio="Perfil" data-texto="el foro permanente de discapacidad cuestionó los dichos de milei en la entrevista con rosemblat la entidad aseguró que el presidente “se adjudicó la nueva ley de discapacidad como fruto de su gestión”, pero dejó en claro que “esto no fue así”. leer más emergencia en discapacidad">
+        <td class="tema-col"></td>
+        <td class="num">16:29</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/nea/el-foro-permanente-de-discapacidad-cuestiono-los-dichos-de-milei-en-la-entrevista-con-rosemblat-acK3I1c8U1Tu" target="_blank" rel="noopener">El Foro Permanente de Discapacidad cuestionó los dichos de Milei en la entrevista con Rosemblat</a><div class="baj">La entidad aseguró que el presidente “se adjudicó la nueva ley de discapacidad como fruto de su gestión”, pero dejó en claro que “esto no fue así”. Leer más</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Comisión" data-medio="Clarín" data-texto="¿qué dictaminó un juez sobre el embargo a floyd mayweather? un acreedor no podrá cobrarlo aún, pero otros instan al boxeador a declararse en bancarrota ante el irs por una deuda de us$15,7 millones  ">
+        <td class="tema-col"><b>10</b> · 1 medio</td>
+        <td class="num">11:33</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/estados-unidos/dictamino-juez-embargo-floyd-mayweather-acreedor-podra-cobrarlo-instan-boxeador-declararse-bancarrota-irs-deuda-us157-millones_0_KOCwBY0ZI5.html" target="_blank" rel="noopener">¿Qué dictaminó un juez sobre el embargo a Floyd Mayweather? Un acreedor no podrá cobrarlo aún, pero otros instan al boxeador a declararse en bancarrota ante el IRS por una deuda de US$15,7 millones</a></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Comisión</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Negociación política" data-medio="Letra P" data-texto="una senadora de la rioja postula a quintela presidente, pero el gobernador se armó una cuenta de linkedin  ">
+        <td class="tema-col"><b>11</b> · 1 medio</td>
+        <td class="num">11:24</td>
+        <td>Letra P</td>
+        <td><a href="https://www.letrap.com.ar/politica/una-senadora-la-rioja-postula-quintela-presidente-pero-el-gobernador-se-armo-una-cuenta-linkedin-n5429377" target="_blank" rel="noopener">Una senadora de La Rioja postula a Quintela presidente, pero el gobernador se armó una cuenta de LinkedIn</a></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Comisión" data-medio="La Nación" data-texto="dólar blue: el “gs7” del banco central, el rol de migueles y un exconcejal alineado con sergio massa el dictamen del fiscal picardi rescata los mensajes de un grupo de whatsapp de funcionarios del bcra; uno de los citados es un dirigente del frente renovador ">
+        <td class="tema-col"><b>12</b> · 1 medio</td>
+        <td class="num">09:25</td>
+        <td>La Nación</td>
+        <td><a href="https://www.lanacion.com.ar/politica/dolar-blue-el-gs7-del-banco-central-el-rol-de-migueles-y-un-exconcejal-alineado-con-sergio-massa-nid30122026/" target="_blank" rel="noopener">Dólar blue: el “GS7” del Banco Central, el rol de Migueles y un exconcejal alineado con Sergio Massa</a><div class="baj">El dictamen del fiscal Picardi rescata los mensajes de un grupo de WhatsApp de funcionarios del BCRA; uno de los citados es un dirigente del Frente Renovador</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Comisión</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Otro" data-medio="La Nación" data-texto="rumbo a 2027: el mapa de vínculos de villarruel con el peronismo en vísperas de un año electoral la vicepresidenta rompió un silencio mediático de más de dos años y reivindicó su perfil nacionalista, católico y productivista; los lazos que tejió con el justicialismo desde su llegada al senado ">
+        <td class="tema-col"><b>13</b> · 1 medio</td>
+        <td class="num">08:19</td>
+        <td>La Nación</td>
+        <td><a href="https://www.lanacion.com.ar/politica/rumbo-a-2027-el-mapa-de-vinculos-de-villarruel-con-el-peronismo-en-visperas-de-un-ano-electoral-nid30122026/" target="_blank" rel="noopener">Rumbo a 2027: el mapa de vínculos de Villarruel con el peronismo en vísperas de un año electoral</a><div class="baj">La vicepresidenta rompió un silencio mediático de más de dos años y reivindicó su perfil nacionalista, católico y productivista; los lazos que tejió con el justicialismo desde su llegada al Senado</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Negociación política" data-medio="Infobae" data-texto="senado: cómo se repartió el récord de acuerdos de 2026 entre jueces, militares y diplomáticos infobae adelantó días atrás el pico de pliegos que logró el oficialismo libertario en la cámara alta, en consenso con la oposición dialoguista. diferenciación por cargos y género dentro de cada sección ">
+        <td class="tema-col"><b>14</b> · 1 medio</td>
+        <td class="num">03:22</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/12/30/senado-como-se-repartio-el-record-de-acuerdos-de-2026-entre-jueces-militares-y-diplomaticos/" target="_blank" rel="noopener">Senado: cómo se repartió el récord de acuerdos de 2026 entre jueces, militares y diplomáticos</a><div class="baj">Infobae adelantó días atrás el pico de pliegos que logró el oficialismo libertario en la Cámara alta, en consenso con la oposición dialoguista. Diferenciación por cargos y género dentro de cada sección</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Negociación política</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Proyecto" data-medio="Infobae" data-texto="cuáles son los proyectos legislativos que deberá retomar el gobierno tras el receso de verano con la mira puesta en el año electoral, el oficialismo busca cerrar una agenda de temas postergados: desde el pacto comercial con la administración trump hasta los pliegos de magistrados aún pendientes de aprobación ">
+        <td class="tema-col"><b>15</b> · 1 medio</td>
+        <td class="num">03:22</td>
+        <td>Infobae</td>
+        <td><a href="https://www.infobae.com/politica/2026/12/30/cuales-son-los-proyectos-legislativos-que-debera-retomar-el-gobierno-tras-el-receso-de-verano/" target="_blank" rel="noopener">Cuáles son los proyectos legislativos que deberá retomar el Gobierno tras el receso de verano</a><div class="baj">Con la mira puesta en el año electoral, el oficialismo busca cerrar una agenda de temas postergados: desde el pacto comercial con la administración Trump hasta los pliegos de magistrados aún pendientes de aprobación</div></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Proyecto" data-medio="Clarín" data-texto="visas h-1b en estados unidos: impulsan un proyecto con multas de hasta 250.000 dólares y prohibiciones para las empresas  ">
+        <td class="tema-col"><b>16</b> · 1 medio</td>
+        <td class="num">00:21</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/estados-unidos/visas-h-1b-estados-unidos-impulsan-proyecto-multas-250000-dolares-prohibiciones-empresas_0_3Eurw6mnZk.html" target="_blank" rel="noopener">Visas H-1B en Estados Unidos: impulsan un proyecto con multas de hasta 250.000 dólares y prohibiciones para las empresas</a></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Otro" data-medio="Perfil" data-texto="gerardo zamora: &#34;este modelo concentra riqueza en pocos, no votamos ninguna ley favorable a la gente&#34; en diálogo con marcelo fernández, en el programa &#39;inteligencia empresarial&#39;, el senador y exgobernador santiagueño cuestionó el rumbo económico y la baja del consumo y la inversión negativa. &#34;por ahora no soy candidato&#34;, destacó sobre las elecciones 2027. leer más ">
+        <td class="tema-col"><b>17</b> · 1 medio</td>
+        <td class="num">23:51</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/economia/gerardo-zamora-este-modelo-concentra-riqueza-en-pocos-no-votamos-ninguna-ley-favorable-a-la-gente-aorZe0i1wLCJ" target="_blank" rel="noopener">Gerardo Zamora: &#34;Este modelo concentra riqueza en pocos, no votamos ninguna ley favorable a la gente&#34;</a><div class="baj">En diálogo con Marcelo Fernández, en el programa &#39;Inteligencia empresarial&#39;, el senador y exgobernador santiagueño cuestionó el rumbo económico y la baja del consumo y la inversión negativa. &#34;Por ahora no soy candidato&#34;, destacó sobre las elecciones 2027. Leer más</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Otro" data-medio="TN" data-texto="un diputado quiere unificar el criterio sobre las condenas perpetuas y establecer un límite de 52 años y medio  ">
+        <td class="tema-col"><b>18</b> · 1 medio</td>
+        <td class="num">20:56</td>
+        <td>TN</td>
+        <td><a href="https://tn.com.ar/politica/2026/12/29/un-diputados-quiere-unificar-el-criterio-sobre-las-condenas-perpetuas-y-establecer-un-limite-de-52-anos-y-medio/" target="_blank" rel="noopener">Un diputado quiere unificar el criterio sobre las condenas perpetuas y establecer un límite de 52 años y medio</a></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Otro" data-medio="Clarín" data-texto="martín menem, contra villarruel: “perdió la lealtad con sus ideas y lo que vino a defender”  ">
+        <td class="tema-col"><b>19</b> · 1 medio</td>
+        <td class="num">18:14</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/videos/martin-menem-villarruel-perdio-lealtad-ideas-vino-defender_3_tJOO2WeoMm.html" target="_blank" rel="noopener">Martín Menem, contra Villarruel: “Perdió la lealtad con sus ideas y lo que vino a defender”</a></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Ambas" data-tipo="Proyecto" data-medio="Perfil" data-texto="un proyecto de cornejo para restringir el acceso a la información pública profundizó la interna con petri la iniciativa del gobernador mendocino obtuvo media sanción en la cámara de diputados provincial y generó el rechazo de adepa y fopea, que advirtieron sobre posibles restricciones al derecho de acceso a la información pública. el oficialismo postergó su tratamiento en el senado hasta febrero. leer… ">
+        <td class="tema-col"><b>20</b> · 1 medio</td>
+        <td class="num">16:28</td>
+        <td>Perfil</td>
+        <td><a href="https://www.perfil.com/politica/un-proyecto-de-cornejo-para-restringir-el-acceso-a-la-informacion-publica-profundizo-la-interna-con-petri-asUWb6W28cdc" target="_blank" rel="noopener">Un proyecto de Cornejo para restringir el acceso a la información pública profundizó la interna con Petri</a><div class="baj">La iniciativa del gobernador mendocino obtuvo media sanción en la Cámara de Diputados provincial y generó el rechazo de ADEPA y FOPEA, que advirtieron sobre posibles restricciones al derecho de acceso a la información pública. El oficialismo postergó su tratamiento en el Senado hasta febrero. Leer…</div></td>
+        <td><span class="chip"><span class="dot c3"></span>Ambas</span></td>
+        <td>Proyecto</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Otro" data-medio="Parlamentario.com" data-texto="valdés criticó a trump: &#34;quieren romper el mundo multilateral, pero el mundo reclama más multilaterismo que nunca&#34; el diputado de unión por la patria recordó cuando hace una década atrás, junto al papa francisco, viajó a cuba. &#34;se está legitimando la ley del matón del barrio&#34;, cuestionó. la entrada valdés criticó a trump: &#34;quieren romper el mundo multilateral, pero el mundo reclama más multilaterismo que nunca&#34;… ">
+        <td class="tema-col"><b>21</b> · 1 medio</td>
+        <td class="num">15:34</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/29/valdes-critico-a-trump-quieren-romper-el-mundo-multilateral-pero-el-mundo-reclama-mas-multilaterismo-que-nunca/" target="_blank" rel="noopener">Valdés criticó a Trump: &#34;Quieren romper el mundo multilateral, pero el mundo reclama más multilaterismo que nunca&#34;</a><div class="baj">El diputado de Unión por la Patria recordó cuando hace una década atrás, junto al Papa Francisco, viajó a Cuba. &#34;Se está legitimando la ley del matón del barrio&#34;, cuestionó. La entrada Valdés criticó a Trump: &#34;Quieren romper el mundo multilateral, pero el mundo reclama más multilaterismo que nunca&#34;…</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Diputados" data-tipo="Veto / DNU" data-medio="Parlamentario.com" data-texto="por las inundaciones, exigen explicaciones al ejecutivo sobre cómo va a garantizar el monitoreo y la prevención de emergencias hídricas en la iniciativa, impulsada por las diputadas kelly olmos y maría graciela de la rosa, también repudian el dnu del gobierno que desarticula el instituto nacional del agua “comprometiendo sus capacidades científicas tecnológicos”. la entrada por las inundaciones, exigen explicaciones al ejecutivo… ">
+        <td class="tema-col"><b>22</b> · 1 medio</td>
+        <td class="num">14:58</td>
+        <td>Parlamentario.com</td>
+        <td><a href="https://www.parlamentario.com/2026/12/29/por-las-inundaciones-exigen-explicaciones-al-ejecutivo-sobre-como-va-a-garantizar-el-monitoreo-y-la-prevencion-de-emergencias-hidricas/" target="_blank" rel="noopener">Por las inundaciones, exigen explicaciones al Ejecutivo sobre cómo va a garantizar el monitoreo y la prevención de emergencias hídricas</a><div class="baj">En la iniciativa, impulsada por las diputadas Kelly Olmos y María Graciela de la Rosa, también repudian el DNU del Gobierno que desarticula el Instituto Nacional del Agua “comprometiendo sus capacidades científicas tecnológicos”. La entrada Por las inundaciones, exigen explicaciones al Ejecutivo…</div></td>
+        <td><span class="chip"><span class="dot c1"></span>Diputados</span></td>
+        <td>Veto / DNU</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Comisión" data-medio="Clarín" data-texto="ludopatía: con el ofrecimiento de una comisión asesora la iglesia presiona al gobierno para que no limite la ley  ">
+        <td class="tema-col"><b>23</b> · 1 medio</td>
+        <td class="num">14:07</td>
+        <td>Clarín</td>
+        <td><a href="https://www.clarin.com/politica/ludopatia-ofrecimiento-comision-asesora-iglesia-presiona-gobierno-limite-ley_0_Bw7v7PC2T8.html" target="_blank" rel="noopener">Ludopatía: con el ofrecimiento de una comisión asesora la Iglesia presiona al Gobierno para que no limite la ley</a></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Comisión</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Sin determinar" data-tipo="Otro" data-medio="C5N" data-texto="javier milei respeta la ley 27.399 y el feriado del 24 de marzo no se traslada aunque caiga miércoles  ley 27.399">
+        <td class="tema-col"><b>24</b> · 1 medio<br>Ley 27.399</td>
+        <td class="num">13:34</td>
+        <td>C5N</td>
+        <td><a href="https://www.c5n.com/sociedad/javier-milei-respeta-la-ley-27399-y-el-feriado-del-24-marzo-no-se-traslada-aunque-caiga-miercoles-n258334" target="_blank" rel="noopener">Javier Milei respeta la Ley 27.399 y el feriado del 24 de marzo no se traslada aunque caiga miércoles</a></td>
+        <td><span class="chip"><span class="dot "></span>Sin determinar</span></td>
+        <td>Otro</td>
+      </tr>
+      <tr class="inicio-tema" data-camara="Senado" data-tipo="Otro" data-medio="Senado (prensa)" data-texto="templos recorre la catedral primada y los espacios de encuentro religioso de santiago del estero el ciclo de senado tv llega a la &#34;madre de ciudades&#34; para conocer su patrimonio histórico y religioso, las imágenes sagradas que forman parte de la identidad santiagueña y los espacios dedicados al diálogo y la convivencia entre distintas creencias.... ">
+        <td class="tema-col"><b>25</b> · 1 medio</td>
+        <td class="num">00:00</td>
+        <td>Senado (prensa)</td>
+        <td><a href="https://www.senado.gob.ar/prensa/24761/noticias" target="_blank" rel="noopener">TEMPLOS RECORRE LA CATEDRAL PRIMADA Y LOS ESPACIOS DE ENCUENTRO RELIGIOSO DE SANTIAGO DEL ESTERO</a><div class="baj">El ciclo de Senado TV llega a la &#34;Madre de Ciudades&#34; para conocer su patrimonio histórico y religioso, las imágenes sagradas que forman parte de la identidad santiagueña y los espacios dedicados al diálogo y la convivencia entre distintas creencias....</div></td>
+        <td><span class="chip"><span class="dot c2"></span>Senado</span></td>
+        <td>Otro</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+
+<footer id="fuentes">
+  <div class="panel">
+    <b>Fuentes.</b> Corrida del 2026-12-30 a las 12:57 hs (hora argentina) ·
+    <span class="estado-ok">19 respondieron bien</span> · <span class="estado-mal">2 no respondieron</span>.
+    <ul>
+<li><span class="estado-mal">✕</span> <b>Diputados (agenda)</b>: no se leyó ningún ítem (¿cambió el formato?)</li><li><span class="estado-mal">✕</span> <b>Boletín Oficial</b>: no se leyó ningún ítem (¿cambió el formato?)</li>    </ul>
+<div class="meta" style="margin-top:6px">X/Twitter: no se consultó (desactivado en cuentas_x.yaml).</div>  </div>
+</footer>
+</div>
+<div id="tip" role="tooltip"></div>
+
+<script>
+(function () {
+  // Tooltip para barras y columnas
+  var tip = document.getElementById('tip');
+  document.addEventListener('mousemove', function (ev) {
+    var el = ev.target.closest('[data-tip]');
+    if (!el) { tip.style.opacity = 0; return; }
+    tip.textContent = el.getAttribute('data-tip');
+    var x = Math.min(ev.clientX + 12, window.innerWidth - tip.offsetWidth - 8);
+    tip.style.left = x + 'px';
+    tip.style.top = (ev.clientY + 14) + 'px';
+    tip.style.opacity = 1;
+  });
+
+  // Filtros de la tabla
+  var filas = Array.prototype.slice.call(document.querySelectorAll('#tabla tbody tr'));
+  var campos = { camara: document.getElementById('f-camara'), tipo: document.getElementById('f-tipo'),
+                 medio: document.getElementById('f-medio') };
+  var texto = document.getElementById('f-texto');
+  var cuenta = document.getElementById('cuenta');
+  function quitarTildes(s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+  function aplicar() {
+    var q = quitarTildes(texto.value.trim().toLowerCase());
+    var visibles = 0;
+    filas.forEach(function (tr) {
+      var ok = Object.keys(campos).every(function (k) { return !campos[k].value || tr.dataset[k] === campos[k].value; });
+      if (ok && q) ok = quitarTildes(tr.dataset.texto).indexOf(q) !== -1;
+      tr.hidden = !ok;
+      if (ok) visibles++;
+    });
+    cuenta.textContent = 'Mostrando ' + visibles + ' de ' + filas.length + ' notas';
+  }
+  Object.keys(campos).forEach(function (k) { campos[k].addEventListener('change', aplicar); });
+  texto.addEventListener('input', aplicar);
+  aplicar();
+})();
+</script>
+</body>
+</html>
